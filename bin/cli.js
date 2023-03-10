@@ -4,17 +4,16 @@ const program = require('commander');
 const figlet = require('figlet');
 const chalk = require('chalk');
 
-
 program
   .command('create <app-name>')
   .description('create a new project')
   .option('-f, --force', 'overwrite target directory if it exist') // 是否强制创建，当文件夹已经存在
   .action((name, options) => {
     // 在 create.js 中执行创建任务
-    require('../lib/create.js')(name, options)
-  })
+    require('../lib/create.js')(name, options);
+  });
 
-  // 配置 config 命令
+// 配置 config 命令
 program
   .command('config [value]')
   .description('inspect and modify the config')
@@ -22,8 +21,8 @@ program
   .option('-s, --set <path> <value>')
   .option('-d, --delete <path>', 'delete option from config')
   .action((value, options) => {
-    console.log(value, options)
-  })
+    console.log(value, options);
+  });
 
 // 配置 ui 命令
 program
@@ -31,25 +30,31 @@ program
   .description('start add open ms-cli ui')
   .option('-p, --port <port>', 'Port used for the UI Server')
   .action((option) => {
-    console.log(option)
-  })
+    console.log(option);
+  });
 
 program
   // 配置版本号信息
   .version(`v${require('../package.json').version}`)
-  .usage('<command> [option]')
+  .usage('<command> [option]');
 
-program
-  .on('--help', () => {
-    console.log('\r\n' + figlet.textSync('m s x f', {
-      font: 'Ghost',
-      horizontalLayout: 'default',
-      verticalLayout: 'default',
-      width: 80,
-      whitespaceBreak: true
-    }));
-    console.log(`\r\nRun ${chalk.cyan(`rcj <command> --help`)} for detailed usage of given command\r\n`)
-  })
+program.on('--help', () => {
+  console.log(
+    '\r\n' +
+      figlet.textSync('m s x f', {
+        font: 'Ghost',
+        horizontalLayout: 'default',
+        verticalLayout: 'default',
+        width: 80,
+        whitespaceBreak: true,
+      })
+  );
+  console.log(
+    `\r\nRun ${chalk.cyan(
+      `msxf <command> --help`
+    )} for detailed usage of given command\r\n`
+  );
+});
 
 // 解析用户执行命令传入参数
 program.parse(process.argv);
