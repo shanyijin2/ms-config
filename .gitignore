@@ -10,5 +10,7 @@
 # production
 /dist
 /build
+/lib
+
 # misc
 .DS_Store
