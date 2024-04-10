@@ -1,6 +1,6 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.5-beta.2",
+  "version": "1.0.5-beta.3",
   "description": "效能前端团队一体式脚手架工具",
   "main": "index.js",
   "bin": {
