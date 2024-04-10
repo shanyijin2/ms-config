@@ -1,12 +1,15 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.4",
+  "version": "1.0.5-beta-core.0",
   "description": "效能前端团队一体式脚手架工具",
   "main": "index.js",
   "bin": {
     "ms-cli": "./bin/cli.js"
   },
   "scripts": {
+    "release": "standard-version -a -n -i",
+    "release-core:beta": "standard-version -a -n -p beta-core --skip.tag false -i",
+    "release:beta": "standard-version -a -n -p beta --skip.tag false -i",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "files": [
@@ -24,6 +27,8 @@
   "license": "MIT",
   "dependencies": {
     "axios": "^0.21.1",
+    "child_process": "1.0.2",
+    "umi": "4.1.8",
     "chalk": "^4.1.1",
     "commander": "^7.2.0",
     "download-git-repo": "^3.0.2",
@@ -31,5 +36,9 @@
     "fs-extra": "^10.0.0",
     "inquirer": "^8.0.0",
     "ora": "^5.4.0"
+  },
+  "devDependencies": {
+    "cz-conventional-changelog": "^3.3.0",
+    "standard-version": "^9.5.0"
   }
 }
