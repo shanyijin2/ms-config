@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.6](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/compare/v1.0.5...v1.0.6) (2024-04-10)
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* **cli:** 新增run ([8fc84f6](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/8fc84f6e07269b95a96d2b7d14ba0f4851a0c5c1))
+* **cli:** help ([19a33fe](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/19a33fef14bff06c30c90f0aaa62db2635ff1f10))
+
+
+### 🚀 Chore | 构建/工程依赖/工具
+
+* **release:** 1.0.5 ([824af21](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/824af21d8f09603e7bcdbbc3d3302d8461566f3f))
+
 ### 1.0.5 (2024-04-10)
 
 ### 1.0.5-beta-core.1 (2024-04-10)
