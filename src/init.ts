@@ -95,10 +95,27 @@ program
  * mfsu
  */
 program
-  .command('mfsu')
+  .command('mfsu <name>')
+  .description('开启mfsu')
+  .option('-a, --all', '删除所有缓存')
+  .action((name, options) => {
+    if (name && options?.all) {
+      execUmiCommand(`mfsu ${name} --all`);
+    } else {
+      execUmiCommand(`mfsu ${name}`);
+    }
+  });
+
+/**
+ * mf-rm 删除所有mfsu缓存
+ */
+program
+  .command('mf-rm')
   .description('开启mfsu')
   .action(() => {
-    execUmiCommand('mfsu');
+    console.log(222222);
+    // mfsu remove --all
+    // execUmiCommand('mfsu');
   });
 
 /**
