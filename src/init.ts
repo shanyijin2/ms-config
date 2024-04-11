@@ -107,15 +107,13 @@ program
   });
 
 /**
- * mf-rm 删除所有mfsu缓存
+ * lint检查
  */
 program
-  .command('mf-rm')
-  .description('开启mfsu')
+  .command('lint')
+  .description('lint检查')
   .action(() => {
-    console.log(222222);
-    // mfsu remove --all
-    // execUmiCommand('mfsu');
+    execUmiCommand('lint');
   });
 
 /**
