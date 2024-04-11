@@ -26,6 +26,7 @@ export default class Generator {
   constructor(name: string, targetDir: string) {
     // 目录名称
     this.name = name;
+
     // 创建位置
     this.targetDir = targetDir;
 

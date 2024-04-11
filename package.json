@@ -1,6 +1,6 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.8-beta-core.0",
+  "version": "1.0.8-beta-core.1",
   "description": "效能前端团队一体式脚手架工具",
   "keywords": [
     "脚手架工具",
@@ -22,9 +22,8 @@
   "scripts": {
     "build": "father-build",
     "release": "standard-version -a -n -i",
-    "release-core:beta": "standard-version -a -n -p beta-core --skip.tag false -i",
     "release:beta": "standard-version -a -n -p beta --skip.tag false -i",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "release:beta-core": "standard-version -a -n -p beta-core --skip.tag false -i"
   },
   "resolutions": {
     "less": "3.9.0"

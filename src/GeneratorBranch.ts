@@ -31,7 +31,7 @@ const userSelectedFrame = {
   }
 };
 
-class Generator {
+export default class Generator {
   private name: string;
   private targetDir: string;
   private downloadGitRepo: Function;
@@ -201,5 +201,3 @@ class Generator {
     await this.download(repo.name, branch);
   }
 }
-
-module.exports = Generator;

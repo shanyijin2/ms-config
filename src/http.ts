@@ -1,19 +1,17 @@
-const axios = require('axios');
+import axios from 'axios';
 
 axios.interceptors.response.use((res: any) => {
   return res.data;
 });
 
 /* github方式 */
-// const organizationUrl = 'shanyijin-cli/';
-// const requestUrl = `${organizationUrl}${repo}${tag ? '#' + tag : ''}`;
+// const requestUrl = `shanyijin-cli/${repo}${tag ? '#' + tag : ''}`;
 
 /* gitlab方式 */
 const organizationUrl = 'direct:https://gitlab.msxf.com/mscloud/';
 
 /* 暂时 */
 // TODO
-
 const cookie =
   'remember_user_token=W1szNDE5XSwiJDJhJDEwJERrRmE1cTI0VkNmaTkzandLemw4c3UiLCIxNjgxODg0OTU0Ljk5NTE2NjUiXQ%3D%3D--d60ee2999207e1f5f0b7994ca7bdf7f9f8dc9905; _gitlab_session=20fd2d30511d1a1ccfc5f6a2a518b16c';
 
@@ -21,9 +19,6 @@ const cookie =
  * 获取模板列表
  * @returns Promise
  */
-// async function getReactRepoList() {
-//   return axios.get('https://api.github.com/orgs/shanyijin-cli/repos');
-// }
 async function getReactRepoList() {
   return axios.get(
     'https://gitlab.msxf.com/api/v4/projects?search=mscloud&simple=true',
@@ -49,10 +44,6 @@ async function getVueRepoList() {
  * @param {string} repoid 模板id
  * @returns Promise
  */
-// async function getReactTagList(repo) {
-//   return axios.get(`https://api.github.com/repos/shanyijin-cli/${repo}/tags`);
-// }
-
 async function getReactTagList(repoid: string) {
   return axios.get(`https://gitlab.msxf.com/api/v4/projects/${repoid}/repository/tags`, {
     headers: {

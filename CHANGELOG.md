@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.8-beta-core.1](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/compare/v1.0.6...v1.0.8-beta-core.1) (2024-04-11)
+
+
+### 🚀 Chore | 构建/工程依赖/工具
+
+* **release:** 1.0.7-beta-core.0 ([13f24f6](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/13f24f61ff6a3a0f2a3014c1dcf876b209132d51))
+* **release:** 1.0.8-beta-core.0 ([2fa7791](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/2fa7791c5f8ff8a5ebb88fac2ad3097f759b6196))
+
 ### [1.0.8-beta-core.0](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/compare/v1.0.6...v1.0.8-beta-core.0) (2024-04-11)
 
 
