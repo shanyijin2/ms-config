@@ -1,6 +1,9 @@
 import chalk from 'chalk';
+import type { ExecSyncOptionsWithBufferEncoding } from 'child_process';
 import { execSync } from 'child_process';
+import fs from 'fs';
 import ora from 'ora';
+import path from 'path';
 // @ts-ignore
 import pkg from '../../package.json';
 
@@ -35,8 +38,48 @@ const MsVersions = `${chalk.hex('rgb(66,179,194)')('info')}  - ${chalk.hex('#DEA
 )}`;
 
 // 继承 umi-core
-const execUmiCommand = (command: string) => {
-  execSync(`npx umi ${command}`, { stdio: 'inherit' });
+const execUmiCommand = (command: string, options?: ExecSyncOptionsWithBufferEncoding) => {
+  try {
+    execSync(`npx umi ${command}`, { stdio: 'inherit', ...options });
+  } catch (error) {
+    console.error(chalk.hex('#e4da65')('执行命令失败'));
+    process.exit(1); // 使用1作为退出码，通常代表错误发生
+  }
 };
 
-export { MsVersions, wrapLoading, execUmiCommand };
+// 继承 jest
+const jestCommand = (options?: any) => {
+  try {
+    execSync(`npx jest ${options.join(' ')}`);
+  } catch (error) {
+    console.error(chalk.hex('#e4da65')('测试执行失败'));
+    process.exit(1); // 使用1作为退出码，通常代表错误发生
+  }
+};
+
+// 清除文件
+const deleteFiles = () => {
+  const filesToClean = ['node_modules', 'yarn.lock', 'pnpm.lock'];
+
+  filesToClean.forEach((filePath) => {
+    const resolvedPath = path.resolve(filePath);
+    try {
+      const stats = fs.lstatSync(resolvedPath);
+      if (stats.isFile() || stats.isSymbolicLink()) {
+        fs.unlinkSync(resolvedPath);
+        console.log(`Deleted file: ${resolvedPath}`);
+      } else if (stats.isDirectory()) {
+        fs.rmSync(resolvedPath, { recursive: true });
+        console.log(`Deleted directory: ${resolvedPath}`);
+      } else {
+        console.warn(`Skipped unknown file type: ${resolvedPath}`);
+      }
+    } catch (error: any) {
+      if (error.code !== 'ENOENT') {
+        console.error(`Error deleting file: ${resolvedPath}`, error);
+      }
+    }
+  });
+};
+
+export { MsVersions, wrapLoading, execUmiCommand, jestCommand, deleteFiles };

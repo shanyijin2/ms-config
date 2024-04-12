@@ -2,7 +2,7 @@ import chalk from 'chalk';
 import program from 'commander';
 import figlet from 'figlet';
 import { createProjectFn } from './create';
-import { execUmiCommand, MsVersions } from './utils/index';
+import { deleteFiles, execUmiCommand, jestCommand, MsVersions } from './utils/index';
 
 process.env.DID_YOU_KNOW = 'none';
 
@@ -120,10 +120,10 @@ program
  * 测试
  */
 program
-  .command('test')
-  .description('test the project')
-  .action(() => {
-    execUmiCommand('test');
+  .command('test [args...]')
+  .description('Run Jest tests with specified arguments')
+  .action((args) => {
+    jestCommand(args);
   });
 
 /**
@@ -144,6 +144,16 @@ program
   .description('preview the project')
   .action(() => {
     execUmiCommand('preview');
+  });
+
+/**
+ * 清除缓存
+ */
+program
+  .command('clean')
+  .description('Delete node_modules, yarn.lock, and pnpm.lock files (if present)')
+  .action(() => {
+    deleteFiles();
   });
 
 /**
