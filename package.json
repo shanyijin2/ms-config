@@ -1,6 +1,6 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.9",
+  "version": "1.0.10-beta-core.0",
   "description": "效能前端团队一体式脚手架工具",
   "keywords": [
     "脚手架工具",
@@ -29,6 +29,10 @@
     "less": "3.9.0"
   },
   "dependencies": {
+    "@testing-library/jest-dom": "^5",
+    "@testing-library/react": "^14",
+    "@types/jest": "^29",
+    "@types/react-lazy-load-image-component": "1.6.3",
     "axios": "^0.21.1",
     "chalk": "^4.1.1",
     "child_process": "1.0.2",
@@ -36,8 +40,13 @@
     "download-git-repo": "^3.0.2",
     "figlet": "^1.5.0",
     "fs-extra": "^10.0.0",
+    "glob": "^10.3.3",
     "inquirer": "^8.0.0",
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "^29",
+    "madge": "6.0.0",
     "ora": "^5.4.0",
+    "ts-node": "^10",
     "umi": "4.1.8"
   },
   "devDependencies": {
