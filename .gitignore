@@ -12,5 +12,8 @@
 /build
 /lib
 
+# 代码检测
+/report
+
 # misc
 .DS_Store

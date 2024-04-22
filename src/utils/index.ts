@@ -50,7 +50,9 @@ const execUmiCommand = (command: string, options?: ExecSyncOptionsWithBufferEnco
 // 继承 jest
 const jestCommand = (options?: any) => {
   try {
-    execSync(`npx jest ${options.join(' ')}`);
+    execSync(`npx jest ${options.join(' ')}`, {
+      stdio: 'inherit'
+    });
   } catch (error) {
     console.error(chalk.hex('#e4da65')('测试执行失败'));
     process.exit(1); // 使用1作为退出码，通常代表错误发生

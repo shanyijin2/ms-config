@@ -3,6 +3,7 @@ import program from 'commander';
 import figlet from 'figlet';
 import { createProjectFn } from './create';
 import { deleteFiles, execUmiCommand, jestCommand, MsVersions } from './utils/index';
+import { DEFAULT_JSCPD_CONFIG, jecpdCommand } from './utils/jscpd';
 
 process.env.DID_YOU_KNOW = 'none';
 
@@ -34,7 +35,7 @@ program.version(`v${require('../package.json').version}`).usage('<command> [opti
  */
 program
   .command('dev')
-  .description('Start development server')
+  .description(chalk.magenta('Start development server'))
   .action(() => {
     console.log(MsVersions);
     execUmiCommand('dev');
@@ -45,7 +46,7 @@ program
  */
 program
   .command('build')
-  .description('Build the project')
+  .description(chalk.magenta('Build the project'))
   .action(() => {
     execUmiCommand('build');
   });
@@ -55,19 +56,9 @@ program
  */
 program
   .command('deadcode')
-  .description('the project deadcode')
+  .description(chalk.cyan('检测死代码'))
   .action(() => {
     execUmiCommand('deadcode');
-  });
-
-/**
- * 编译构建
- */
-program
-  .command('build')
-  .description('Build the project')
-  .action(() => {
-    execUmiCommand('build');
   });
 
 /**
@@ -75,7 +66,7 @@ program
  */
 program
   .command('verify-commit')
-  .description('代码提交校验')
+  .description(chalk.cyan('代码提交校验'))
   .action(() => {
     execUmiCommand('verify-commit');
   });
@@ -86,7 +77,7 @@ program
 program
   .command('generate')
   .alias('g')
-  .description('文件生成，参考umi')
+  .description(chalk.cyan('文件生成，参考umi'))
   .action(() => {
     execUmiCommand('generate');
   });
@@ -96,7 +87,7 @@ program
  */
 program
   .command('mfsu <name>')
-  .description('开启mfsu')
+  .description(chalk.cyan('执行 mfsu'))
   .option('-a, --all', '删除所有缓存')
   .action((name, options) => {
     if (name && options?.all) {
@@ -111,7 +102,7 @@ program
  */
 program
   .command('lint')
-  .description('lint检查')
+  .description(chalk.cyan('lint检查'))
   .action(() => {
     execUmiCommand('lint');
   });
@@ -121,7 +112,7 @@ program
  */
 program
   .command('test [args...]')
-  .description('Run Jest tests with specified arguments')
+  .description(chalk.cyan('运行测试用例'))
   .action((args) => {
     jestCommand(args);
   });
@@ -131,9 +122,26 @@ program
  */
 program
   .command('setup')
-  .description('update the project')
+  .description(chalk.cyan('项目升级'))
   .action(() => {
     execUmiCommand('setup');
+  });
+
+/**
+ * 重复代码检测
+ */
+program
+  .command('jscpd')
+  .option('--threshold <value>', 'Duplication threshold as a percentage')
+  .option(
+    '--format <format>',
+    'Comma-separated list of format to detect',
+    (value) => value.split(','),
+    DEFAULT_JSCPD_CONFIG.format
+  )
+  .description(chalk.cyan('重复代码检测'))
+  .action((args) => {
+    jecpdCommand(args);
   });
 
 /**
@@ -141,7 +149,7 @@ program
  */
 program
   .command('preview')
-  .description('preview the project')
+  .description(chalk.cyan('预览dist文件'))
   .action(() => {
     execUmiCommand('preview');
   });
@@ -151,7 +159,7 @@ program
  */
 program
   .command('clean')
-  .description('Delete node_modules, yarn.lock, and pnpm.lock files (if present)')
+  .description(chalk.cyan('清空 node_modules, yarn.lock, and pnpm.lock files (if present)'))
   .action(() => {
     deleteFiles();
   });
@@ -161,7 +169,7 @@ program
  */
 program
   .command('run')
-  .description('run the code')
+  .description(chalk.cyan('运行 TypeScript 和 ESM 文件'))
   .action(() => {
     execUmiCommand('run');
   });
