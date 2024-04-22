@@ -9,6 +9,7 @@ const DEFAULT_JSCPD_CONFIG = {
   gitignore: true,
   ignore: [
     '**/.git',
+    '**/*.svg',
     '**/node_modules',
     '**/public',
     '**/.husky',

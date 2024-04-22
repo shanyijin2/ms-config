@@ -135,7 +135,7 @@ program
   .option(
     '--threshold <value>',
     'Duplication threshold as a percentage',
-    parseInt,
+    Number,
     DEFAULT_JSCPD_CONFIG.threshold
   )
   .option(
