@@ -1,3 +1,4 @@
+import chalk from 'chalk';
 import path from 'path';
 // fs-extra 是对 fs 模块的扩展，支持 promise 语法
 import fs from 'fs-extra';
@@ -49,5 +50,9 @@ export async function createProjectFn(name: string, options: { force: boolean })
   const generator = new Generator(name, targetAir);
 
   // 开始创建项目
-  generator.create();
+  try {
+    await generator.create();
+  } catch (error) {
+    console.log(chalk.red('download template failed'));
+  }
 }

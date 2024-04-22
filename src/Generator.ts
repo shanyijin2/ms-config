@@ -70,7 +70,7 @@ export default class Generator {
         message: '请选择开发项目:',
         choices: [
           {
-            name: 'mui4模板',
+            name: 'umi4模板',
             value: 'ms-template'
           },
           {
@@ -100,25 +100,20 @@ export default class Generator {
       requestUrl, // 参数1: 下载地址
       path.resolve(process.cwd(), this.targetDir), // 参数2: 创建位置
       { clone: true }
-    )
-      .then(() => {
-        console.log(`\r\nSuccessfully created project ${chalk.cyan(this.name)}`);
+    ).then(() => {
+      console.log(`\r\nSuccessfully created project ${chalk.cyan(this.name)}`);
 
-        // 重写package中的name、description等项目信息
-        const pkg = process.cwd() + `/${this.name}/package.json`;
-        const content = JSON.parse(fs.readFileSync(pkg, 'utf8'));
-        content.name = projectName;
-        content.description = projectDescription;
-        // 格式化
-        const result = JSON.stringify(content, null, 2);
-        fs.writeFileSync(pkg, result, 'utf-8');
+      // 重写package中的name、description等项目信息
+      const pkg = process.cwd() + `/${this.name}/package.json`;
+      const content = JSON.parse(fs.readFileSync(pkg, 'utf8'));
+      content.name = projectName;
+      content.description = projectDescription;
+      // 格式化
+      const result = JSON.stringify(content, null, 2);
+      fs.writeFileSync(pkg, result, 'utf-8');
 
-        console.log('使用yarn安装依赖\r\n');
-      })
-      .catch((err) => {
-        console.log(chalk.red('download template failed'));
-        console.log(err);
-      });
+      console.log('使用yarn安装依赖\r\n');
+    });
   }
 
   // 核心创建逻辑
@@ -135,6 +130,19 @@ export default class Generator {
     const { reactType } = await this.getFeorBfeFn();
 
     // 4）下载模板到模板目录
-    await this.download(downloadUrl, reactType);
+    try {
+      await this.download(downloadUrl, reactType);
+    } catch (error) {
+      console.log(
+        chalk.red(
+          chalk.red(
+            '\r\n本地git初始化失败：1、请访问：https://codelab.msxf.com/public-repo/project'
+          ),
+          chalk.red(
+            '\r\n本地git初始化失败：2、确保设置 \r\ngit config --global user.email "" \r\ngit config --global user.name ""'
+          )
+        )
+      );
+    }
   }
 }
