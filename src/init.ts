@@ -132,7 +132,12 @@ program
  */
 program
   .command('jscpd')
-  .option('--threshold <value>', 'Duplication threshold as a percentage')
+  .option(
+    '--threshold <value>',
+    'Duplication threshold as a percentage',
+    parseInt,
+    DEFAULT_JSCPD_CONFIG.threshold
+  )
   .option(
     '--format <format>',
     'Comma-separated list of format to detect',

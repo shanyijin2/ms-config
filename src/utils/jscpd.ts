@@ -7,8 +7,27 @@ const JS_CPD_PATH = 'src/';
 const DEFAULT_JSCPD_CONFIG = {
   absolute: true,
   gitignore: true,
-  ignore: ['.git', 'node_modules', 'public', '.husky', 'dist', '.umi', '.umi-production'],
-  format: ['javascript', 'typescript', 'less', 'css', 'sass', 'scss', 'json', 'jsx', 'markdown'],
+  ignore: [
+    '**/.git',
+    '**/node_modules',
+    '**/public',
+    '**/.husky',
+    '**/dist',
+    '**/.umi',
+    '**/.umi-production'
+  ],
+  format: [
+    'javascript',
+    'typescript',
+    'less',
+    'css',
+    'sass',
+    'scss',
+    'json',
+    'jsx',
+    'tsx',
+    'markdown'
+  ],
   reporters: ['html', 'console', 'badge'],
   threshold: 5
 };
@@ -21,12 +40,11 @@ const jecpdCommand = (options?: any) => {
       format: options?.format, // 使用用户指定的语言列表
       threshold: options?.threshold // 使用用户指定的阈值
     };
-    const jscpdCommand = `npx jscpd --absolute --gitignore  --ignore ${finalConfig.ignore.join(
+    const jscpdCommand = `npx jscpd --absolute --gitignore --ignore ${finalConfig.ignore.join(
       ','
     )} --reporters ${finalConfig.reporters.join(',')} --format ${finalConfig.format.join(
       ','
     )} --threshold ${finalConfig.threshold} --verbose ${JS_CPD_PATH}`;
-
     execSync(jscpdCommand, {
       stdio: 'inherit'
     });
