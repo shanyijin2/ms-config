@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.10](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/compare/v1.0.9...v1.0.10) (2024-04-23)
+
+
+### 🚀 Chore | 构建/工程依赖/工具
+
+* **cpd:** 版本升级 ([b926d95](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/b926d953733be61d14eb63f364063b5ceb6e6520))
+* **release:** 1.0.10-beta-core.0 ([dc8e454](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/dc8e4545353f9f46340359b24fc60712e2b169fc))
+* **release:** 1.0.10-beta-core.1 ([727c14f](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/727c14fee5b1b4889b0a4536911a06e7f161f7ce))
+* **release:** 1.0.10-beta-core.2 ([bd976e8](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/bd976e868d19d40b3919e0b0db0c0b33e4438ec9))
+* **release:** 1.0.10-beta-core.3 ([1f37eda](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/1f37eda9c2c22a44c6a2aa59e4908b7d06516d30))
+* **release:** 1.0.10-beta-core.4 ([c752e38](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/c752e389ed365bee904bd838c6b5a6c1daf8ce21))
+* **release:** 1.0.10-beta-core.5 ([676926a](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/676926ac19ee4a0ab7b91061a3c1c37dca39d2fe))
+* **release:** 1.0.10-beta-core.6 ([76411dc](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/commit/76411dc8f5db9e256348562a430490ca889c951e))
+
 ### [1.0.10-beta-core.6](http://gitlab.msxf.com/chuanjiang.ran/ms-cli/compare/v1.0.9...v1.0.10-beta-core.6) (2024-04-22)
 
 
