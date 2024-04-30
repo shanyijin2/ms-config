@@ -4,13 +4,14 @@
 /node_modules
 /npm-debug.log*
 /yarn-error.log
-/yarn.lock
 /package-lock.json
 
 # production
 /dist
 /build
 /lib
+/src/components/
+/src/pages/
 
 # 代码检测
 /report

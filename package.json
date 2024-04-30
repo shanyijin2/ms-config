@@ -1,6 +1,6 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.11-beta-core.1",
+  "version": "1.0.11-beta-core.2",
   "description": "效能前端团队一体式脚手架工具",
   "keywords": [
     "脚手架工具",
@@ -28,7 +28,8 @@
     "rm": "rm -rf node_modules"
   },
   "resolutions": {
-    "less": "3.9.0"
+    "less": "3.9.0",
+    "string-width": "^4.0"
   },
   "dependencies": {
     "@jscpd/badge-reporter": "3.4.5",
@@ -50,6 +51,7 @@
     "jscpd": "3.5.10",
     "madge": "6.0.0",
     "ora": "^5.4.0",
+    "p-limit": "^3.1.0",
     "ts-node": "^10",
     "umi": "4.1.8"
   },

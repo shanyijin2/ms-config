@@ -2,8 +2,10 @@ import chalk from 'chalk';
 import program from 'commander';
 import figlet from 'figlet';
 import { createProjectFn } from './create';
+import { checkNamingFn } from './utils/checkNaming';
 import { deleteFiles, execUmiCommand, jestCommand, MsVersions } from './utils/index';
 import { DEFAULT_JSCPD_CONFIG, jecpdCommand } from './utils/jscpd';
+import { verifyCommitFn } from './utils/verifyCommit';
 
 process.env.DID_YOU_KNOW = 'none';
 
@@ -65,10 +67,20 @@ program
  * commit 校验
  */
 program
-  .command('verify-commit')
-  .description(chalk.cyan('代码提交校验'))
+  .command('verify-commit <message...>')
+  .description(chalk.cyan('commit message 校验'))
+  .action((args) => {
+    verifyCommitFn(args);
+  });
+
+/**
+ * commit 校验
+ */
+program
+  .command('check-naming')
+  .description(chalk.cyan('文件命名检测'))
   .action(() => {
-    execUmiCommand('verify-commit');
+    checkNamingFn();
   });
 
 /**
