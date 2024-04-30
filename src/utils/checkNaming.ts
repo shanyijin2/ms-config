@@ -5,20 +5,21 @@ import path from 'path';
 import { done, error, info } from './logger';
 
 const limit = pLimit(10); // 限制并发数
+const camelCasePattern =
+  /^[a-z]+([a-z0-9]*[A-Z][a-z0-9]*)*(?:\.[a-z]+([a-z0-9]*[A-Z][a-z0-9]*)*)*$/;
 
 async function validateFile(file: string) {
   // 获取文件类型
   const fileExtName = path.extname(file);
   // 获取文件名
   const baseName = path.basename(file, fileExtName);
-
   // 排除 Index or hook file
   if (/^(index|use[A-Z][a-zA-Z]*)$/.test(baseName)) {
     return true;
   }
   // 先判断js, ts, less文件
   if (['.less', '.ts', '.js'].includes(fileExtName)) {
-    if (!/^[a-z][a-zA-Z]*$/.test(baseName)) {
+    if (!camelCasePattern.test(baseName)) {
       error(
         `File name -- components 下的文件 ${chalk.yellow(baseName)}${chalk.yellow(
           fileExtName
@@ -27,15 +28,19 @@ async function validateFile(file: string) {
       return false;
     }
   }
-  // 其他类型文件必须大写
-  if (!/^[A-Z][a-zA-Z]*\.(tsx|jsx)$/.test(file)) {
-    error(
-      `File name -- components 下的文件 ${chalk.yellow(baseName)}${chalk.yellow(
-        fileExtName
-      )} !UpperCamelCase: ${file}`
-    );
-    return false;
+
+  // jsx | tsx 文件必须大写
+  if (['.jsx', 'tsx'].includes(fileExtName)) {
+    if (!/^[A-Z][a-zA-Z]*\.(tsx|jsx)$/.test(file)) {
+      error(
+        `File name -- components 下的文件 ${chalk.yellow(baseName)}${chalk.yellow(
+          fileExtName
+        )} !UpperCamelCase: ${file}`
+      );
+      return false;
+    }
   }
+
   // 默认大驼峰
   return true;
 }
