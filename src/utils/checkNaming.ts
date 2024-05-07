@@ -30,8 +30,8 @@ async function validateFile(file: string) {
   }
 
   // jsx | tsx 文件必须大写
-  if (['.jsx', 'tsx'].includes(fileExtName)) {
-    if (!/^[A-Z][a-zA-Z]*\.(tsx|jsx)$/.test(file)) {
+  if (['.jsx', '.tsx'].includes(fileExtName)) {
+    if (!/^[A-Z][a-zA-Z]*$/.test(baseName)) {
       error(
         `File name -- components 下的文件 ${chalk.yellow(baseName)}${chalk.yellow(
           fileExtName
