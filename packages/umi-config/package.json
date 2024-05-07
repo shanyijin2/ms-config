@@ -1,0 +1,81 @@
+{
+  "name": "@msxf/umiconfig",
+  "version": "2.0.8",
+  "description": "效能前端团队前端资产合并升级包",
+  "keywords": [
+    "umi4"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config",
+    "branch": "umi4-config"
+  },
+  "license": "MIT",
+  "author": "平台技术部",
+  "main": "lib/index",
+  "typings": "lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build": "father-build",
+    "check-naming": "ms-cli check-naming",
+    "lint": "ms-cli lint",
+    "mf:remove": "umi mfsu remove --all",
+    "ms:help": "ms-cli -V",
+    "release": "standard-version -a -n -i",
+    "release:beta": "standard-version -a -n -p beta --skip.tag false -i",
+    "release:beta-core": "standard-version -a -n -p beta-core --skip.tag false -i",
+    "rm": "rm -rf node_modules",
+    "start": "ms-cli dev",
+    "test": "ms-cli test"
+  },
+  "dependencies": {
+    "@ahooksjs/use-url-state": "3.5.1",
+    "@ant-design/icons": "^5.0.0",
+    "@msxf/ms-cli": "file:../ms-cli",
+    "@teamsupercell/typings-for-css-modules-loader": "2.5.1",
+    "@types/lodash-es": "4.17.6",
+    "@types/node": "18.11.9",
+    "@types/webpack-env": "1.18.0",
+    "@umijs/openapi": "^1.9.2",
+    "@umijs/plugins": "4.1.8",
+    "ahooks": "^3.7.2",
+    "antd": "^4.25.1",
+    "axios": "1.2.0",
+    "classnames": "2.3.2",
+    "compression-webpack-plugin": "11.0.0",
+    "cross-env": "7.0.3",
+    "dayjs": "1.11.10",
+    "eslint-webpack-plugin": "3.1.0",
+    "husky": "8.0.1",
+    "immutability-helper": "3.1.1",
+    "js-cookie": "3.0.5",
+    "js-md5": "0.7.3",
+    "lint-staged": "10.0.7",
+    "lodash-es": "4.17.21",
+    "path-to-regexp": "6.2.1",
+    "query-string": "6.14.1",
+    "react-dnd": "16.0.1",
+    "react-dnd-html5-backend": "16.0.1",
+    "react-keep-alive": "2.5.2",
+    "typescript": "5.3.3",
+    "umi": "4.1.8"
+  },
+  "devDependencies": {
+    "@types/compression-webpack-plugin": "^9",
+    "father-build": "1.22.5",
+    "less": "^3.2.0",
+    "standard-version": "^9.5.0"
+  },
+  "peerDependencies": {
+    "antd": "4.25.1"
+  },
+  "engines": {
+    "node": ">= 16.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://npm.msxf.com/"
+  }
+}

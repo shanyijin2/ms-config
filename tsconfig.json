@@ -1,36 +1,11 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "esnext",
-    "module": "esnext",
-    "moduleResolution": "node",
-    "importHelpers": true,
-    "jsx": "react-jsx",
-    "esModuleInterop": true,
-    "sourceMap": true,
-    "baseUrl": "./",
-    "strict": true,
-    "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "declaration": true,
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@@/*": ["src/.umi/*"],
-      "@msxf/umiconfig": ["src"],
-      "@msxf/umiconfig/*": ["src/*", "*"]
+      "@/*": ["*"],
+      "@@/*": [".umi/*"]
     }
   },
-  "include": ["mock/**/*", "src/**/*", "config/**/*", "typings.d.ts", "src"],
-  "exclude": [
-    "node_modules",
-    "lib",
-    "es",
-    "dist",
-    "typings",
-    "**/__test__",
-    "test",
-    "docs",
-    "*.js",
-    "tests"
-  ]
+  "include": ["packages"]
 }

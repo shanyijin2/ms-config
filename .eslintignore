@@ -1,0 +1,10 @@
+# .gitignore--
+public
+dist
+.umi
+.umi-production
+.umi-test
+mock
+lib
+assets
+devToolAppDist
