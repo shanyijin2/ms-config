@@ -4,6 +4,7 @@
     "packages/*"
   ],
   "scripts": {
+    "commit": "cz",
     "prepare": "husky install",
     "rm": "rm -rf node_modules"
   },
