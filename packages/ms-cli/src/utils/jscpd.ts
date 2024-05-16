@@ -45,7 +45,7 @@ const jecpdCommand = (options?: any) => {
       ','
     )} --reporters ${finalConfig.reporters.join(',')} --format ${finalConfig.format.join(
       ','
-    )} --threshold ${finalConfig.threshold} --verbose ${JS_CPD_PATH}`;
+    )} --threshold ${finalConfig.threshold} --output ./msCheck/report/ --verbose ${JS_CPD_PATH}`;
     execSync(jscpdCommand, {
       stdio: 'inherit'
     });
