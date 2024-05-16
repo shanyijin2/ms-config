@@ -1,6 +1,6 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.13-beta-core.1",
+  "version": "1.0.13",
   "description": "效能前端团队一体式脚手架工具",
   "keywords": [
     "脚手架工具",
