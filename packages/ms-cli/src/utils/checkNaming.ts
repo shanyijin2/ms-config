@@ -25,32 +25,57 @@ const UPPER_PRTTREN = /^[A-Z][a-zA-Z0-9]*$/;
 const CAMEL_PRATTERN =
   /^[a-z0-9]+([a-z0-9]*[A-Z][a-z0-9]*)*(?:\.[a-z]+([a-z0-9]*[A-Z][a-z0-9]*)*)*$/;
 
+// 封装的写入函数，使用队列管理写入操作
+const queue: string[] = [];
+const enqueueAppendContentToMsCheckFile = (content: string) => {
+  queue.push(content);
+};
+
 /**
  * 向msCheck/fileName.txt文件追加内容，每次追加前自动插入空行。
  * @param {string} content 要写入文件的字符串内容。
  */
-const appendContentToMsCheckFile = (content: string) => {
-  // 获取当前工作目录
-  const cwd = process.cwd();
-  // 构建目标文件的完整路径
-  const filePath = path.join(cwd, 'msCheck', 'fileName.txt');
-  error(content);
-  ADOPT = false;
-  // 读取当前文件内容（如果文件存在）
-  fs.readFile(filePath, 'utf8', (readErr, fileData) => {
-    if (readErr && readErr.code !== 'ENOENT') {
-      // 如果读取时发生错误（除文件不存在外）
-      error(`Error reading the file:${readErr}`);
-    } else {
-      // 准备写入的数据，前面加上换行符
-      const newData = `\n${content}`;
-      // 写入数据到文件，如果文件不存在则创建
-      fs.writeFile(filePath, fileData ? `${fileData}${newData}` : newData, 'utf8', (writeErr) => {
-        if (writeErr) {
-          error(`Error writing to the file: ${writeErr}`);
-        }
-      });
-    }
+const appendContentToMsCheckFile = () => {
+  return new Promise(async (resolve, reject) => {
+    // 获取当前工作目录
+    const cwd = process.cwd();
+    // 构建目标文件的完整路径
+    const dirPath = path.join(cwd, 'msCheck');
+    const filePath = path.join(dirPath, 'fileName.txt');
+
+    // 创建目录，如果目录不存在
+    fs.mkdir(dirPath, { recursive: true }, (mkdirErr) => {
+      if (mkdirErr) {
+        error(`Error creating directory: ${mkdirErr}`);
+        return reject(`Error creating directory: ${mkdirErr}`);
+      }
+      if (queue.length) {
+        ADOPT = false;
+        const content = queue.reduce((str, itemStr) => {
+          error(itemStr);
+          return str ? `${str}\n${itemStr}` : itemStr;
+        }, '');
+        // 读取当前文件内容（如果文件存在）
+        fs.readFile(filePath, 'utf8', (readErr) => {
+          if (readErr && readErr.code !== 'ENOENT') {
+            // 如果读取时发生错误（除文件不存在外）
+            error(`Error reading the file:${readErr}`);
+          } else {
+            // 写入数据到文件，如果文件不存在则创建
+            fs.writeFile(filePath, content, 'utf8', (writeErr) => {
+              if (writeErr) {
+                error(`Error writing to the file: ${writeErr}`);
+                return reject(`Error writing to the file: ${writeErr}`);
+              }
+            });
+          }
+        });
+        resolve('0');
+        done(`查看 "${filePath}" 获取详细检查结果.`);
+      } else {
+        resolve('0');
+      }
+    });
   });
 };
 
@@ -66,16 +91,16 @@ const validateFile = async (file: string, inComponents: boolean) => {
   // 获取文件名
   const baseName = path.basename(file, fileExtName);
   // 排除 index or hook file
-  if (/^(index|use[A-Z][a-zA-Z]*)$/.test(baseName)) {
+  if (/^(index|data|config|use[A-Z][a-zA-Z]*)$/.test(baseName)) {
     return true;
   }
   // 先判断js, ts, less文件
   if (['.less', '.ts', '.js'].includes(fileExtName)) {
     if (!CAMEL_PRATTERN.test(baseName)) {
-      const content = `File name -- components 下的文件 ${chalk.yellow(baseName)}${chalk.yellow(
+      const content = `file -- ${chalk.yellow(baseName)}${chalk.yellow(
         fileExtName
-      )} !LowerCamelCase: ${file}`;
-      appendContentToMsCheckFile(content);
+      )} should be LowerCamelCase: ${file}`;
+      await enqueueAppendContentToMsCheckFile(content);
       return false;
     }
   }
@@ -84,19 +109,19 @@ const validateFile = async (file: string, inComponents: boolean) => {
     if (inComponents) {
       // 组件大写
       if (!UPPER_PRTTREN.test(baseName)) {
-        const content = `File name -- ${chalk.yellow(baseName)}${chalk.yellow(
+        const content = `file -- ${chalk.yellow(baseName)}${chalk.yellow(
           fileExtName
-        )} !UpperCamelCase: ${file}`;
-        appendContentToMsCheckFile(content);
+        )} should be UpperCamelCase: ${file}`;
+        await enqueueAppendContentToMsCheckFile(content);
         return false;
       }
     } else {
       // 非组件小写
       if (!CAMEL_PRATTERN.test(baseName)) {
-        const content = `File name -- ${chalk.yellow(baseName)}${chalk.yellow(
+        const content = `file -- ${chalk.yellow(baseName)}${chalk.yellow(
           fileExtName
-        )} !LowerCamelCase: ${file}`;
-        appendContentToMsCheckFile(content);
+        )} should be LowerCamelCase: ${file}`;
+        await enqueueAppendContentToMsCheckFile(content);
         return false;
       }
     }
@@ -117,22 +142,22 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
     const dirName = path.basename(dirPath);
     // 读取文件夹内容
     const items = await fs.readdir(dirPath);
-
     await Promise.all(
       items.map(async (itemName) => {
         const fullPath = path.join(dirPath, itemName);
         const stats = await fs.stat(fullPath);
+        // 上级是大写组件或者components文件夹
+        const itemDirInComponents = UPPER_PRTTREN.test(dirName) || dirName === 'components';
+
         if (stats.isDirectory()) {
           // 如果当前文件夹是大驼峰
           if (UPPER_PRTTREN.test(itemName)) {
-            // 上级是大写组件或者components文件夹
-            const itemDirInComponents = UPPER_PRTTREN.test(dirName) || dirName === 'components';
             await validateComponentFolderAsync(fullPath, true);
             if (!itemDirInComponents) {
-              const content = `Folder name ${chalk.yellow(
+              const content = `folder ${chalk.yellow(
                 itemName
-              )} is UpperCamelCaseFolder should be located within "components" | UpperCamelCaseFolder: ${fullPath}`;
-              appendContentToMsCheckFile(content);
+              )} the UpperCamelCaseFolder should be located within "components" | UpperCamelCaseFolder: ${fullPath}`;
+              await enqueueAppendContentToMsCheckFile(content);
             }
           } else {
             if (itemName === 'components') {
@@ -146,7 +171,8 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
         } else {
           // 组件级校验
           await limit(async () => {
-            await validateFile(fullPath, inComponents);
+            // 第一级
+            await validateFile(fullPath, itemDirInComponents || inComponents);
           });
         }
       })
@@ -159,16 +185,6 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
 const findSrcDirectory = async () => {
   // 获取当前工作目录
   let currentPath = process.cwd();
-  // 构建目标文件的完整路径
-  const filePath = path.join(currentPath, 'msCheck', 'fileName.txt');
-  // 检查文件是否存在，如果存在则清空，如果不存在则创建并清空
-  await fs.writeFile(filePath, '', (err) => {
-    if (err) {
-      console.error('Error creating/clearing the file:', err);
-    } else {
-      info(`查看 "${filePath}" 获取详细检查结果.`);
-    }
-  });
   while (currentPath !== path.parse(currentPath).root) {
     const potentialSrc = path.join(currentPath, 'src');
     if (fs.existsSync(potentialSrc) && fs.statSync(potentialSrc).isDirectory()) {
@@ -188,9 +204,7 @@ const checkNamingFn = async () => {
     error('The "src" directory was not found.');
     process.exit(1);
   }
-
-  console.log();
-  info('开始文件命名检查');
+  info('开始文件命名检查 -- (index|data|config|use[A-Z][a-zA-Z]).(ts|tsx) 为免校验文件.');
   console.log();
   // 读取文件夹内容
   const srcItemNames = await fs.readdir(srcPath);
@@ -200,6 +214,11 @@ const checkNamingFn = async () => {
     await validateComponentFolderAsync(floderFullPath);
   }
 
+  try {
+    await appendContentToMsCheckFile();
+  } catch (fileErr) {
+    error('文件写入异常');
+  }
   console.log();
   if (!ADOPT) {
     error('文件命名检查未通过.');
