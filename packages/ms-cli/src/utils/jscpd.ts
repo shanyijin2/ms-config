@@ -30,6 +30,8 @@ const DEFAULT_JSCPD_CONFIG = {
     'markdown'
   ],
   reporters: ['html', 'console', 'badge'],
+  // 最小代码行数
+  minLines: 10,
   threshold: 5
 };
 
@@ -41,11 +43,13 @@ const jecpdCommand = (options?: any) => {
       format: options?.format, // 使用用户指定的语言列表
       threshold: options?.threshold // 使用用户指定的阈值
     };
-    const jscpdCommand = `npx jscpd --absolute --gitignore --ignore ${finalConfig.ignore.join(
+    const jscpdCommand = `npx jscpd --absolute --gitignore --min-lines  ${
+      finalConfig.minLines
+    } --ignore ${finalConfig.ignore.join(',')} --reporters ${finalConfig.reporters.join(
       ','
-    )} --reporters ${finalConfig.reporters.join(',')} --format ${finalConfig.format.join(
-      ','
-    )} --threshold ${finalConfig.threshold} --output ./msCheck/report/ --verbose ${JS_CPD_PATH}`;
+    )} --format ${finalConfig.format.join(',')} --threshold ${
+      finalConfig.threshold
+    } --output ./msCheck/report/ --verbose ${JS_CPD_PATH}`;
     execSync(jscpdCommand, {
       stdio: 'inherit'
     });

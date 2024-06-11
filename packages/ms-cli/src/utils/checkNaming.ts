@@ -28,6 +28,7 @@ const CAMEL_PRATTERN =
 // 封装的写入函数，使用队列管理写入操作
 const queue: string[] = [];
 const enqueueAppendContentToMsCheckFile = (content: string) => {
+  // TODO: 需要保存写入文案和提示两种文案
   queue.push(content);
 };
 
@@ -44,7 +45,7 @@ const appendContentToMsCheckFile = () => {
     const filePath = path.join(dirPath, 'fileName.txt');
 
     // 创建目录，如果目录不存在
-    fs.mkdir(dirPath, { recursive: true }, (mkdirErr) => {
+    fs.mkdir(dirPath, { recursive: true }, async (mkdirErr) => {
       if (mkdirErr) {
         error(`Error creating directory: ${mkdirErr}`);
         return reject(`Error creating directory: ${mkdirErr}`);
@@ -56,7 +57,7 @@ const appendContentToMsCheckFile = () => {
           return str ? `${str}\n${itemStr}` : itemStr;
         }, '');
         // 读取当前文件内容（如果文件存在）
-        fs.readFile(filePath, 'utf8', (readErr) => {
+        fs.readFile(filePath, 'utf8', async (readErr) => {
           if (readErr && readErr.code !== 'ENOENT') {
             // 如果读取时发生错误（除文件不存在外）
             error(`Error reading the file:${readErr}`);
@@ -67,11 +68,11 @@ const appendContentToMsCheckFile = () => {
                 error(`Error writing to the file: ${writeErr}`);
                 return reject(`Error writing to the file: ${writeErr}`);
               }
+              resolve('0');
+              done(`查看 "${filePath}" 获取详细检查结果.`);
             });
           }
         });
-        resolve('0');
-        done(`查看 "${filePath}" 获取详细检查结果.`);
       } else {
         resolve('0');
       }
@@ -156,11 +157,18 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
             if (!itemDirInComponents) {
               const content = `folder ${chalk.yellow(
                 itemName
-              )} the UpperCamelCaseFolder should be located within "components" | UpperCamelCaseFolder: ${fullPath}`;
+              )} should be located within "components" | UpperCamelCaseFolder: ${fullPath}`;
               await enqueueAppendContentToMsCheckFile(content);
             }
           } else {
-            if (itemName === 'components') {
+            // 如果当前文件夹是小驼峰则上级components
+            if (dirName === 'components') {
+              const content = `folder ${chalk.yellow(
+                itemName
+              )} should not be located within "components": ${fullPath}`;
+              await enqueueAppendContentToMsCheckFile(content);
+            }
+            if (itemName === 'components' || itemDirInComponents) {
               // 如果是components目录，或已经是components的子目录，则标记为inComponents=true
               await validateComponentFolderAsync(fullPath, true);
             } else {
