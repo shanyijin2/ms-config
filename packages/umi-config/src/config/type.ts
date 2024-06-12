@@ -1,5 +1,5 @@
 import type { MsGenerateServicePropsType } from './plugins/msGenerateService';
-
+// @ts-ignore
 import type { IConfigFromPlugins } from '@@/core/pluginConfig';
 import type { IConfig } from '@umijs/preset-umi';
 

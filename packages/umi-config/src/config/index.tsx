@@ -103,7 +103,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
       ...entryPlugins
     ],
     ...otherConfig,
-
+    // @ts-ignore
     chainWebpack(memo, args) {
       if (entryChainWebpack) {
         entryChainWebpack(memo, args);

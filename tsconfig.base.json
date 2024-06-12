@@ -22,7 +22,6 @@
     "**/fixtures",
     "**/*.test.ts",
     "**/*.e2e.ts",
-    "**/templates",
     "packages/lib",
     "es",
     "typings",

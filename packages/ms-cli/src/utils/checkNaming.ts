@@ -74,6 +74,12 @@ const appendContentToMsCheckFile = () => {
           }
         });
       } else {
+        try {
+          await fs.rm(filePath, { force: true }); // force: true 会忽略不存在的文件，避免错误
+          console.log(`File "${filePath}" has been deleted successfully.`);
+        } catch (rmErr) {
+          console.error(`Error deleting the file: ${rmErr}`);
+        }
         resolve('0');
       }
     });
