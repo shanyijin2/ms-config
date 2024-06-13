@@ -80,6 +80,10 @@ export default class Generator {
           {
             name: 'devops模板',
             value: 'devops-template'
+          },
+          {
+            name: 'devops模板(umi4)',
+            value: 'devops-umi4'
           }
         ]
       }
