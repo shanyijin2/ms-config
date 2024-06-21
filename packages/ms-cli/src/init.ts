@@ -1,18 +1,24 @@
 import chalk from 'chalk';
-import program from 'commander';
+import commander from 'commander';
 import figlet from 'figlet';
-import { createProjectFn } from './create';
+import { createProjectFn } from './InitialProject/create';
 import { checkNamingFn } from './utils/checkNaming';
-import { deleteFiles, execUmiCommand, jestCommand, MsVersions } from './utils/index';
-import { DEFAULT_JSCPD_CONFIG, jecpdCommand } from './utils/jscpd';
-import { verifyCommitFn } from './utils/verifyCommit';
+import {
+  DEFAULT_JSCPD_CONFIG,
+  deleteFiles,
+  execUmiCommand,
+  jecpdCommand,
+  jestCommand,
+  MsVersions,
+  verifyCommitFn
+} from './utils/index';
 
 process.env.DID_YOU_KNOW = 'none';
 
 /**
  * 监听help
  */
-program.on('--help', () => {
+commander.on('--help', () => {
   console.log(
     '\r\n' +
       chalk.magenta(
@@ -30,12 +36,12 @@ program.on('--help', () => {
 /**
  * 版本号信息
  */
-program.version(`v${require('../package.json').version}`).usage('<command> [option]');
+commander.version(`v${require('../package.json').version}`).usage('<command> [option]');
 
 /**
  * 编译启动
  */
-program
+commander
   .command('dev')
   .description(chalk.magenta('Start development server'))
   .action(() => {
@@ -46,7 +52,7 @@ program
 /**
  * 编译构建
  */
-program
+commander
   .command('build')
   .description(chalk.magenta('Build the project'))
   .action(() => {
@@ -56,7 +62,7 @@ program
 /**
  * 死代码检测
  */
-program
+commander
   .command('deadcode')
   .description(chalk.cyan('检测死代码'))
   .action(() => {
@@ -66,7 +72,7 @@ program
 /**
  * commit 校验
  */
-program
+commander
   .command('verify-commit <message...>')
   .description(chalk.cyan('commit message 校验'))
   .action((args) => {
@@ -76,7 +82,7 @@ program
 /**
  * commit 校验
  */
-program
+commander
   .command('check-naming')
   .description(chalk.cyan('文件命名检测'))
   .action(() => {
@@ -86,7 +92,7 @@ program
 /**
  * 文件生成，参考umi
  */
-program
+commander
   .command('generate')
   .alias('g')
   .description(chalk.cyan('文件生成，参考umi'))
@@ -97,7 +103,7 @@ program
 /**
  * mfsu
  */
-program
+commander
   .command('mfsu <name>')
   .description(chalk.cyan('执行 mfsu'))
   .option('-a, --all', '删除所有缓存')
@@ -112,7 +118,7 @@ program
 /**
  * lint检查
  */
-program
+commander
   .command('lint')
   .description(chalk.cyan('lint检查'))
   .action(() => {
@@ -122,17 +128,20 @@ program
 /**
  * 测试
  */
-program
-  .command('test [args...]')
+commander
+  .command('test') // 不使用<jestArguments...>来捕获所有后续参数作为一个整体
   .description(chalk.cyan('运行测试用例'))
-  .action((args) => {
-    jestCommand(args);
+  .allowUnknownOption() // 允许未知选项，这样Jest的参数就不会被 commander 解析了
+  .action((_options, command) => {
+    const jestArguments = command.args;
+    // 执行Jest命令
+    jestCommand(jestArguments);
   });
 
 /**
  * 升级
  */
-program
+commander
   .command('setup')
   .description(chalk.cyan('项目升级'))
   .action(() => {
@@ -142,7 +151,7 @@ program
 /**
  * 重复代码检测
  */
-program
+commander
   .command('jscpd')
   .option(
     '--threshold <value>',
@@ -164,7 +173,7 @@ program
 /**
  * 预览
  */
-program
+commander
   .command('preview')
   .description(chalk.cyan('预览dist文件'))
   .action(() => {
@@ -174,7 +183,7 @@ program
 /**
  * 清除缓存
  */
-program
+commander
   .command('clean')
   .description(chalk.cyan('清空 node_modules, yarn.lock, and pnpm.lock files (if present)'))
   .action(() => {
@@ -184,7 +193,7 @@ program
 /**
  * 像 node 运行 js 一样来运行 TypeScript 和 ESM 文件
  */
-program
+commander
   .command('run')
   .description(chalk.cyan('运行 TypeScript 和 ESM 文件'))
   .action(() => {
@@ -194,7 +203,7 @@ program
 /**
  * 创建项目模板
  */
-program
+commander
   .command('create <app-name>')
   .alias('c')
   .description(chalk.cyan('新建项目'))
@@ -206,4 +215,4 @@ program
 /**
  * 解析用户执行命令传入参数
  */
-program.parse(process.argv);
+commander.parse(process.argv);

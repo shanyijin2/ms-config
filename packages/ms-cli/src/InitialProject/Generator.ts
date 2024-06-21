@@ -5,7 +5,7 @@ import fs from 'fs-extra';
 import inquirer from 'inquirer';
 import path from 'path';
 import util from 'util'; // Promise
-import { wrapLoading } from './utils';
+import { wrapLoading } from '../utils';
 
 const frames = ['react', 'vue'];
 

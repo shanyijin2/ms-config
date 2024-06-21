@@ -4,9 +4,6 @@ axios.interceptors.response.use((res: any) => {
   return res.data;
 });
 
-/* github方式 */
-// const requestUrl = `shanyijin-cli/${repo}${tag ? '#' + tag : ''}`;
-
 /* gitlab方式 */
 const organizationUrl = 'direct:https://gitlab.msxf.com/mscloud/';
 

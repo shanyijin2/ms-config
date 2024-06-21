@@ -7,5 +7,5 @@
       "@@/*": [".umi/*"]
     }
   },
-  "include": ["packages"]
+  "include": ["packages", ".dumirc.ts"]
 }

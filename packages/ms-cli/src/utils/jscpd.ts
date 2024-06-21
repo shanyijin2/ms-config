@@ -5,11 +5,10 @@ import { execSync } from 'child_process';
 const JS_CPD_PATH = 'src/';
 
 const DEFAULT_JSCPD_CONFIG = {
-  absolute: true,
-  gitignore: true,
   ignore: [
     '**/.git',
     '**/*.svg',
+    '**/*.d.ts',
     '**/node_modules',
     '**/public',
     '**/.husky',
@@ -29,10 +28,16 @@ const DEFAULT_JSCPD_CONFIG = {
     'tsx',
     'markdown'
   ],
-  reporters: ['html', 'console', 'badge'],
+  reporters: ['html', 'console'],
   // 最小代码行数
   minLines: 10,
-  threshold: 5
+  // 默认重复率
+  threshold: 5,
+  // 绝对路径
+  absolute: true,
+  gitignore: true,
+  // 不要向控制台输出大量信息(表格输出)
+  silent: false
 };
 
 // 代码重复度检测 jscpd

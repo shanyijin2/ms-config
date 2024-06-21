@@ -20,6 +20,10 @@ report
 .umi
 .umi-production
 
+# dumi 
+.dumi/tmp
+.dumi/tmp-test
+.dumi/tmp-production
 
 # project file
 .idea

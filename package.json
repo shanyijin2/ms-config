@@ -1,12 +1,21 @@
 {
   "private": true,
+  "description": "ms-cli",
+  "repository": {
+    "type": "git",
+    "url": "git+http://codelab.msxf.com/gc-pbs/gc-configs-fe",
+    "branch": "dev-sit",
+    "platform": "gitlab"
+  },
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
+    "build": "father build",
     "commit": "cz",
     "prepare": "husky install",
-    "rm": "rm -rf node_modules"
+    "rm": "rm -rf node_modules",
+    "start": "dumi dev"
   },
   "config": {
     "commitizen": {
@@ -18,14 +27,14 @@
     "@commitlint/cli": "^17.7.2",
     "@commitlint/config-conventional": "^17.7.0",
     "cz-conventional-changelog": "^3.3.0",
+    "dumi": "^2.2.1",
     "eslint-webpack-plugin": "3.1.0",
     "father-build": "1.22.5",
     "husky": "8.0.1",
     "lerna": "^6.5.1",
     "lint-staged": "10.0.7",
     "standard-version": "^9.5.0",
-    "typescript": "5.3.3",
-    "umi": "4.1.8"
+    "typescript": "5.3.3"
   },
   "engines": {
     "node": ">=16"
