@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.18-beta.0](http://codelab.msxf.com/gc-pbs/gc-configs-fe/compare/v1.1.0...v1.0.18-beta.0) (2024-06-25)
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* **ms-cli:** versions更新 ([7c711d2](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/7c711d231334d4e06c6d33943207816b5a50d70f))
+
+
+### ✏️ Documentation | 文档
+
+* **docs:** 初始化dumi文档 完成初步文档创建 ([da00356](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/da003562d9b318c131b084f6ff16ae6317c92d0f))
+* **ms-cli:** 添加devops-umi4模板 ([f9a1c08](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/f9a1c0867afdb60315dc1b4bd48d9afeb901224a))
+
 ## [1.1.0](http://codelab.msxf.com/gc-pbs/gc-configs-fe/compare/v1.0.12...v1.1.0) (2024-06-12)
 
 

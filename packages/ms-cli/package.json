@@ -1,6 +1,6 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.17",
+  "version": "1.0.18-beta.0",
   "description": "效能前端团队一体式脚手架工具",
   "keywords": [
     "脚手架工具",
@@ -46,8 +46,7 @@
     "madge": "6.0.0",
     "ora": "^5.4.0",
     "p-limit": "^3.1.0",
-    "ts-node": "^10",
-    "umi": "4.1.8"
+    "ts-node": "^10"
   },
   "devDependencies": {
     "@types/figlet": "^1.5.0",
@@ -55,9 +54,11 @@
     "@types/inquirer": "^8.0.0",
     "@types/jest": "^29",
     "@types/react-lazy-load-image-component": "1.6.3",
-    "@umijs/fabric": "^4.0.0",
     "cz-conventional-changelog": "^3.3.0",
     "father-build": "1.22.5",
     "standard-version": "^9.5.0"
+  },
+  "peerDependencies": {
+    "umi": "4.1.8"
   }
 }
