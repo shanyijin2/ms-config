@@ -1,61 +1,136 @@
 ---
-title: 快速开始
+title: 快速上手
 order: 1
 ---
 
-# MS-Configs
+### 环境准备
 
-Antd-MS 是基于 Ant Design 而开发的模板组件，根据马上云的实际业务场景提供更高级别的抽象，开箱即用。可以显著的提升开发马上云项目的效率，更加专注于业务。
+1. 安装 node。
 
-- <a>MsLayout</a> 解决布局的问题，提供开箱即用的菜单和面包屑功能
-- <a>MsTable</a> 表格模板组件，抽象网络请求和表格格式化
-- 表单模板组件，预设常见布局和行为
+首先得有 node，并确保 node 版本是 16.19 或以上，进入马消 **软件超市** 选择 **_node-v16.19.0-x64_** 版本安装
 
-在使用之前可以查看一下典型的 Demo 来判断组件是否适合你的业务。Antd-MS 是根据马上云业务场景提炼的, 预设了相当多的样式和行为。这些行为和样式更改起来会比较困难，如果你的业务需要丰富的自定义建议直接使用 Ant Design。
+2. 镜像切换
 
-## 公司 npm 镜像仓库
-
-`@msxf/antd-ms` 没有发布到公有的 npm 上，需要先设置公司的私有镜像
-
-```shell
+```bash
+# 马上消费镜像
 npm config set registry http://npm.msxf.com
 # or
 yarn config set registry http://npm.msxf.com
 ```
 
-## 前置依赖
+3. 安装 ms-cli
 
-请先检查项目中是否已安装以下依赖，已经安装 `@msxf/umiconfig` 则忽略
-
-```
-"react": ">=16.9.0",
-"react-dom": ">=16.9.0",
-"antd": ">=4.24.0"
-```
-
-## 安装
-
-`@msxf/antd-ms@2.x` 是基于 `antd@4.x` 开发的，目前还不支持 `antd@5.x`
-
-```shell
-npm install @msxf/antd-ms
-# or
-yarn add @msxf/antd-ms
+```bash
+# 马上消费镜像
+npm install -g @msxf/ms-cli@latest
+# 查看版本
+ms-cli -V
+v1.0.18
 ```
 
-## 配置
+4. 修改系统代理，绑定本机 ip 到指定域名
 
-如果 `@msxf/umiconfig >= 1.1.5` 要注意以下两点
+复制系统`C:\Windows\System32\drivers\etc`下的 **hosts**文件到桌面，修改完成之后在替换源文件
 
-1. 需要单独引入 antd 样式
-
-```css
-/** global.less */
-```
-
-2. 要确保 antd 样式在 antd-ms 组件之前引入
+- 新增如下配置
 
 ```
+# 金融云测试环境域名以 .msxfcloud.test 结尾
+127.0.0.1   dev1.msxfcloud.test
+# 马上云测试环境域名以 .msxf.msxfyun.test 结尾
+127.0.0.1   dev1.msxf.msxfyun.test
 
+
+127.0.0.1       localhost
+127.0.0.1       dev4.msxfyun.test
+127.0.0.1       dev1.msxfcloud.test
+127.0.0.1       dev3.msxfalb.test
+```
+
+:::info{title=注意}
+
+第一次修改 hosts 文件需联系《维科之家》**桌面运维**同事协助修改
+
+:::
+
+### 创建项目
+
+1. 先找个地方建个空目录。 （马消电脑建议在 E 盘规划）
+
+```bash
+$ mkdir myapp && cd myapp
+```
+
+2. 初始化项目
+
+```bash
+$ ms-cli create appname
+? 请选择开发脚手架: react
+? 请选择开发项目: umi4模板
+? 请输入项目名称(例: audit) testApp
+? 请输入项目简介: (例: 审计前管项目)) testApp
+✔ Waiting for file write...
+
+Successfully created project appname
+使用yarn安装依赖
+```
+
+### 参数选项
+
+使用 `ms-cli` 创建项目时，可用的参数如下：
+
+|   option   | description                                                  |
+| :--------: | :----------------------------------------------------------- |
+| `开发框架` | `React\|Vue（废弃）`                                         |
+| `项目版本` | `umi4 模板 \| umi3 模板 \| devops 模板 \| devops 模板(umi4)` |
+| `项目名称` | 项目 package.json 中的 name 字段                             |
+| `项目简介` | 项目 package.json 中的 description 字段                      |
+
+### 启动项目
+
+执行 `yarn start` 命令
+
+> 项目请使用 hosts 配置的域名，如 dev4.msxfyun.test 访问
+
+```bash
+$ yarn start
+yarn run v1.22.19
+$ yarn start:test
+$ cross-env UMI_ENV=test ms-cli dev
+info  - ms-cli V1.0.17
+info  - msResourceFreight
+info  - Umi v4.1.8
+info  - Preparing...
+info  - modifyMsxfDevToolLoadingHTML
+info  - msGzip
+info  - msTypingsCss
+[HPM] Proxy created: /api/  -> http://mscloud-dev7.msxf.msxfyun.test/
+        ╔════════════════════════════════════════════════════╗
+        ║ App listening at:                                  ║
+        ║  >   Local: http://localhost:8000                  ║
+ready - ║  > Network: http://172.17.164.182:8000             ║
+        ║                                                    ║
+        ║ Now you can open browser with the above addresses↑ ║
+        ╚════════════════════════════════════════════════════╝
+```
+
+### 部署发布
+
+1. 执行 `yarn build` 命令，
+
+```bash
+> umi build
+event - compiled successfully in 1179 ms (567 modules)
+event - build index.html
+```
+
+产物默认会生成到 `./dist` 目录下，
 
 ```
+./dist
+├── index.html
+├── umi.css
+└── umi.js
+```
+
+完成构建后，就可以把 dist 目录部署到服务器上了。

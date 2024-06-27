@@ -7,7 +7,7 @@ order: 3
 
 ## 版本号规范
 
-在组件库开发过程中可能需要在真实的项目中去调试，优先使用 `yarn link` 进行本地调试，确认无误之后再发布正式版本。
+在工具库开发过程中可能需要在真实的项目中去调试，优先使用 `yarn link` 进行本地调试，确认无误之后再发布正式版本。
 
 如果觉得当前改动比较大，担心发布之后会影响线上环境，可发布先行版本号，待稳定之后再发布正式版本。
 
@@ -35,9 +35,9 @@ X.Y.Z-T
 
 ## Git Message 规范
 
-项目中有配置 `commitizen`项目，执行 `yarn commmit` 之后回答它提出的问题，便可生成规范的 git message。如果命令找不到， 请在 `packages.json scripts` 添加 `"commit": "cz"`。
+项目中有配置 `commitizen`项目，执行 `yarn commmit` 之后回答它提出的问题，便可生成规范的 git message。
 
-也可以采用手写的方式遵循以下的规范，例如 `git commit -m "feat(ms-select): 新增 request 参数远程请求可选项目"`
+也可以采用手写的方式遵循以下的规范，例如 `git commit -m "feat(ms-cli): 新增 request 参数远程请求可选项目"`
 
 ```shell
 <type>(<scope>): <subject>
@@ -66,7 +66,7 @@ _scope_
 用于说明 commit 影响的范围，比如相关模块或组件的类型、名称。例如：
 
 ```
-fix(ms-select):
+fix(ms-cli):
 chore(deps):
 chore(build):
 ```
@@ -76,7 +76,7 @@ _subject_
 commit 的简单描述，不超过 50 个字符 - 以动词开头，使用第一人称现在时，比如 change，而不是 changed 或 changes - 第一个字母小写 - 结尾不加句号（.）
 
 ```
-fix(ms-select): 修复 postRes 属性默认参数不兼容问题
+fix(ms-cli): 修复 postRes 属性默认参数不兼容问题
 chore(deps): 更新 moment 至 2.24.0 版本
 chore(build): 修改生产环境命令配置
 ```
@@ -86,7 +86,7 @@ _body_
 Body 对本次 commit 的详细描述
 
 ```
-fix(ms-select): 修复 postRes 属性默认参数不兼容问题
+fix(ms-cli): 修复 postRes 属性默认参数不兼容问题
 
 默认 postRes 只处理了 res 映射到 {label: string, value: string | number} 类型，现在额外增加 text 属性变成 {label: string, text: string, value: string | number} 兼容更多场景
 ```
@@ -100,7 +100,7 @@ Footer 部分只用于两种情况。
 如果当前代码与上一个版本不兼容，则 Footer 部分以 BREAKING CHANGE 开头，后面是对变动的描述、以及变动理由和迁移方法。
 
 ```
-fix(ms-select): 统一远程数据请求方式
+fix(ms-cli): 统一远程数据请求方式
 
 BREAKING CHANGE: url 和 transform 参数被替换成 request, params 和 postRes，统一成标准的方式，原来的 props 废弃掉
 
@@ -111,7 +111,7 @@ BREAKING CHANGE: url 和 transform 参数被替换成 request, params 和 postRe
 如果当前 commit 针对某个 issue 或者 bug ，那么可以在 Footer 部分关闭。
 
 ```
-fix(ms-select): 修复 postRes 属性默认参数不兼容问题
+fix(ms-cli): 修复 postRes 属性默认参数不兼容问题
 
 fix #123
 ```

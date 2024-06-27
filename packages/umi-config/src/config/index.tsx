@@ -60,6 +60,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
     lessLoader: {
       javascriptEnabled: true,
       modifyVars: {
+        hack: 'true; @import "~@/styles/vars.less";',
         '@font-size-base': '12px',
         ...modifyVars
       }
