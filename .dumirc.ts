@@ -7,7 +7,9 @@ export default defineConfig({
   themeConfig: {
     logo: '/svgs/logo.svg',
     footer: 'Copyright © 2024 | 云平台部-前端研发团队',
-    socialLinks: { gitlab: 'http://codelab.msxf.com/gc-pbs/gc-configs-fe/-/tree/dev-sit' },
+    socialLinks: {
+      gitlab: 'http://codelab.msxf.com/gc-pbs/gc-configs-fe/-/tree/dev-sit'
+    },
     nav: [
       {
         title: '指南',
@@ -22,13 +24,17 @@ export default defineConfig({
         link: '/umi-config'
       },
       {
+        title: '组件',
+        link: 'http://ui.msxf.msxfyun.test/components'
+      },
+      {
         title: 'Wiki',
         link: '/wiki/standard-development'
+      },
+      {
+        title: '更新记录',
+        link: '/version/changelog'
       }
-      // {
-      //   title: '更新记录',
-      //   link: './packages/ms-cli/changelog'
-      // }
     ],
     showLineNum: true,
     prefersColor: {

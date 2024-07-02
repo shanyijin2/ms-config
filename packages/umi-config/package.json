@@ -1,6 +1,6 @@
 {
   "name": "@msxf/umiconfig",
-  "version": "2.0.13-beta-core.5",
+  "version": "2.0.12",
   "description": "效能前端团队前端资产合并升级包",
   "keywords": [
     "umi4"
@@ -23,8 +23,8 @@
     "lint": "ms-cli lint",
     "mf:remove": "umi mfsu remove --all",
     "ms:help": "ms-cli -V",
-    "release": "standard-version -a -n -i",
-    "release:beta": "standard-version -a -n -p beta --skip.tag false -i",
+    "release": "standard-version -a -n -i && bash scripts/move.sh",
+    "release:beta": "standard-version -a -n -p beta --skip.tag false -i && bash scripts/move.sh",
     "release:beta-core": "standard-version -a -n -p beta-core --skip.tag false -i && bash scripts/move.sh",
     "rm": "rm -rf node_modules",
     "start": "ms-cli dev",

@@ -875,7 +875,7 @@ JavaScript 编码规约主要包含编码风格、语言特性、注释、命名
 
 ### 2.2 原始类型
 
-> JS的数据类型包括 7 种原始类型（primitive type），即 Boolean, Null, Undefined, Number, String, Symbol (ES6 新定义), BigInt（ES11新定义），以及 Object 类型，[了解更多](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)。这个章节主要介绍原始类型相关的规约。
+> JS 的数据类型包括 7 种原始类型（primitive type），即 Boolean, Null, Undefined, Number, String, Symbol (ES6 新定义), BigInt（ES11 新定义），以及 Object 类型，[了解更多](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)。这个章节主要介绍原始类型相关的规约。
 
 - 2.2.1【强制】不要使用 new Number/String/Boolean。eslint: [no-new-wrappers](https://eslint.org/docs/rules/no-new-wrappers)
 
@@ -2068,9 +2068,9 @@ JavaScript 编码规约主要包含编码风格、语言特性、注释、命名
   export default Component;
   ```
 
-- 2.7.12【参考】模块开发者选择EMS和CJS时，需要判断运行时环境：如果你的模块是只面向浏览器的则选择ESM；如果你的模块是只面向Node.js的则选择CJS，并且确定遵循[CJS命名空间规则](https://nodejs.org/api/esm.html#esm_commonjs_namespaces)；如果你的模块是2者都要兼容的，则ESM和CJS都要支持。
+- 2.7.12【参考】模块开发者选择 EMS 和 CJS 时，需要判断运行时环境：如果你的模块是只面向浏览器的则选择 ESM；如果你的模块是只面向 Node.js 的则选择 CJS，并且确定遵循[CJS 命名空间规则](https://nodejs.org/api/esm.html#esm_commonjs_namespaces)；如果你的模块是 2 者都要兼容的，则 ESM 和 CJS 都要支持。
 
-  Node.js的模块，历史上Node.js遵循的是CommonJS，因此ES6 Module会有比较严重的兼容性问题。暂时没有特别好的解法，只能在Node.js中跟进运行时环境，判断使用模块标准。[讨论issue](https://github.com/nodejs/node/issues/33954)
+  Node.js 的模块，历史上 Node.js 遵循的是 CommonJS，因此 ES6 Module 会有比较严重的兼容性问题。暂时没有特别好的解法，只能在 Node.js 中跟进运行时环境，判断使用模块标准。[讨论 issue](https://github.com/nodejs/node/issues/33954)
 
 ### 2.8 操作符
 
@@ -2424,7 +2424,7 @@ JavaScript 编码规约主要包含编码风格、语言特性、注释、命名
 
 - 2.10.4【推荐】生产环境禁止使用 console。eslint: [no-console](https://eslint.org/docs/rules/no-console)
 
-  - 可以使用console.warn/error
+  - 可以使用 console.warn/error
 
   `console` 语句通常在调试阶段使用，发布上线前，应该去掉代码里所有的 `console` 语句。
 
@@ -2866,7 +2866,7 @@ JavaScript 编码规约主要包含编码风格、语言特性、注释、命名
 
 ## 配套工具
 
-- [@msxf/umiconfig/lib/eslint](http://npm.msxf.com/#/detail/@msxf/umiconfig):本规约配套的 [ESLint](http://eslint.org/) 规则包
+- [@msxf/umiconfig/lib/eslint](https://gitlab.msxf.com/chuanjiang.ran/ms-cli/tree/dev-sit/packages/umi-config/src):本规约配套的 [ESLint](http://eslint.org/) 规则包
 
 ## 参考资料
 

@@ -702,4 +702,4 @@ TypeScript 是微软开发的一款开源编程语言，它是 JavaScript 的超
 
 ## 配套工具
 
-- [@msxf/umiconfig/lib/eslint](http://npm.msxf.com/#/detail/@msxf/umiconfig):本规约配套的 [ESLint](http://eslint.org/) 规则包
+- [@msxf/umiconfig/lib/eslint](https://gitlab.msxf.com/chuanjiang.ran/ms-cli/tree/dev-sit/packages/umi-config/src):本规约配套的 [ESLint](http://eslint.org/) 规则包

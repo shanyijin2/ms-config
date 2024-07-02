@@ -5,14 +5,15 @@ import pkg from '../../package.json';
 /**
  * 当前版本
  */
-const pkgVersions = `ms-cli V${pkg.version}`;
-const MsVersions = `${chalk.hex('rgb(66,179,194)')('info')}  - ${chalk.hex('#DEADED')(
-  pkgVersions
-)}`;
+const pkgVersion = `V${pkg.version}`;
+
+const chalkVersion = chalk.hex('#DEADED')(`ms-cli ${pkgVersion}`);
+
+const MsVersions = `${chalk.hex('rgb(66,179,194)')('info')}  - ${chalkVersion}`;
 
 /**
  * 控制台动画展示
- * @param {promises} fn promises函数
+ * @param {Promise} fn promises函数
  * @param {string} message 提示信息
  * @param  {...any} args promises函数更多参数
  */
@@ -31,4 +32,4 @@ const wrapLoading = async (fn: Function, message: string, ...args: any) => {
   }
 };
 
-export { MsVersions, wrapLoading };
+export { MsVersions, pkgVersion, wrapLoading };

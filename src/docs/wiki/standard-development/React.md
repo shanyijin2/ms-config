@@ -242,7 +242,7 @@ group:
 
 - 1.5.6【推荐】不要使用危险属性。eslint: [react/no-danger](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-danger.md)
 
-  React中的危险属性是指那些已知会引起应用程序漏洞的属性。这些属性命名为 `dangerouslyXyz` 已经清楚地表明它们是危险的，应该尽量避免使用。[详细文档](https://facebook.github.io/react/tips/dangerously-set-inner-html.html)
+  React 中的危险属性是指那些已知会引起应用程序漏洞的属性。这些属性命名为 `dangerouslyXyz` 已经清楚地表明它们是危险的，应该尽量避免使用。[详细文档](https://facebook.github.io/react/tips/dangerously-set-inner-html.html)
 
   ```jsx | pure
   // bad
@@ -561,7 +561,7 @@ group:
 
 - 2.2.5【强制】禁止使用已经废弃的方法。eslint: [react/no-deprecated](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-deprecated.md)
 
-  随着React版本升级，有些方法逐渐被弃用。
+  随着 React 版本升级，有些方法逐渐被弃用。
 
   ```jsx | pure
   // bad
@@ -654,7 +654,7 @@ group:
 
 - 2.2.7【强制】不要使用 componentWillMount、componentWillReceiveProps、componentWillUpdate。
 
-  不要再使用 [componentWillMount](https://reactjs.org/docs/react-component.html#unsafe_componentwillmount) 、[componentWillReceiveProps](https://reactjs.org/docs/react-component.html#unsafe_componentwillreceiveprops)、[componentWillUpdate](https://reactjs.org/docs/react-component.html#unsafe_componentwillupdate)。使用这些生命周期方法通常会导致错误和不一致，因此React 计划在17版本删掉这些方法。
+  不要再使用 [componentWillMount](https://reactjs.org/docs/react-component.html#unsafe_componentwillmount) 、[componentWillReceiveProps](https://reactjs.org/docs/react-component.html#unsafe_componentwillreceiveprops)、[componentWillUpdate](https://reactjs.org/docs/react-component.html#unsafe_componentwillupdate)。使用这些生命周期方法通常会导致错误和不一致，因此 React 计划在 17 版本删掉这些方法。
 
   - componentWillMount() 可以用 constructor() 或 componentDidMount() 替代；
   - componentWillReceiveProps() 可以用 componentDidUpdate() 或其他方式替换；
@@ -668,7 +668,7 @@ group:
 
 - 2.2.8【强制】不要在 componentWillUpdate 内改变 state 值。eslint: [react/no-will-update-set-state](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-will-update-set-state.md)
 
-  首先，不要再使用 componentWillUpdate，[React 未来在17版本计划删掉 componentWillUpdate](https://reactjs.org/docs/react-component.html#unsafe_componentwillupdate)。通常可以用 componentDidUpdate() 替代。使用[rename-unsafe-lifecycles codemod](https://github.com/reactjs/react-codemod#rename-unsafe-lifecycles)自动更新组件。
+  首先，不要再使用 componentWillUpdate，[React 未来在 17 版本计划删掉 componentWillUpdate](https://reactjs.org/docs/react-component.html#unsafe_componentwillupdate)。通常可以用 componentDidUpdate() 替代。使用[rename-unsafe-lifecycles codemod](https://github.com/reactjs/react-codemod#rename-unsafe-lifecycles)自动更新组件。
 
   不要在 componentWillUpdate 调用 this.setState()。若你需要更新状态响应属性的变更，使用 [getDerivedStateFromProps()](https://react.docschina.org/docs/react-component.html#static-getderivedstatefromprops) 代替。在 componentWillUpdate 中改变 state 的值可能会引起组件的不确定状态。
 
@@ -830,7 +830,7 @@ group:
 
 - 2.3.6【推荐】不要使用模糊的类型检查器。eslint: [react/forbid-prop-types](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/forbid-prop-types.md)
 
-  不要使用模糊的类型验证，比如 any, array, object。它们可以用其他明确的类型代替。any可以替换为任意类型，array 和 object 可以分别替换为 arrayOf 和 shape。
+  不要使用模糊的类型验证，比如 any, array, object。它们可以用其他明确的类型代替。any 可以替换为任意类型，array 和 object 可以分别替换为 arrayOf 和 shape。
 
   ```jsx | pure
   // bad
@@ -947,7 +947,7 @@ group:
 
 - 2.3.10【强制】禁止将 children 作为属性名。eslint: [react/no-children-prop](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-children-prop.md)
 
-  使用 JSX 时，`children` 应嵌套在开始和结束标签之间。不使用JSX时，应将 `children` 作为附加参数传递给 `React.createElement`。
+  使用 JSX 时，`children` 应嵌套在开始和结束标签之间。不使用 JSX 时，应将 `children` 作为附加参数传递给 `React.createElement`。
 
   ```jsx | pure
   // bad
@@ -1049,7 +1049,7 @@ group:
   }
   ```
 
-  bad case 中假设 value 为1，有两个 setState 操作在同一个批处理中执行，实际执行的是：
+  bad case 中假设 value 为 1，有两个 setState 操作在同一个批处理中执行，实际执行的是：
 
   ```
   setState({ value: 1 + 1 })
@@ -1194,10 +1194,10 @@ group:
 
   - 3.2.1 公共组件
 
-    > 如果是组件文件则使用大驼峰命名，如MyCompont.tsx如果组件是一个文件目录，则组件入口文件命名为index.tsx
+    > 如果是组件文件则使用大驼峰命名，如 MyCompont.tsx 如果组件是一个文件目录，则组件入口文件命名为 index.tsx
 
   - 3.2.2 路由组件
-    > pages下的路由文件推荐使用小驼峰命名，且应该组件函数名称应该与文件名保持一致路由对应的业务组件单独放在页面对应的components下
+    > pages 下的路由文件推荐使用小驼峰命名，且应该组件函数名称应该与文件名保持一致路由对应的业务组件单独放在页面对应的 components 下
 
   ```jsx | pure
   // bad
@@ -1216,7 +1216,7 @@ group:
 
   ```
 
-- 3.3【推荐】路由路径命名：使用小驼峰风格命名,保持跟pages下文件层级基本一致
+- 3.3【推荐】路由路径命名：使用小驼峰风格命名,保持跟 pages 下文件层级基本一致
 
   ```jsx | pure
   // bad
@@ -1556,7 +1556,7 @@ group:
 
 ## 配套工具
 
-- [@msxf/umiconfig/lib/eslint](http://npm.msxf.com/#/detail/@msxf/umiconfig):本规约配套的 [ESLint](http://eslint.org/) 规则包
+- [@msxf/umiconfig/lib/eslint](https://gitlab.msxf.com/chuanjiang.ran/ms-cli/tree/dev-sit/packages/umi-config/src):本规约配套的 [ESLint](http://eslint.org/) 规则包
 
 ## 参考资料
 

@@ -1,6 +1,6 @@
 {
   "name": "@msxf/ms-cli",
-  "version": "1.0.18-beta.0",
+  "version": "1.0.18",
   "description": "效能前端团队一体式脚手架工具",
   "keywords": [
     "脚手架工具",
@@ -22,9 +22,9 @@
   "scripts": {
     "build": "father-build",
     "jscpd": "jscpd --format typescript --reporters console --verbose src/",
-    "release": "standard-version -a -n -i",
-    "release:beta": "standard-version -a -n -p beta --skip.tag false -i",
-    "release:beta-core": "standard-version -a -n -p beta-core --skip.tag false -i",
+    "release": "standard-version -a -n -i && bash scripts/move.sh",
+    "release:beta": "standard-version -a -n -p beta --skip.tag false -i && bash scripts/move.sh",
+    "release:beta-core": "standard-version -a -n -p beta-core --skip.tag false -i && bash scripts/move.sh",
     "rm": "rm -rf node_modules"
   },
   "dependencies": {

@@ -107,17 +107,13 @@ group:
   /* bad */
   .selector {
     background-color: rgba(0, 0, 0, 0.5);
-    box-shadow:
-      0px 1px 2px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   }
 
   /* good */
   .selector {
     background-color: rgba(0, 0, 0, 0.5);
-    box-shadow:
-      0px 1px 2px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   }
   ```
 
@@ -163,14 +159,14 @@ group:
   ```css
   /* bad */
   .selector {
-    padding-left: 15px;
     margin-left: 10px;
+    padding-left: 15px;
   }
 
   /* good */
   .selector {
-    padding-left: 15px;
     margin-left: 10px;
+    padding-left: 15px;
   }
   ```
 
@@ -206,16 +202,16 @@ group:
   .selector,
   .selector-secondary,
   .selector-third {
-    padding: 15px;
     margin-bottom: 15px;
+    padding: 15px;
   }
 
   /* good */
   .selector,
   .selector-secondary,
   .selector-third {
-    padding: 15px;
     margin-bottom: 15px;
+    padding: 15px;
   }
   ```
 
@@ -239,18 +235,18 @@ group:
   /* bad */
   .selector {
     /* comment */
+    padding-right: 15px; * comment */
+
     padding-left: 15px;
-    /* comment */
-    padding-right: 15px;
   }
 
   /* good */
   .selector {
-    /* comment */
-    padding-left: 15px;
+    * comment */
 
-    /* comment */
-    padding-right: 15px;
+    padding-right: 15px; * comment */
+
+    padding-left: 15px;
   }
   ```
 
@@ -369,14 +365,14 @@ group:
   ```css
   /* bad */
   .selector {
-    opacity: 0.5;
     left: -0.5px;
+    opacity: 0.5;
   }
 
   /* good */
   .selector {
-    opacity: 0.5;
     left: -0.5px;
+    opacity: 0.5;
   }
   ```
 
@@ -418,18 +414,13 @@ group:
     float: right;
     width: 100px;
     height: 100px;
-    border: 1px solid #e5e5e5;
-
-    /* 排版 */
-    font:
-      normal 13px 'Helvetica Neue',
-      sans-serif;
+    color: #333; d #e5e5e
+    font: normal 13px 'Helvetica Neue', sans-serif;
     line-height: 1.5;
-    color: #333;
-    text-align: center;
-
-    /* 外观 */
+    text-align: center; 33;
+    te
     background-color: #f5f5f5;
+    border: 1px solid #e5e5e5;
 
     /* 其他 */
     opacity: 1;
@@ -560,8 +551,8 @@ group:
 
   ```css
   .btn {
-    background: #ccc;
     font-weight: bold;
+    background: #ccc;
     @include transition(background 0.5s ease);
 
     .icon {
@@ -626,7 +617,7 @@ group:
 
 ## 配套工具
 
-- [@msxf/umiconfig/lib/stylelint](http://npm.msxf.com/#/detail/@msxf/umiconfig)：本规约配套的 [stylelint](https://stylelint.io/) 规则包
+- [@msxf/umiconfig/lib/stylelint](https://gitlab.msxf.com/chuanjiang.ran/ms-cli/tree/dev-sit/packages/umi-config/src)：本规约配套的 [stylelint](https://stylelint.io/) 规则包
 
 ## 参考资料
 

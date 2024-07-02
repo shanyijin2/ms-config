@@ -10,6 +10,7 @@ import {
   jecpdCommand,
   jestCommand,
   MsVersions,
+  pkgVersion,
   verifyCommitFn
 } from './utils/index';
 
@@ -36,7 +37,19 @@ commander.on('--help', () => {
 /**
  * 版本号信息
  */
-commander.version(`v${require('../package.json').version}`).usage('<command> [option]');
+commander.version(pkgVersion).usage('<command> [option]');
+
+/**
+ * 编译启动
+ */
+commander
+  .command('v')
+  .alias('-v')
+  .alias('V')
+  .alias('-V')
+  .action(() => {
+    console.log(pkgVersion);
+  });
 
 /**
  * 编译启动
@@ -121,8 +134,10 @@ commander
 commander
   .command('lint')
   .description(chalk.cyan('lint检查'))
-  .action(() => {
-    execUmiCommand('lint');
+  .allowUnknownOption() // 允许未知选项，这样Jest的参数就不会被 commander 解析了
+  .action((_options, command) => {
+    const jestArguments = command.args;
+    execUmiCommand('lint', jestArguments);
   });
 
 /**

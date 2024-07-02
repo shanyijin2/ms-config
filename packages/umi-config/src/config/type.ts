@@ -7,12 +7,11 @@ export type umiConfigType = IConfig & IConfigFromPlugins;
 
 export type ConfigType = umiConfigType & {
   define?: {
-    'process.env.MSCLOUD_ENV_FE'?: 'sit' | 'uat' | 'test' | 'online';
-    'process.env.MSCLOUD_ENV_BFE'?: 'sit' | 'uat' | 'test' | 'online';
+    'process.env.MSCLOUD_ENV'?: string;
   };
   /**
    * less 变量
-   *  @example 
+   *  @example
    * {
       '@ant-prefix': PROJECT_CONFIG.NAME + '-ant', // ant前缀 样式隔离,
       '@define-prefix': PROJECT_CONFIG.NAME,
@@ -29,7 +28,7 @@ export type ConfigType = umiConfigType & {
   resourceFreight?: 'splitChunk' | 'cdn' | 'cdnAndChunk';
   /**
    * openApi自动生成文件
-   * @example 
+   * @example
    * [
       {
         // 生成文件名

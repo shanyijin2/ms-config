@@ -33,5 +33,3 @@ group:
 ## 工具
 
 <a href="https://gitlab.msxf.com/mscloud/cloud-config" target="_blank">Gitlab--@msxf/ms-umiconfig</a>
-
-<a href="http://npm.msxf.com/#/detail/@msxf/umiconfig" target="_blank">npm--@msxf/ms-umiconfig</a>
