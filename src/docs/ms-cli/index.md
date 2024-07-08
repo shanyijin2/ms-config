@@ -2,130 +2,308 @@
 order: 1
 ---
 
-# 命令
+# 工具
 
-## ms-cli v
+## ms-cli create|c [app-name]
 
-查看 ms-cli 版本，等同于 ms-cli V | -V | -v。
+根据项目模板快速创建项目
 
-```
-$ ms-cli v
-V1.0.18
-```
+- umi4 模板 `推荐`
+- umi3 模板
+- devops 模板(umi4) `推荐`
+- devops 模板
 
-## ms-cli help
+## ms-cli jscpd [options]
 
-显示命令的帮助
+重复代码检测工具
+
+- 检查范围 src
+- 重复阈值 5%，支持 --threshold 参数修改默认阈值
+- 忽略 .gitignore 配置命中的文件
+- 起始检测最小代码行数 10
+- 支持文件类型
+  - javascript
+  - typescript
+  - less
+  - css
+  - sass
+  - scss
+  - json
+  - jsx
+  - tsx
+  - markdown
+
+## ms-cli check-naming
+
+`1.0.18`
+
+文件命名检测工具
+
+命名规约
+
+1. 关于目录
+
+- 指定校验 src 目录
+- 指定校验文件目录 components, constants, models, pages,routes, service,utils, styles, hooks
+- 约定 `pages` 为路由目录
+- 约定 `components` 为组件目录
+- 约定 `__test__` 为测试目录
+- 组件目录以`大驼峰`命名，不能包含 下划线、中划线等特殊字符
+- 路由目录以`小驼峰`命名，不能包含 下划线、中划线特等殊字符
+- 其他目录以`小驼峰`命名，不能包含 下划线、中划线特等殊字符
+- 测试目录约定定义在测试对象同级，且以 `__test__` 命名
+
+2. 关于文件
+
+- 约定以 index|data|config|util|use[A-Z][a-zA-Z] 命名的文件，为免校验文件
+- 路由组件 .jsx, .tsx 以`小驼峰`命名，不能包含下划线、中划线等特殊字符
+- 组件文件 .jsx, .tsx 以`大驼峰`命名，不能包含下划线、中划线等特殊字符
+- 普通文件 .less, .ts, .js .svg, .png, .json 等，以`小驼峰`命名，不能包含下划线、中划线等特殊字符
+
+参考结构
 
 ```bash
-$ ms-cli help
-Usage: cli <command> [option]
-
-$ ms-cli -v
-Usage: cli <command> [option]
-
-Options:
-  -V, --version                  output the version number
-  -h, --help                     display help for command
-
-Commands:
-  v|V
-  dev                            Start development server
-  build                          Build the project
-  deadcode                       检测死代码
-  verify-commit <message...>     commit message 校验
-  check-naming                   文件命名检测
-  generate|g                     文件生成，参考umi
-  mfsu [options] <name>          执行 mfsu
-  lint                           lint检查
-  test                           运行测试用例
-  setup                          项目升级
-  jscpd [options]                重复代码检测
-  preview                        预览dist文件
-  clean                          清空 node_modules, yarn.lock, and pnpm.lock files (if present)
-  run                            运行 TypeScript 和 ESM 文件
-  create|c [options] <app-name>  新建项目
-  help [command]                 display help for command
-
+├── src
+│   ├── components                  // 项目内公共组件目录
+│   │   └── Demo                    // 组建目录大驼峰命名
+│   │      ├── components           // 存在两个及以上子组件时需存放于components下(可选)
+│   │      ├── DemoChild.tsx        // 子组件
+│   │      ├── index.tsx
+│   │      ├── useTable.(ts|x)      // 逻辑封装
+│   │      ├── config.(ts|x)        // 组件配置
+│   │      ├── data.(ts|x)          // 组件数据
+│   │      ├── type.ts              // 类型定义
+│   │      ├── style.less           // 样式
+│   │      ├── style.less.d.ts
+│   │      └──__tests__             // 组件测试目录
+│   │          ├── __snapshots__    // 快照文件目录
+│   │          ├── demo.test.tsx    // 快照测试 xxx.test.(ts|x)
+│   │          ├── index.test.tsx   // UI测试1 xxx.test.(ts|x)
+│   │          ├── child.test.tsx   // UI测试2 xxx.test.(ts|x)
+│   │          └── config.ts        // 测试文件使用的配置或方法，小驼峰命名
+│   │
+│   ├── constants                   // 公共变量目录
+│   │   ├── index.ts                //小驼峰格式
+│   │   ├── constants.ts            //小驼峰格式
+│   │   └── config.ts
+│   │
+│   ├── layouts                     // 布局组件
+│   │   ├── components              // 同公共组件目录
+│   │   └── SecurityLayout.tsx      // 大驼峰格式
+│   │
+│   ├── models                      // 全局数据管理
+│   │   ├── global.ts
+│   │   └── index.ts
+│   │
+│   ├── hooks                      // 公共hook
+│   │   ├── useAppData.ts
+│   │   └── useRefresh.ts
+│   │
+│   ├── pages                       // 页面
+│   │   └── list                    // 列表目录 （小驼峰目录方式）
+│   │       ├── components          // 同公共组件目录
+│   │       └── index.tsx
+│   │
+│   ├── routes                      // 路由配置
+│   │   └── index.ts
+│   │
+│   ├── utils                       // 公共工具函数方法目录
+│   │   └── __tests__               //公共工具函数的测试代码目录
+│   │   └── index.ts
+│   │
+│   ├── service                     // 接口服务ts
+│   │   └── api.ts
+│   │
+│   ├── styles                      // 样式目录
+│   │   ├── common.less             // 公共样式
+│   │   ├── reset.less              // 重置样式
+│   │   └── vars.less               // 全局样式变量
+│   │
+│   ├── types                       // 类型目录
+│   │   ├── index.ts
+│   │   ├── common.ts               // 公共类型
+│   │   ├── API.d.ts                // declare namespace 定义的接口数据
+│   │   ├── xxx.d.ts
+│   │   └── .....
+│   │
+│   ├── app.tsx                     // 入口
+│   ├── global.less                 // 全局样式文件
+│   ├── loading.tsx                 // 页面按需加载loading
+│   ├── overrides.less              // 覆盖第三方库样式，高优先级全局样式文件
+│   └── global.ts                   // 公共脚本：如dayjs注入、qiankun环境区分
 ```
 
-## ms-cli dev
+## ms-cli test
 
-启动在浏览器中运行的开发服务器，并监视源文件变化，自动热加载。
+单元测试工具
+
+- 支持 jest 参数配置
+- 支持 单元测试、快照测试
+- 内置依赖 jest、@testing-library/react、@testing-library/jest-dom 断言
 
 ```bash
-$ ms-cli dev
+
+$yarn test
+info  - generate files
+ PASS  src/utils/reverseApiData.test.ts
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.894 s, estimated 1 s
+Ran all test suites.
 ```
 
-默认使用 8000 端口，如果 8000 端口被占用，将会使用 8001 端口，以此类推。 你可以通过 env 文件配置环境变量 PORT 来指定开发端口号。
+推荐将测试文件和被测模块放在同一级目录，这样可以方便查看测试文件以便理解模块的功能
 
-```bash
-ms-cli dev
-$ cross-env UMI_ENV=test ms-cli dev
-info  - ms-cli V1.0.15
-info  - msResourceFreight
-info  - Umi v4.1.8
-info  - Preparing...
-info  - modifyMsxfDevToolLoadingHTML
-info  - msGzip
-info  - msTypingsCss
-[HPM] Proxy created: /portal  -> http://mscloud-dev4.msxf.msxfyun.test
-[HPM] Proxy created: /noauth  -> http://mscloud-dev4.msxf.msxfyun.test
-        ╔════════════════════════════════════════════════════╗
-        ║ App listening at:                                  ║
-        ║  >   Local: http://localhost:8010                  ║
-ready - ║  > Network: http://172.17.164.182:8010             ║
-        ║                                                    ║
-        ║ Now you can open browser with the above addresses↑ ║
-        ╚════════════════════════════════════════════════════╝
+#### 单元测试
+
+```ts
+.
+└── utils
+    ├── reverseApiData.test.tss
+    └── reverseApiData.ts
+
+// utils/reverseApiData.ts
+export async function reverseApiData(url: string, fetcher = fetch) {}
 ```
 
-开启开发服务会提供一个 Network 的链接，你可以在能访问到你当前运行设备的其他设备中预览页面。
+```ts
+import { reverseApiData } from './reverseApiData';
 
-:::info
+// 测试用例名字表明测试的目的
+test('reverseApiData use fetcher to request url', async () => {
+  // 测试用例以 3A 的结构来写
 
-马上云项目需要使用 hosts 域名进行访问
+  // Arrange 准备阶段，准备 mock 函数或者数据
+  const fetcher = jest.fn().mockResolvedValue({
+    json: () => Promise.resolve()
+  });
+
+  // Act 执行被测对象
+  await reverseApiData('https://api.end/point', fetcher);
+
+  // Assert 断言测试结果
+  expect(fetcher).toBeCalledWith('https://api.end/point');
+});
+```
+
+#### UI 测试
+
+- 使用 jest 的 snapshot
+
+```ts
+// /Greet/Greet.test.tsx
+import { render } from '@testing-library/react';
+import React from 'react';
+import Greet from './Greet';
+
+test('renders Greet without name by snapshot', () => {
+  const { container } = render(<Greet />);
+  expect(container).toMatchSnapshot();
+});
+```
+
+执行 ms-cli test 后会在测试用例同级目录会生成 **\_\_snapshots\_\_** 文件夹和用例的 snapshot，请加入到版本管理中。
+
+- 使用 jest 的 inline snapshot
+
+```ts
+// /Greet.test.tsx
+test('renders Greet without name by inline snapshot', () => {
+  const { container } = render(<Greet />);
+
+  expect(container).toMatchInlineSnapshot();
+});
+```
+
+组件行为判断
+
+```ts
+// Greet.test.tsx
+test('Greet click', async () => {
+  const onClick = jest.fn();
+  const { container } = render(<Greet onClick={onClick} />);
+
+  const greetDom = screen.getByText('Anonymous');
+  await fireEvent.click(screen.getByText(/hello/i));
+
+  expect(onClick).toBeCalledTimes(1);
+});
+```
+
+更多 <a href="https://github.com/testing-library/jest-dom" target="_blank">断言 API</a>
+
+## ms-cli preview
+
+ms-cli preview 命令会在本地启动一个静态 Web 服务器，将 dist 文件夹运行在 http://127.0.0.1:4172, 用于预览`构建后产物`, 支持 proxy、mock 等设置。
+
+--port 服务的运行端口， --host 服务运行的 hostname。
+
+:::info{title=注意}
+
+qiankun: { // 预览时需要关掉 qiankun 配置 slave: {} }
 
 :::
 
-## ms-cli build
-
-编译构建 web 产物。通常需要针对部署环境，做特定的配置和环境变量修改。相关详情，请查阅部署。
-
-```
-$ umi build
-
-✔ Webpack
-  Compiled successfully in 5.54s
-
-  DONE  Compiled successfully in 5547ms
-
-Build success.
-✨  Done in 9.77s.
-```
-
-默认产物输出到项目的 dist 文件夹，你可以通过修改配置 outputPath 指定产物输出目录。 默认编译时会将 public 文件夹内的所有文件，原样拷贝到 dist 目录
-
-## ms-cli setup
-
-初始化项目，会做临时文件的生成等操作。通常在 package.json 的 npm 的 `postinstall`|`prepare` 钩子里设置。
-
-```json
-{
-  "scripts": { "postinstall": "umi setup" }
-}
-```
-
-## ms-cli lint
-
-lint 用于检查及修正代码是否符合规则。
+```bash
+$ ms-cli preview
+#  or
+$ ms-cli preview --port 4172
 
 ```
-支持只校验 js、ts、tsx、jsx 类型文件： ms-cli lint --eslint-only
 
-支持只校验 css、less 等样式文件： ms-cli lint --stylelint-only
+现在 preview 命令会将服务器运行在 http://127.0.0.1:4172.
 
-支持校验 cssinjs 模式校验： ms-cli lint --stylelint-only --cssinjs
+以下用户配置在 preview 时也会生效
 
-修正代码：ms-cli lint --fix
+- proxy
+- https
+- mock
+
+## ms-cli verify-commit
+
+commit message 信息验证插件，通常和 husky 搭配使用。
+
+.husky/commit-msg 做如下配置，
+
+```sh
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+npx ms-cli verify-commit $1
 ```
+
+## ms-cli generate|g
+
+继承 umi generate 的增量生成文件工具
+
+不加任何参数时会给交互式的生成器选择。
+
+```bash
+$ ms-cli g
+# 或
+$ ms-cli generate
+info  - msResourceFreight
+? Pick generator type » - Use arrow-keys. Return to submit.
+>   Create Pages -- Create a umi page by page name
+    Enable Prettier -- Setup Prettier Configurations
+    Enable Tailwind CSS -- Setup Tailwind CSS configuration
+    Enable Dva -- Configuration, Dependencies, and Model Files for Dva
+    Generate Component -- Generate component boilerplate code
+    Generate mock -- Generate mock boilerplate code
+    Enable E2E Testing with Cypress -- Setup Cypress Configuration
+    Generator api -- Generate api route boilerplate code
+    Generate Precommit -- Generate precommit boilerplate code
+```
+
+也可以指定参数。
+
+```
+# 生成路由文件
+$ ms-cli g page index --typescript --less
+```
+
+## ms-cli clean
+
+解决项目依赖问题，实现一键清空重装

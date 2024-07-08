@@ -6,6 +6,7 @@ const execUmiCommand = (command: string, options?: string[]) => {
   try {
     const countOptions = options?.join(' ');
     // 子进程  stdio: 'inherit' 继承父进程
+    console.log(command, countOptions, '++++++++');
     execSync(`npx umi ${command} ${countOptions}`, { stdio: 'inherit' });
   } catch (error) {
     console.error(chalk.hex('#e4da65')('执行命令失败'));

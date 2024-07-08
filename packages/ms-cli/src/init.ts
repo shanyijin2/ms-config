@@ -109,8 +109,10 @@ commander
   .command('generate')
   .alias('g')
   .description(chalk.cyan('文件生成，参考umi'))
-  .action(() => {
-    execUmiCommand('generate');
+  .allowUnknownOption()
+  .action((_options, command) => {
+    const jestArguments = command.args;
+    execUmiCommand('generate', jestArguments);
   });
 
 /**
@@ -146,7 +148,7 @@ commander
 commander
   .command('test') // 不使用<jestArguments...>来捕获所有后续参数作为一个整体
   .description(chalk.cyan('运行测试用例'))
-  .allowUnknownOption() // 允许未知选项，这样Jest的参数就不会被 commander 解析了
+  .allowUnknownOption() // 允许未知选项
   .action((_options, command) => {
     const jestArguments = command.args;
     // 执行Jest命令
@@ -191,8 +193,10 @@ commander
 commander
   .command('preview')
   .description(chalk.cyan('预览dist文件'))
-  .action(() => {
-    execUmiCommand('preview');
+  .allowUnknownOption() // 允许未知选项
+  .action((_options, command) => {
+    const jestArguments = command.args;
+    execUmiCommand('preview', jestArguments);
   });
 
 /**

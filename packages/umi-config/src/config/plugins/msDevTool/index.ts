@@ -9,7 +9,7 @@ const assetsDir = join(__dirname, './assets');
 export default (api: IApi) => {
   api.skipPlugins(['devTool']);
   api.addBeforeMiddlewares(async () => {
-    console.log(chalk.gray('info  - modifyMsxfDevToolLoadingHTML'));
+    console.log(chalk.gray('info  - msModifyMsxfDevToolLoadingHTML'));
     if (process.env.OKAM) return [];
     // get loading html
     const $ = await api.applyPlugins<typeof cheerio>({
