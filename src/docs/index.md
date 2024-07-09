@@ -24,9 +24,9 @@ features:
 
   - title: Umi4
     emoji: 🍚
-    description: 在Umi4基础上，新增系列插件完成业务适配和性能优化
+    description: Umi4增强，新增系列插件完成业务适配和性能优化
 
   - title: Jest
     emoji: 🐞
-    description: Jest
+    description: Jest集成
 ---

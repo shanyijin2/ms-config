@@ -6,6 +6,14 @@ import type { IConfig } from '@umijs/preset-umi';
 export type umiConfigType = IConfig & IConfigFromPlugins;
 
 export type ConfigType = umiConfigType & {
+  /**
+   * 引入 less 变量
+   * @example
+   * true
+   * 设置为 true，则默认引入 src/styles/vars.less
+   * 设置为 字符串，则指定引入路径
+   */
+  lessVariable?: boolean | string;
   define?: {
     'process.env.MSCLOUD_ENV'?: string;
   };

@@ -81,7 +81,7 @@ Successfully created project appname
 
 |   option   | description                                                  |
 | :--------: | :----------------------------------------------------------- |
-| `开发框架` | `React\|Vue（废弃）`                                         |
+| `开发框架` | `React \| Vue（废弃）`                                       |
 | `项目版本` | `umi4 模板 \| umi3 模板 \| devops 模板 \| devops 模板(umi4)` |
 | `项目名称` | 项目 package.json 中的 name 字段                             |
 | `项目简介` | 项目 package.json 中的 description 字段                      |
