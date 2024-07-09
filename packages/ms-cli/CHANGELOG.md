@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.20](http://codelab.msxf.com/gc-pbs/gc-configs-fe/compare/v1.1.0...v1.0.20) (2024-07-09)
+
+
+### 🚀 Chore | 构建/工程依赖/工具
+
+* **release:** 1.0.18-beta.0 ([195c781](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/195c781a883a1bbeb715f39121aa166946c1b7bb))
+* **release:** 2.0.13-beta-core.0 ([291d06b](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/291d06b83ec1798763dc7abd5d509dc6022f3241))
+* **release:** 2.0.13-beta-core.0 ([3da90be](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/3da90be6463c07ff14249cc9e73bfa925e777910))
+* **release:** 2.0.13-beta-core.1 ([6ab9595](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/6ab959532beacb772e0d31888ef075ef02af6e72))
+* **release:** 2.0.13-beta-core.1 ([03052be](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/03052be2bc74c790d9d3ef93253af0196cd2a68e))
+* **release:** 2.0.13-beta-core.2 ([0df45a6](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/0df45a6e24d9bc8f514b3655d4f6f9a5c3a969a1))
+* **release:** 2.0.13-beta-core.3 ([8f191a4](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/8f191a4efa0ebf7e21091263472013a6c1fba1f7))
+* **release:** 2.0.13-beta-core.4 ([fb38e10](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/fb38e107e6cb9240e3f50604963a6eab814a1f59))
+* **release:** 2.0.13-beta-core.5 ([28c0e1c](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/28c0e1c75147f93a483e8e5ce53d8cccf1e2dffc))
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* **docs:** 文档更新 ([49f4e42](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/49f4e42a42f075670ea6f58dc1e05eff0f466f21))
+* **ms-cli:** versions更新 ([7c711d2](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/7c711d231334d4e06c6d33943207816b5a50d70f))
+
+
+### ✏️ Documentation | 文档
+
+* **docs:** 初始化dumi文档 完成初步文档创建 ([da00356](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/da003562d9b318c131b084f6ff16ae6317c92d0f))
+* **FAQ:** 文档更新 ([97c7412](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/97c741295080e9831d18e7bbb28fa75b14d7919d))
+* **ms-cli:** 添加devops-umi4模板 ([f9a1c08](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/f9a1c0867afdb60315dc1b4bd48d9afeb901224a))
+* **ms-cli:** 文档更新 ([c61fb66](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/c61fb66a8205718611a6f688712d1defb2f56eba))
+* **ms-umiconfig:** 修复vars.less引用bug ([e704c1e](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/e704c1e333b48ca37426ecd67b9d4d60a0a310c5))
+* **script:** 新增脚本语法 ([9a2392e](http://codelab.msxf.com/gc-pbs/gc-configs-fe/commit/9a2392e0667da0c992c15845aa65c27ed4262599))
+
 ### [1.0.18-beta.0](http://codelab.msxf.com/gc-pbs/gc-configs-fe/compare/v1.1.0...v1.0.18-beta.0) (2024-06-25)
 
 
