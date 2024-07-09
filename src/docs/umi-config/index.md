@@ -8,9 +8,13 @@ order: 1
 
 ## modifyVars
 
-通过 `lessLoader` 来注册应用的 `less`变量。支持两种方式使用
+通过 `lessLoader` 来注册应用的 `less`变量。
 
-1. 项目基础变量，如 antd4 样式 prefixCls、少量重要的项目级容器样式
+项目基础变量，可以
+
+- 修改 antd 样式文件的 prefixCls、
+- 重置 antd 默认样式，如主题颜色、文字大小
+- 定义项目中少量重要的项目级容器样式
 
 ```ts
 // config/config.ts
@@ -24,9 +28,14 @@ const config = defineConfig({
 });
 ```
 
-2. 约定：/src/styles/vars.less 文件为全局样式变量声明文件，在该文件定义的样式可以在任何一个.less 中消费使用
+## lessVariable
 
-> umiconfig 内部通过 lessLoader hack 默认引入 styles/vars.less 文件
+- 类型：boolean | string
+- 默认值：false
+  - 设置为 true，则默认引入 **src/styles/vars.less** 作为全局样式变量声明文件
+  - 设置为 字符串，则指定引入路径，如 "@import "~@/styles/myVars.less";"
+
+全局样式变量声明文件，在该文件定义的样式可以在任何一个.less 中消费使用
 
 ```css
 // vars.less 定义颜色变量

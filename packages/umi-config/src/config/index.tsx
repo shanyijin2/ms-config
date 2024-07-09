@@ -8,10 +8,24 @@ const defineConfig = (config: ConfigType): umiConfigType => {
     plugins = [],
     theme: entryTheme,
     modifyVars,
+    lessVariable,
     ...otherConfig
   } = config;
 
   const entryPlugins: string[] = plugins instanceof Array ? ([...plugins] as string[]) : [];
+
+  // 项目基础 less变量
+  const entryModifyVars: Record<string, string> = {
+    '@font-size-base': '12px',
+    ...modifyVars
+  };
+
+  // less变量修改
+  if (lessVariable && typeof lessVariable === 'boolean') {
+    entryModifyVars.hack = 'true; @import "~@/styles/vars.less";';
+  } else if (typeof lessVariable === 'string') {
+    entryModifyVars.hack = `true; ${lessVariable}`;
+  }
 
   const result: ConfigType = {
     model: {},
@@ -59,11 +73,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
     },
     lessLoader: {
       javascriptEnabled: true,
-      modifyVars: {
-        hack: 'true; @import "~@/styles/vars.less";',
-        '@font-size-base': '12px',
-        ...modifyVars
-      }
+      modifyVars: entryModifyVars
     },
     history: {
       type: 'browser'

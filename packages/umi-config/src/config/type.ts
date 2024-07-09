@@ -11,7 +11,7 @@ export type ConfigType = umiConfigType & {
    * @example
    * true
    * 设置为 true，则默认引入 src/styles/vars.less
-   * 设置为 字符串，则指定引入路径
+   * 设置为 字符串，则指定引入路径，如 "@import "~@/styles/vars.less";"
    */
   lessVariable?: boolean | string;
   define?: {
