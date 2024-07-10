@@ -4,6 +4,7 @@ export default defineConfig({
   favicons: ['/favicon.ico'],
   outputPath: 'dist',
   hash: true,
+  title: 'gc-config-fe',
   themeConfig: {
     logo: '/svgs/logo.svg',
     footer: 'Copyright © 2024 | 云平台部-前端研发团队',

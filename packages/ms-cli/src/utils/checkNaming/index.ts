@@ -18,12 +18,12 @@ const enqueueAppendContentToMsCheckFile = (content: string) => {
  * 文件log
  * @param {string} fullPath 文件路径
  */
-const logFile = (fullPath: string, CASE: 'UpperCamelCase' | 'LowerCamelCase' | '__test__') => {
+const logFile = (fullPath: string, CASE: 'UpperCamelCase' | 'LowerCamelCase' | '__tests__') => {
   // 获取文件名（含后缀）
   const baseName = path.basename(fullPath);
 
   let baseSuffix = `should be ${CASE}: ${fullPath}`;
-  if (CASE === '__test__') baseSuffix = `should be located within the ${CASE}: ${fullPath}`;
+  if (CASE === '__tests__') baseSuffix = `should be located within the ${CASE}: ${fullPath}`;
 
   error(`file -- ${chalk.yellow(baseName)} ${baseSuffix}`);
   enqueueAppendContentToMsCheckFile(`file -- ${baseName} ${baseSuffix}`);
@@ -100,7 +100,7 @@ const validateFile = async (fullPath: string, inComponents: boolean) => {
 
   // 非测试文件夹下的测试文件
   if (baseName.includes('.test')) {
-    logFile(fullPath, '__test__');
+    logFile(fullPath, '__tests__');
     return false;
   }
   // 先判断js, ts, less文件
@@ -179,7 +179,7 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
       // 文件目录校验过程
       if (stats.isDirectory()) {
         // 1. 约定__tests__为测试目录，执行测试校验
-        if (itemName === '__test__') {
+        if (itemName === '__tests__') {
           // 测试文件目录内，不校验其他目录內型，且没有递归过程
           await validateTestFolderAsync(fullPath);
           continue;

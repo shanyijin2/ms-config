@@ -49,9 +49,10 @@ ignore-engines true
 
 ## 项目本地开发没有问题，流水线构建异常
 
-1. 如果提示 '~@/styles/vars.less' wasn't found，项目中创建空文件 src/styles/vars.less 即可
+1. 如果提示 '~@/styles/vars.less' wasn't found
 
-- devops 多个项目在使用 css 变量，约定 vars.less 作为样式变量文件，如果是老项目升级之后可能会有文件引入问题，后续优化不报错
+- 可能是项目中 yarn.lock 锁了某个 @msxf/umiconfig 版本导致，通常可以通过执行 yarn rm（实际执行 ms-cli clean）清空依赖、缓存、.lock 文件，再重新安装即可
+- 问题解决后，将 yarn.lock 上传至 git 仓库
 
 ## 此前用的 @msxf/umiconfig: 1.x 版本，期望直接接入 @msxf/ms-cli 的校验工具应该怎么做？
 

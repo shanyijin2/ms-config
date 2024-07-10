@@ -20,6 +20,8 @@ yarn config set registry http://npm.msxf.com
 
 3. 安装 ms-cli
 
+公司网络使用高峰期可能会导致安装中断，安装中断可重试解决
+
 ```bash
 # 马上消费镜像
 npm install -g @msxf/ms-cli@latest

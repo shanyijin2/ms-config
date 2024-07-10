@@ -17,6 +17,8 @@ order: 1
 
 重复代码检测工具
 
+仅建议在 git 提交工作流 pre-commit 钩子中 或 npm poststart 钩子中开启
+
 - 检查范围 src
 - 重复阈值 5%，支持 --threshold 参数修改默认阈值
 - 忽略 .gitignore 配置命中的文件
@@ -33,13 +35,32 @@ order: 1
   - tsx
   - markdown
 
+.husky/pre-commit 做如下配置，开启校验
+
+```sh
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# git环境确保颜色正常输出
+export FORCE_COLOR=1
+
+# 执行代码查重: 代码总重复率需要10%
+npx ms-cli jscpd --threshold 10
+
+# 继续执行文件命名校验
+npx ms-cli check-naming
+
+# 执行lint-staged
+npx lint-staged
+```
+
 ## ms-cli check-naming
 
 `1.0.18`
 
 文件命名检测工具
 
-命名规约
+仅建议在 git 提交工作流 pre-commit 钩子 或 npm poststart 钩子中开启
 
 1. 关于目录
 
@@ -47,11 +68,11 @@ order: 1
 - 指定校验文件目录 components, constants, models, pages,routes, service,utils, styles, hooks
 - 约定 `pages` 为路由目录
 - 约定 `components` 为组件目录
-- 约定 `__test__` 为测试目录
+- 约定 `__tests__` 为测试目录
 - 组件目录以`大驼峰`命名，不能包含 下划线、中划线等特殊字符
 - 路由目录以`小驼峰`命名，不能包含 下划线、中划线特等殊字符
 - 其他目录以`小驼峰`命名，不能包含 下划线、中划线特等殊字符
-- 测试目录约定定义在测试对象同级，且以 `__test__` 命名
+- 测试目录约定定义在测试对象同级，且以 `__tests__` 命名
 
 2. 关于文件
 
@@ -59,6 +80,25 @@ order: 1
 - 路由组件 .jsx, .tsx 以`小驼峰`命名，不能包含下划线、中划线等特殊字符
 - 组件文件 .jsx, .tsx 以`大驼峰`命名，不能包含下划线、中划线等特殊字符
 - 普通文件 .less, .ts, .js .svg, .png, .json 等，以`小驼峰`命名，不能包含下划线、中划线等特殊字符
+
+3. - .husky/pre-commit 做如下配置，开启校验
+
+```sh
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# git环境确保颜色正常输出
+export FORCE_COLOR=1
+
+# 执行代码查重: 代码总重复率需要10%
+npx ms-cli jscpd --threshold 10
+
+# 继续执行文件命名校验
+npx ms-cli check-naming
+
+# 执行lint-staged
+npx lint-staged
+```
 
 参考结构
 
@@ -74,7 +114,7 @@ order: 1
 │   │      ├── data.(ts|x)          // 组件数据
 │   │      ├── type.ts              // 类型定义
 │   │      ├── style.less           // 样式
-│   │      ├── style.less.d.ts
+│   │      ├── style.less.d.ts      // msTypingsCss插件生成
 │   │      └──__tests__             // 组件测试目录
 │   │          ├── __snapshots__    // 快照文件目录
 │   │          ├── demo.test.tsx    // 快照测试 xxx.test.(ts|x)
@@ -265,7 +305,7 @@ $ ms-cli preview --port 4172
 
 commit message 信息验证插件，通常和 husky 搭配使用。
 
-.husky/commit-msg 做如下配置，
+- .husky/commit-msg 做如下配置，
 
 ```sh
 #!/bin/sh
