@@ -2,7 +2,8 @@ import chalk from 'chalk';
 import fs from 'fs-extra';
 import path from 'path';
 import { done, error, info } from '../logger';
-import { CAMEL_CASE, CHECK_FILE_LIST, UPPER_CASE, limit } from './config';
+import { CAMEL_CASE, CHECK_FILE_LIST, COUNT_VALID_FILE, UPPER_CASE, limit } from './config';
+import { checkFileLines, findSrcDirectory } from './util';
 
 // 当前命名执行后是否通过
 let ADOPT: boolean = true;
@@ -15,7 +16,7 @@ const enqueueAppendContentToMsCheckFile = (content: string) => {
 };
 
 /**
- * 文件log
+ * 文件log打印
  * @param {string} fullPath 文件路径
  */
 const logFile = (fullPath: string, CASE: 'UpperCamelCase' | 'LowerCamelCase' | '__tests__') => {
@@ -30,7 +31,7 @@ const logFile = (fullPath: string, CASE: 'UpperCamelCase' | 'LowerCamelCase' | '
 };
 
 /**
- * 向msCheck/fileName.txt文件追加内容，每次追加前自动插入空行。
+ * 向 msCheck/fileName.txt文件追加内容，每次追加前自动插入空行。
  * @param {string} content 要写入文件的字符串内容。
  */
 const appendContentToMsCheckFile = () => {
@@ -84,13 +85,19 @@ const appendContentToMsCheckFile = () => {
 
 /**
  * 文件校验
- * @param file
- * @param inComponents
+ * @param fullPath 文件路径
+ * @param inComponents 是否是处于组件内
  * @returns
  */
 const validateFile = async (fullPath: string, inComponents: boolean) => {
   // 获取文件后缀
   const fileExtName = path.extname(fullPath);
+  // 代码行数检查
+  if (COUNT_VALID_FILE.includes(fileExtName)) {
+    const fileAdopt = await checkFileLines(fullPath);
+    if (!fileAdopt) ADOPT = false;
+  }
+
   // 获取文件名，并移除后缀
   const baseName = path.basename(fullPath, fileExtName);
   // 排除 index or hook file
@@ -126,14 +133,13 @@ const validateFile = async (fullPath: string, inComponents: boolean) => {
       }
     }
   }
-
   // 默认大驼峰
   return true;
 };
 
 /**
  * 测试文件命名校验
- * @param dirPath
+ * @param dirPath 文件目录路径
  */
 const validateTestFolderAsync = async (dirPath: string) => {
   try {
@@ -160,8 +166,8 @@ const validateTestFolderAsync = async (dirPath: string) => {
 
 /**
  * 校验文件类型
- * @param dirPath
- * @param inComponents
+ * @param dirPath 文件目录路径
+ * @param inComponents 是否处于组件内
  */
 const validateComponentFolderAsync = async (dirPath: string, inComponents = false) => {
   try {
@@ -233,19 +239,6 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
   } catch (err) {
     error(`Error reading directory: ${dirPath}`);
   }
-};
-// 从脚本位置查找src目录
-const findSrcDirectory = async () => {
-  // 获取当前工作目录
-  let currentPath = process.cwd();
-  while (currentPath !== path.parse(currentPath).root) {
-    const potentialSrc = path.join(currentPath, 'src');
-    if (fs.existsSync(potentialSrc) && fs.statSync(potentialSrc).isDirectory()) {
-      return potentialSrc;
-    }
-    currentPath = path.dirname(currentPath);
-  }
-  return '';
 };
 
 /**

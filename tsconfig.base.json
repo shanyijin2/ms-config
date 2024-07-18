@@ -16,15 +16,16 @@
     "lib": ["dom", "dom.iterable", "esnext"]
   },
   "exclude": [
-    "node_modules",
-    "**/examples",
+    "typings",
+    "**/node_modules",
+    "**/lib",
+    "**/es",
     "**/dist",
+    "**/docs",
+    "**/examples",
     "**/fixtures",
     "**/*.test.ts",
     "**/*.e2e.ts",
-    "packages/lib",
-    "es",
-    "typings",
     "**/__test__",
     "*.js"
   ]

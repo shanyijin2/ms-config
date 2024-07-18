@@ -81,7 +81,22 @@ npx lint-staged
 - 组件文件 .jsx, .tsx 以`大驼峰`命名，不能包含下划线、中划线等特殊字符
 - 普通文件 .less, .ts, .js .svg, .png, .json 等，以`小驼峰`命名，不能包含下划线、中划线等特殊字符
 
-3. - .husky/pre-commit 做如下配置，开启校验
+3. 关于代码行数
+
+- 约定检查代码文件：.tsx, .ts, .jsx, .js, .less, .sass, .css, .json, .html, .ejs
+- 校验阈值：大于 350 触发告警，大于 500（Devops 1024 代码评审规定）触发错误
+- 特殊的，如果文件无法进行逻辑拆分，可在文件顶部添加注释跳过代码行数检查
+
+```
+// @check-naming-nocheck
+
+or 与 ts 检查同时使用
+
+// @ts-nocheck
+// @check-naming-nocheck
+```
+
+4. - .husky/pre-commit 做如下配置，开启校验
 
 ```sh
 #!/usr/bin/env sh
