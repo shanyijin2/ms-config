@@ -1,7 +1,6 @@
-import chalk from 'chalk';
 import fs from 'fs-extra';
 import path from 'path';
-import { done, error, info } from '../logger';
+import { done, error, event, info, warn } from '../logger';
 import { CAMEL_CASE, CHECK_FILE_LIST, COUNT_VALID_FILE, UPPER_CASE, limit } from './config';
 import { checkFileLines, findSrcDirectory } from './util';
 
@@ -21,13 +20,11 @@ const enqueueAppendContentToMsCheckFile = (content: string) => {
  */
 const logFile = (fullPath: string, CASE: 'UpperCamelCase' | 'LowerCamelCase' | '__tests__') => {
   // 获取文件名（含后缀）
-  const baseName = path.basename(fullPath);
-
   let baseSuffix = `should be ${CASE}: ${fullPath}`;
   if (CASE === '__tests__') baseSuffix = `should be located within the ${CASE}: ${fullPath}`;
 
-  error(`file -- ${chalk.yellow(baseName)} ${baseSuffix}`);
-  enqueueAppendContentToMsCheckFile(`file -- ${baseName} ${baseSuffix}`);
+  error(`file ${baseSuffix}`);
+  enqueueAppendContentToMsCheckFile(`file ${baseSuffix}`);
 };
 
 /**
@@ -73,7 +70,7 @@ const appendContentToMsCheckFile = () => {
       } else {
         try {
           await fs.rm(filePath, { force: true }); // force: true 会忽略不存在的文件，避免错误
-          done(`File "${filePath}" has been deleted successfully.`);
+          event(`File "${filePath}" has been deleted successfully.`);
         } catch (rmErr) {
           console.error(`Error deleting the file: ${rmErr}`);
         }
@@ -197,12 +194,10 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
           // 但是不处于组件文件内
           if (!itemDirInComponents) {
             error(
-              `folder ${chalk.yellow(
-                itemName
-              )} should be located within the "components" | UpperCamelCaseFolder: ${fullPath}`
+              `folder should be located within the "components" | UpperCamelCaseFolder: ${fullPath}`
             );
             await enqueueAppendContentToMsCheckFile(
-              `folder ${itemName} should be located within the "components" | UpperCamelCaseFolder: ${fullPath}`
+              `folder should be located within the "components" | UpperCamelCaseFolder: ${fullPath}`
             );
           }
           continue;
@@ -212,13 +207,9 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
         // 仅上一层components进行提示组件目录 进行提示
         // 后续组件中允许config，data这种组件中的目录
         if (dirName === 'components') {
-          error(
-            `folder ${chalk.yellow(
-              itemName
-            )} should not be located within the "components": ${fullPath}`
-          );
+          error(`folder should not be located within the "components": ${fullPath}`);
           await enqueueAppendContentToMsCheckFile(
-            `folder ${itemName} should not be located within the "components": ${fullPath}`
+            `folder should not be located within the "components": ${fullPath}`
           );
         }
         // 如果当前文件夹是components，但上级是组件目录
@@ -227,6 +218,11 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
           await validateComponentFolderAsync(fullPath, true);
         } else {
           // 对其他目录递归，但不标记为components内
+          // 不是组件文件 又不在inComponents内的文件 应该都用小驼峰
+          if (!itemDirInComponents && !inComponents && !CAMEL_CASE.test(itemName)) {
+            warn(`folder should LowerCamelCase: ${fullPath}`);
+          }
+
           await validateComponentFolderAsync(fullPath, inComponents);
         }
       } else {
@@ -251,7 +247,6 @@ const checkNamingFn = async () => {
     process.exit(1);
   }
   info('开始文件命名检查 -- (index|data|config|util|use[A-Z][a-zA-Z]).(ts|tsx) 为免校验文件.');
-  console.log();
   // 读取文件夹内容
   const srcItemNames = await fs.readdir(srcPath);
   const checkList = srcItemNames.filter((item) => CHECK_FILE_LIST.includes(item));

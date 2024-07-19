@@ -10,6 +10,8 @@ export const CHECK_FILE_LIST = [
   'pages',
   'routes',
   'service',
+  'services',
+  'hooks',
   'styles',
   'utils'
 ];
@@ -25,4 +27,7 @@ export const TOTAL_LINES_WORN = 350;
 export const TOTAL_LINES_ERROR = 500;
 
 /** 代码行数有效统计文件 */
-export const COUNT_VALID_FILE = ['.tsx', '.ts', '.jsx', '.js', '.less', '.sass', '.css', '.json'];
+export const COUNT_VALID_FILE = ['.tsx', '.ts', '.jsx', '.js', '.less', '.sass', '.css'];
+
+/** 代码行数不检测文件类型 */
+export const EXCLUDE_COUNT_VALID_FILE = ['.d.ts'];

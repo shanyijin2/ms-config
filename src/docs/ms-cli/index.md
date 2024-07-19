@@ -84,7 +84,7 @@ npx lint-staged
 3. 关于代码行数`1.0.22`
 
 - 约定检查代码文件：.tsx, .ts, .jsx, .js, .less, .sass, .css, .json, .html, .ejs
-- 校验阈值：大于 350 触发告警，大于 500（Devops 1024 代码评审规定）触发错误
+- 校验阈值：大于 **350** 触发 warn 提示，大于 **500**（Devops 1024 代码评审规定）触发 error 提示
 - 特殊的，如果文件无法进行逻辑拆分，可在文件顶部添加注释跳过代码行数检查
 
 ```
@@ -96,7 +96,7 @@ or 与 ts 检查同时使用
 // @check-naming-nocheck
 ```
 
-4. - .husky/pre-commit 做如下配置，开启校验
+4. - .husky/pre-commit 添加配置，开启校验
 
 ```sh
 #!/usr/bin/env sh

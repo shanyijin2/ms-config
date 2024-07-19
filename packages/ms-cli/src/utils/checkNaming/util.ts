@@ -1,7 +1,7 @@
 import fs from 'fs-extra';
 import path from 'path';
 import { error, warn } from '../logger';
-import { TOTAL_LINES_ERROR, TOTAL_LINES_WORN } from './config';
+import { EXCLUDE_COUNT_VALID_FILE, TOTAL_LINES_ERROR, TOTAL_LINES_WORN } from './config';
 
 export const checkFileLines = (filePath: string) => {
   return new Promise<boolean>((resolve, reject) => {
@@ -10,6 +10,11 @@ export const checkFileLines = (filePath: string) => {
       if (err) {
         console.error(`Error reading file: ${err.message}`);
         return reject(false);
+      }
+      // 部分文件跳过检测
+      const filterFile = EXCLUDE_COUNT_VALID_FILE.filter((str) => filePath.includes(str));
+      if (filterFile.length) {
+        return resolve(true);
       }
       // 将数据分割成行
       const lines = data.split(/\r?\n/);
@@ -25,16 +30,16 @@ export const checkFileLines = (filePath: string) => {
             const headLines = `${lines?.[0]}${lines?.[1]}${lines?.[2]}`;
             if (headLines.includes('@check-naming-nocheck')) {
               warn(
-                `${filePath}: Total number of lines ${fillLines}, But it skipped--(@check-naming-nocheck) `
+                `total number of lines ${fillLines}: ${filePath}, But it skipped--(@check-naming-nocheck) `
               );
               return resolve(true);
             }
           }
-          error(`${filePath}: Total number of lines ${fillLines}`);
+          error(`total number of lines ${fillLines}: ${filePath}`);
           resolve(false);
         } else {
           // 输出结果
-          warn(`${filePath}: Total number of lines ${fillLines}`);
+          warn(`total number of lines ${fillLines}: ${filePath}`);
           resolve(true);
         }
       } else {

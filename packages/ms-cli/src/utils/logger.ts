@@ -4,7 +4,7 @@ const prefixes = {
   wait: chalk.cyan('wait') + '  -',
   error: chalk.red('error') + ' -',
   warn: chalk.yellow('warn') + '  -',
-  done: chalk.green('done') + ' -',
+  done: chalk.green('done') + '  -',
   info: chalk.cyan('info') + '  -',
   event: chalk.magenta('event') + ' -',
   debug: chalk.gray('debug') + ' -'
