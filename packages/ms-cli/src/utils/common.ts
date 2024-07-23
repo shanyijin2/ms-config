@@ -28,7 +28,7 @@ const wrapLoading = async (fn: Function, message: string, ...args: any) => {
     return result;
   } catch (error) {
     // 状态为修改为失败
-    spinner.fail('Request failed, refetch ...');
+    spinner.fail('failed, refetch ...');
   }
 };
 

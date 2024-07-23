@@ -41,14 +41,14 @@ const DEFAULT_JSCPD_CONFIG = {
 };
 
 // 代码重复度检测 jscpd
-const jecpdCommand = (options?: any) => {
+const jscpdCommand = (options?: any) => {
   try {
     const finalConfig = {
       ...DEFAULT_JSCPD_CONFIG,
       format: options?.format, // 使用用户指定的语言列表
       threshold: options?.threshold // 使用用户指定的阈值
     };
-    const jscpdCommand = `npx jscpd --absolute --gitignore --min-lines  ${
+    const command = `npx jscpd --absolute --gitignore --min-lines  ${
       finalConfig.minLines
     } --ignore ${finalConfig.ignore.join(',')} --reporters ${finalConfig.reporters.join(
       ','
@@ -56,7 +56,7 @@ const jecpdCommand = (options?: any) => {
       finalConfig.threshold
     } --output ./msCheck/report/ --verbose ${JS_CPD_PATH}`;
 
-    execSync(jscpdCommand, {
+    execSync(command, {
       stdio: 'inherit'
     });
   } catch (error) {
@@ -65,4 +65,4 @@ const jecpdCommand = (options?: any) => {
   }
 };
 
-export { DEFAULT_JSCPD_CONFIG, jecpdCommand };
+export { DEFAULT_JSCPD_CONFIG, jscpdCommand };

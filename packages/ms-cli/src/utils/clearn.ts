@@ -1,10 +1,11 @@
 import fs from 'fs';
 import path from 'path';
+import { wrapLoading } from './common';
 
 /**
  * 清除项目依赖
  */
-const deleteFiles = () => {
+const deleteFn = () => {
   const filesToClean = ['node_modules', 'yarn.lock', 'pnpm.lock'];
   filesToClean.forEach((filePath) => {
     const resolvedPath = path.resolve(filePath);
@@ -26,5 +27,7 @@ const deleteFiles = () => {
     }
   });
 };
+
+const deleteFiles = () => wrapLoading(deleteFn, 'Waiting for file delete...');
 
 export { deleteFiles };

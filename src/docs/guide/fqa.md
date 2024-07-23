@@ -131,3 +131,20 @@ const qiankunUtil = () => {
   }
 
 ```
+
+## 本地安装项目 **Typescript** 报错
+
+1. TS2786: 'xx' cannot be used as a JSX component.
+
+2. 使用 @ant-design/icons 提示参数 rev 必填
+
+- 此类问题多是出现在 @msxf/umiconfig 直接由 1.x 升级到 2.x 的项目中
+- 根本原因是项目中 yarn.lock 文件锁了@types/react 和 typescript 这两个文件
+- 解决报错
+
+```bash
+# 快速删除项目中的 node_modules 、yarn.lock、.umi、.umi-production、.umi-test文件
+yarn rm
+# 重新安装
+yarn
+```

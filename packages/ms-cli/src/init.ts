@@ -5,11 +5,11 @@ import { createProjectFn } from './InitialProject/create';
 import { checkNamingFn } from './utils/checkNaming';
 import {
   DEFAULT_JSCPD_CONFIG,
+  MsVersions,
   deleteFiles,
   execUmiCommand,
-  jecpdCommand,
   jestCommand,
-  MsVersions,
+  jscpdCommand,
   pkgVersion,
   verifyCommitFn
 } from './utils/index';
@@ -184,7 +184,7 @@ commander
   )
   .description(chalk.cyan('重复代码检测'))
   .action((args) => {
-    jecpdCommand(args);
+    jscpdCommand(args);
   });
 
 /**

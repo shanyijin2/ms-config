@@ -8,7 +8,7 @@ function removeComment(msg: string) {
   return msg.replace(/^#.*[\n\r]*/gm, '');
 }
 
-// 继承 jest
+// git message 校验
 const verifyCommitFn = (args: any) => {
   const msgPath = args?.[0] || process.env.GIT_PARAMS;
 
@@ -28,15 +28,6 @@ const verifyCommitFn = (args: any) => {
     'test',
     'revert',
     'refactor'
-    // 'perf',
-    // 'workflow',
-    // 'ci',
-    // 'wip',
-    // 'release',
-    // 'dep',
-    // 'deps',
-    // 'example',
-    // 'examples'
   ];
 
   const commitRE = new RegExp(
@@ -52,7 +43,7 @@ const verifyCommitFn = (args: any) => {
     console.log();
     console.log(chalk.green(`  feat(运维授权): 新增xx功能`));
     console.log(chalk.green(`  fix(运维授权): 修复xx问题`));
-    console.log(chalk.green(`  chore(运维授权): 更新 xx`));
+    console.log(chalk.green(`  chore(运维授权): 更新xx`));
     console.log(chalk.green(`  types(运维授权): 类型xx`));
     console.log(chalk.green(`  style(运维授权): 样式xx`));
     console.log(chalk.green(`  merge(运维授权): 合并xx`));
