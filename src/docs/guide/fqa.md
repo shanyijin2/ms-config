@@ -134,6 +134,8 @@ const qiankunUtil = () => {
 
 ## 本地安装项目 **Typescript** 报错
 
+常见的错误可能有
+
 1. TS2786: 'xx' cannot be used as a JSX component.
 
 2. 使用 @ant-design/icons 提示参数 rev 必填

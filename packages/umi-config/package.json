@@ -1,6 +1,6 @@
 {
   "name": "@msxf/umiconfig",
-  "version": "0.0.1-alpha-1",
+  "version": "2.0.16",
   "description": "效能前端团队前端资产合并升级包",
   "keywords": [
     "umi4"
