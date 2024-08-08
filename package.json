@@ -11,6 +11,7 @@
     "packages/*"
   ],
   "scripts": {
+    "install": "npx lerna bootstrap",
     "build": "dumi build",
     "commit": "cz",
     "prepare": "husky install",
