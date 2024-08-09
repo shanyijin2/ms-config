@@ -34,7 +34,7 @@ export const createJestConfig: typeof configUmiAlias = async (config) => {
       '<rootDir>/.umirc.test.ts'
     ],
     // es-module 包需要经过 babel 转换，比如 lodash-es
-    transformIgnorePatterns: ['/node_modules/(?!(@msxf|lodash-es|react-dnd|dnd-core|@react-dnd))'],
+    // transformIgnorePatterns: ['/node_modules/(?!(@msxf|lodash-es|react-dnd|dnd-core|@react-dnd))'],
     // 覆盖率范围
     collectCoverageFrom: [
       // 公共组件
