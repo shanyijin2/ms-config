@@ -16,7 +16,8 @@ export const createJestConfig: typeof configUmiAlias = async (config) => {
   const msJestConfig = await configUmiAlias({
     ...jestConfig,
     moduleNameMapper: {
-      '^.+\\.(css|less|sass|scss|stylus)$': require.resolve('identity-obj-proxy')
+      '^.+\\.(css|less|sass|scss|stylus)$': 'identity-obj-proxy',
+      '^.*(iconfont.*).js$': 'identity-obj-proxy'
     },
     // setup 文件位置
     setupFilesAfterEnv: [
