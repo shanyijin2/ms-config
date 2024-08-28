@@ -27,7 +27,9 @@ const verifyCommitFn = (args: any) => {
     'build',
     'test',
     'revert',
-    'refactor'
+    'refactor',
+    'perf',
+    'release'
   ];
 
   const commitRE = new RegExp(
@@ -39,10 +41,11 @@ const verifyCommitFn = (args: any) => {
     console.log(`Error: ${chalk.red(`commit message: ${msg} 无效. `)}`);
     console.log();
     console.log(`commit message 请按照如下规约提交.`);
+    console.log(`<关键字>(<可选项-模块>): <描述>`);
     console.log(`Examples:`);
     console.log();
-    console.log(chalk.green(`  feat(运维授权): 新增xx功能`));
-    console.log(chalk.green(`  fix(运维授权): 修复xx问题`));
+    console.log(chalk.green(`  feat(运维授权): 新增xx`));
+    console.log(chalk.green(`  fix(运维授权): 修复xx`));
     console.log(chalk.green(`  chore(运维授权): 更新xx`));
     console.log(chalk.green(`  types(运维授权): 类型xx`));
     console.log(chalk.green(`  style(运维授权): 样式xx`));
@@ -51,6 +54,7 @@ const verifyCommitFn = (args: any) => {
     console.log(chalk.green(`  test(运维授权): 测试xx`));
     console.log(chalk.green(`  revert(运维授权): 恢复xx`));
     console.log(chalk.green(`  refactor(运维授权): 重构xx`));
+    console.log(chalk.green(`  perf(运维授权): 性能优化`));
 
     console.log();
 
