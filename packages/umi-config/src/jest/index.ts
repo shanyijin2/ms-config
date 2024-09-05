@@ -1,5 +1,7 @@
 import { configUmiAlias, createConfig } from 'umi/test';
 
+const SvgMock = require('./mock/svg');
+
 /**
  * 生成 jest 配置
  * @param config 传入要修改的 jest 配置
@@ -17,7 +19,8 @@ export const createJestConfig: typeof configUmiAlias = async (config) => {
     ...jestConfig,
     moduleNameMapper: {
       '^.+\\.(css|less|sass|scss|stylus)$': 'identity-obj-proxy',
-      '^.*(iconfont.*).js$': 'identity-obj-proxy'
+      '^.*(iconfont.*).js$': 'identity-obj-proxy',
+      '^.*.svg$': SvgMock
     },
     // setup 文件位置
     setupFilesAfterEnv: [
@@ -27,10 +30,15 @@ export const createJestConfig: typeof configUmiAlias = async (config) => {
     // 忽略测试范围
     testPathIgnorePatterns: [
       '/node_modules/',
+      '<rootDir>/apps/',
+      '<rootDir>/packages/',
+      '<rootDir>/coverage/',
+      '<rootDir>/msCheck/',
       '<rootDir>/config/',
       '<rootDir>/mock/',
       '<rootDir>/src/assets/',
       '<rootDir>/src/.umi/',
+      '<rootDir>/src/.umi-production/',
       '<rootDir>/src/.umi-test/',
       '<rootDir>/.umirc.test.ts'
     ],
