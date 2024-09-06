@@ -39,8 +39,6 @@ const defineConfig = (config: ConfigType): umiConfigType => {
     fastRefresh: true,
     // 可以提前在页面组件尚未加载好的时候提前进行数据的加载，避免瀑布流请求的问题
     clientLoader: {},
-    // npm工具
-    npmClient: 'yarn',
     // react-helmet-async 的集成,设置 false 减少构建尺寸
     helmet: false,
     // 关闭默认布局
