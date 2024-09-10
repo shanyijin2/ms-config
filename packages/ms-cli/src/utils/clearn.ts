@@ -6,7 +6,7 @@ import { wrapLoading } from './common';
  * 清除项目依赖
  */
 const deleteFn = () => {
-  const filesToClean = ['node_modules', 'yarn.lock', 'pnpm.lock'];
+  const filesToClean = ['node_modules', 'yarn.lock', 'pnpm-lock.yaml'];
   filesToClean.forEach((filePath) => {
     const resolvedPath = path.resolve(filePath);
     try {

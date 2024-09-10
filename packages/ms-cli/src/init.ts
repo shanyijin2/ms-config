@@ -11,6 +11,7 @@ import {
   jestCommand,
   jscpdCommand,
   pkgVersion,
+  updateProjectFn,
   verifyCommitFn
 } from './utils/index';
 
@@ -217,6 +218,17 @@ commander
   .description(chalk.cyan('运行 TypeScript 和 ESM 文件'))
   .action(() => {
     execUmiCommand('run');
+  });
+
+/**
+ * 创建项目模板
+ */
+commander
+  .command('update')
+  .alias('u')
+  .description(chalk.cyan('项目升级'))
+  .action(() => {
+    updateProjectFn();
   });
 
 /**

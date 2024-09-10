@@ -73,7 +73,7 @@ export const createJestConfig: typeof configUmiAlias = async (config) => {
       [
         'jest-html-reporters',
         {
-          publicPath: './coverage',
+          publicPath: './msCheck/coverage',
           filename: 'report.html'
         }
       ]

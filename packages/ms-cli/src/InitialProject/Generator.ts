@@ -5,18 +5,9 @@ import fs from 'fs-extra';
 import inquirer from 'inquirer';
 import path from 'path';
 import util from 'util'; // Promise
-import { wrapLoading } from '../utils';
+import { userSimpleSelectedFrame, wrapLoading } from '../utils';
 
 const frames = ['react', 'vue'];
-
-const userSimpleSelectedFrame = {
-  react: {
-    downloadUrl: `direct:https://codelab.msxf.com/public-repo/project.git`
-  },
-  vue: {
-    downloadUrl: `direct:https://gitlab.msxf.com//platform-arch/dev1/project.git`
-  }
-};
 
 export default class Generator {
   private name: string;

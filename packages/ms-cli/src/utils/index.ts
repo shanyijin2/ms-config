@@ -13,3 +13,5 @@ export * from './logger';
 export * from './umi';
 
 export * from './verifyCommit';
+
+export * from './update';
