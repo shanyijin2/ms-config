@@ -293,7 +293,7 @@ test('Greet click', async () => {
 
 ms-cli update|u 项目升级，支持两种功能
 
-- 项目升级到文档版本
+- 升级到最新的稳定版本
 - yarn 项目改造成 pnpm 项目
 
 ```bash

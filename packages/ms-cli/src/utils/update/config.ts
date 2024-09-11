@@ -1,4 +1,5 @@
 const configFiles = [
+  '.husky',
   '.npmrc',
   '.eslintignore',
   '.eslintrc.js',
