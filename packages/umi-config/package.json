@@ -1,6 +1,6 @@
 {
   "name": "@msxf/umiconfig",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "效能前端团队前端资产合并升级包",
   "keywords": [
     "umi4"
@@ -41,6 +41,7 @@
     "@types/lodash-es": "4.17.6",
     "@types/node": "18.11.9",
     "@types/webpack-env": "1.18.0",
+    "@umijs/fabric": "4.0.1",
     "@umijs/openapi": "^1.9.2",
     "@umijs/plugins": "4.1.8",
     "ahooks": "^3.7.2",

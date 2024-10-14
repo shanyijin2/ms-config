@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.1.2](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/compare/v1.2.0...v2.1.2) (2024-10-14)
+
+
+### ✏️ Documentation | 文档
+
+* **ms-cli:** 项目升级更新文档 ([8ec60d1](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/8ec60d14a23afa2fba247894eb69bb855db3035c))
+* **ms-cli:** 项目升级更新文档 ([8166a93](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/8166a938c9f927cd0d46eef49b6bad8579c5049b))
+
 ## [2.1.0](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/compare/v1.0.22...v2.1.0) (2024-09-06)
 
 
