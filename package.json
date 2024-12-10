@@ -11,9 +11,9 @@
     "packages/*"
   ],
   "scripts": {
-    "install": "npx lerna bootstrap",
     "build": "dumi build",
     "commit": "cz",
+    "install": "npx lerna bootstrap",
     "prepare": "husky install",
     "rm": "rm -rf node_modules",
     "start": "dumi dev"
@@ -36,7 +36,7 @@
     "less": "^3.2.0",
     "lint-staged": "10.0.7",
     "standard-version": "^9.5.0",
-    "typescript": "5.3.3"
+    "typescript": "5.1.6"
   },
   "engines": {
     "node": ">=16"

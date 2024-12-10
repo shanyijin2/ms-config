@@ -112,17 +112,18 @@ const defineConfig = (config: ConfigType): umiConfigType => {
       ...entryPlugins
     ],
     ...otherConfig,
-    // @ts-ignore
     chainWebpack(memo, args) {
       if (entryChainWebpack) {
         entryChainWebpack(memo, args);
       }
     }
   };
+  // @ts-ignore
   return umiConfig(result);
 };
 
-export const defineEnvConfig = (config: ConfigType): umiConfigType => {
+export const defineEnvConfig = (config: ConfigType): ConfigType => {
+  // @ts-ignore
   return umiConfig(config);
 };
 
