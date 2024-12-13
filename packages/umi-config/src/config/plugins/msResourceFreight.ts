@@ -20,6 +20,8 @@ export default (api: IApi) => {
           react: 'React',
           'react-dom': 'ReactDOM',
           ahooks: 'ahooks',
+          axios: 'axios',
+          dayjs: 'dayjs',
           moment: 'moment',
           lodash: '_'
         };
