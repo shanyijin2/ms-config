@@ -23,7 +23,10 @@ yarn config set registry http://npm.msxf.com
 公司网络使用高峰期可能会导致安装中断，安装中断可重试解决
 
 ```bash
-# 马上消费镜像
+# 推荐使用 yarn (公司流水线pnpm支持度较低)
+# npm install --global yarn
+yarn global add @msxf/ms-cli@latest
+# or
 npm install -g @msxf/ms-cli@latest
 # 查看版本
 ms-cli -V
