@@ -6,15 +6,15 @@ const JS_CPD_PATH = 'src/';
 
 const DEFAULT_JSCPD_CONFIG = {
   ignore: [
-    '**/.git',
     '**/*.svg',
     '**/*.d.ts',
-    '**/node_modules',
-    '**/public',
-    '**/.husky',
-    '**/dist',
-    '**/.umi',
-    '**/.umi-production'
+    '**/*.test.tsx',
+    '**/*.test.tsx.snap',
+    '**/__tests__/**/*',
+    '**/__test__/**/*',
+    '**/.umi/**/*',
+    '**/.umi-test/**/*',
+    '**/.umi-production/**/*'
   ],
   format: [
     'javascript',
@@ -36,7 +36,7 @@ const DEFAULT_JSCPD_CONFIG = {
   // 绝对路径
   absolute: true,
   gitignore: true,
-  // 不要向控制台输出大量信息(表格输出)
+  // 是否向控制台输出大量信息(表格输出)
   silent: false
 };
 

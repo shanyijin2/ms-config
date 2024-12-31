@@ -34,7 +34,7 @@ export default defineConfig({
       },
       {
         title: '更新记录',
-        link: '/version/changelog'
+        link: '/version'
       }
     ],
     showLineNum: true,
