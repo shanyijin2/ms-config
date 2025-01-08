@@ -1,5 +1,5 @@
 import { defineConfig as umiConfig } from 'umi';
-import { IS_PRODUCTION } from './configUtil/resourceFreightUmi';
+import { IS_PRODUCTION, removeProps } from './configUtil';
 import type { ConfigType, umiConfigType } from './type';
 
 const defineConfig = (config: ConfigType): umiConfigType => {
@@ -8,6 +8,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
     plugins = [],
     theme: entryTheme,
     modifyVars,
+    routes: entryRoutes,
     lessVariable,
     ...otherConfig
   } = config;
@@ -96,6 +97,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
       antd: true,
       baseNavigator: true
     },
+    routes: removeProps(entryRoutes),
     plugins: [
       '@umijs/plugins/dist/qiankun',
       '@umijs/plugins/dist/moment2dayjs',
@@ -112,6 +114,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
       ...entryPlugins
     ],
     ...otherConfig,
+    // @ts-ignore
     chainWebpack(memo, args) {
       if (entryChainWebpack) {
         entryChainWebpack(memo, args);
