@@ -144,7 +144,8 @@ declare module '@ant-design/icons' {
   export { default } from '@ant-design/icons/lib/components/Icon';
   export { default as createFromIconfontCN } from '@ant-design/icons/lib/components/IconFont';
   export * from '@ant-design/icons/lib/components/twoTonePrimaryColor';
-  import AndIcons from '@ant-design/icons/lib/icons/index';
+  export * from '@ant-design/icons/lib/icons/index';
+  import AndIcons from '@ant-design/icons/lib';
   export = AndIcons;
 }
 
