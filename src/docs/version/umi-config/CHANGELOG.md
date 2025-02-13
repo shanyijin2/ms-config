@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.1.3-beta.4](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/compare/v2.1.3...v2.2.0-beta.0) (2025-02-13)
+
+### ✨ Features | 新功能
+
+- 新增 sideEffects ([0c7d1c9](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/0c7d1c98a42cefb0d74f7968bb981793796451bd))
+- 修复 styleLint 不符合马上云的规范 ([ebc4894](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/ebc489499422d9b2e98699e52bcbbf3f7f09ba3a))
+
+### ✏️ Documentation | 文档
+
+- 更新 mv 日志脚本 ([601615e](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/601615e257b7157b24b7af886164699584035900))
+- 文档更新 ([7c367cf](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/7c367cf11c3f752d21155835c593bff148dd5516))
+
+### 🐛 Bug Fixes | Bug 修复
+
+- 版本发布 2.1.3 ([d64d735](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/d64d735206ca6a1b7041d0085bfb2d032eb6df42))
+- 更新 styleLint 规则，新增检查机制 ([2752124](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/275212421f7eb81127bfbdab710d8d07f9d6acd7))
+- 删除未使用方法 ([43ab598](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/43ab598f2422ac0c825944f0a7dfcce3c0f0d7a3))
+- 修复 moment 类型问题 ([2f19b7e](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/2f19b7ea509e6f0be1a80171f6ac37978410fbfe))
+
 ## [2.1.3-beta.3](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/compare/v2.1.3...v2.1.3-beta.3) (2024-12-31)
 
 ### ✨ Features | 新功能
@@ -15,7 +34,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### 🐛 Bug Fixes | Bug 修复
 
-- 版本发布 2.1.4 ([d64d735](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/d64d735206ca6a1b7041d0085bfb2d032eb6df42))
+- 版本发布 2.1.3 ([d64d735](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/d64d735206ca6a1b7041d0085bfb2d032eb6df42))
 - 更新 styleLint 规则，新增检查机制 ([2752124](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/275212421f7eb81127bfbdab710d8d07f9d6acd7))
 
 ### 🚀 Chore | 构建/工程依赖/工具
@@ -36,7 +55,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### 🐛 Bug Fixes | Bug 修复
 
-- 版本发布 2.1.4 ([d64d735](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/d64d735206ca6a1b7041d0085bfb2d032eb6df42))
+- 版本发布 2.1.3 ([d64d735](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/d64d735206ca6a1b7041d0085bfb2d032eb6df42))
 - 更新 styleLint 规则，新增检查机制 ([2752124](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/commit/275212421f7eb81127bfbdab710d8d07f9d6acd7))
 
 ### 🚀 Chore | 构建/工程依赖/工具
