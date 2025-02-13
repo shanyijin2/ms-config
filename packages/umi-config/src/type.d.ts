@@ -169,11 +169,6 @@ declare module 'ahooks' {
   export = AHOOKS;
 }
 
-declare module 'moment' {
-  import { Dayjs } from 'dayjs';
-  export = Dayjs;
-}
-
 declare module 'lodash' {
   import Lodash from 'lodash/index';
   export = Lodash;

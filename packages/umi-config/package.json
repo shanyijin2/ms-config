@@ -34,7 +34,7 @@
   "dependencies": {
     "@ahooksjs/use-url-state": "3.5.1",
     "@ant-design/icons": "^5.0.0",
-    "@msxf/ms-cli": "1.1.1-beta.0",
+    "@msxf/ms-cli": "1.1.1-beta.1",
     "@teamsupercell/typings-for-css-modules-loader": "2.5.1",
     "@testing-library/jest-dom": "^5",
     "@testing-library/react": "^14",
