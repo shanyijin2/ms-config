@@ -77,7 +77,7 @@ $ ms-cli create appname
 ✔ Waiting for file write...
 
 Successfully created project appname
-使用yarn安装依赖
+
 ```
 
 ### 参数选项
