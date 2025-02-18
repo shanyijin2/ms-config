@@ -23,11 +23,11 @@ ms-cli create myapp
 ✔ 获取版本信息...
 ? 请选择对应版本 dev-cicd
 ? 请输入项目名称(例: audit) ecs-admin
-? 请输入项目简介: (例: 审计前管项目)) ecs后管项目
+? 请输入项目简介: (例: 审计前管项目) ecs后管项目
 ✔ waiting download template
 
 Successfully created project myapp
-团体云项目建议使用yarn安装依赖
+
 ```
 
 ## 2、项目启动

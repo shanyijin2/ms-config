@@ -172,8 +172,6 @@ export default class Generator {
         // 格式化
         const result = JSON.stringify(content, null, 2);
         fs.writeFileSync(pkg, result, 'utf-8');
-
-        console.log('团体云项目建议使用yarn安装依赖\r\n');
       })
       .catch((err) => {
         console.log(chalk.red('download template failed'));

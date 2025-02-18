@@ -96,8 +96,6 @@ export default class Generator {
       path.resolve(process.cwd(), this.targetDir), // 参数2: 创建位置
       { clone: true }
     ).then(() => {
-      console.log(`\r\nSuccessfully created project ${chalk.cyan(this.name)}`);
-
       // 重写package中的name、description等项目信息
       const pkg = process.cwd() + `/${this.name}/package.json`;
       const content = JSON.parse(fs.readFileSync(pkg, 'utf8'));
@@ -107,7 +105,7 @@ export default class Generator {
       const result = JSON.stringify(content, null, 2);
       fs.writeFileSync(pkg, result, 'utf-8');
 
-      console.log('使用yarn安装依赖\r\n');
+      console.log(`\r\nSuccessfully created project ${chalk.cyan(this.name)}`);
     });
   }
 
