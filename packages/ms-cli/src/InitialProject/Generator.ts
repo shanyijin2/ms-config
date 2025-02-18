@@ -65,7 +65,7 @@ export default class Generator {
             value: 'ms-template'
           },
           {
-            name: 'umi3模板',
+            name: 'umi4模板(pnpm)',
             value: 'ms-template-bfe'
           },
           {
