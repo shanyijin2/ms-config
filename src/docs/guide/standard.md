@@ -76,7 +76,7 @@ _subject_
 commit 的简单描述，不超过 50 个字符 - 以动词开头，使用第一人称现在时，比如 change，而不是 changed 或 changes - 第一个字母小写 - 结尾不加句号（.）
 
 ```
-fix(ms-cli): 修复 postRes 属性默认参数不兼容问题
+fix(ms-cli): 修复 lint 命令执行报错问题
 chore(deps): 更新 moment 至 2.24.0 版本
 chore(build): 修改生产环境命令配置
 ```

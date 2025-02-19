@@ -1,18 +1,18 @@
 const configFiles = [
-  '.husky',
+  // '.husky',
+  // '.gitignore',
+  // 'jest.config.ts',
+  // '.eslintrc.js',
+  // 'typings.d.ts',
+  // 'tsconfig.json'
+  // '.lintstagedrc.js',
   '.npmrc',
+  '.editorconfig',
   '.eslintignore',
-  '.eslintrc.js',
+  '.gitattributes',
   '.prettierignore',
   '.prettierrc.js',
-  '.stylelintrc.js',
-  '.lintstagedrc.js',
-  '.editorconfig',
-  '.gitignore',
-  '.gitattributes',
-  'jest.config.ts',
-  'tsconfig.json',
-  'typings.d.ts'
+  '.stylelintrc.js'
 ];
 
 const filesToClean = ['.npmrc', '.yarnrc', 'yarn.lock'];
