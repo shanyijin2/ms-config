@@ -1,6 +1,6 @@
 module.exports = {
-  '**/*.ts?(x)': () => 'tsc -p tsconfig.json --noEmit',
-  'src/**/*.{css,less}': ['stylelint --fix'],
-  'src/**/*.{ts,tsx,js,jest,jsx}': ['eslint --fix'],
-  'src/**/*.*': ['prettier --ignore-unknown --write']
+  '**/*.ts?(x)': (files) => `tsc -p tsconfig.json --noEmit --file ${files.join(' --file ')}`,
+  'src/**/*.{css,less}': (files) => `stylelint --fix ${files.join(' ')}`,
+  'src/**/*.{ts,tsx,js,jest,jsx}': (files) => `eslint --fix ${files.join(' ')}`,
+  'src/**/*.*': (files) => `prettier --ignore-unknown --write ${files.join(' ')}`
 };
