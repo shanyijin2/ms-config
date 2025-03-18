@@ -8,7 +8,7 @@ import util from 'util'; // Promise
 /**
  * 当前版本
  */
-const pkgVersion = `V${pkg.version}`;
+const pkgVersion = `${pkg.version}`;
 
 const chalkVersion = chalk.hex('#DEADED')(`ms-cli ${pkgVersion}`);
 

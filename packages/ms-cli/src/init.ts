@@ -20,20 +20,22 @@ process.env.DID_YOU_KNOW = 'none';
 /**
  * 监听help
  */
-commander.on('--help', () => {
-  console.log(
-    '\r\n' +
-      chalk.magenta(
-        figlet.textSync('m s x f', {
-          font: 'Ghost',
-          horizontalLayout: 'default',
-          verticalLayout: 'default',
-          width: 80,
-          whitespaceBreak: true
-        })
-      )
-  );
-});
+commander
+  .on('--help', () => {
+    console.log(
+      '\r\n' +
+        chalk.magenta(
+          figlet.textSync('m s x f', {
+            font: 'Ghost',
+            horizontalLayout: 'default',
+            verticalLayout: 'default',
+            width: 80,
+            whitespaceBreak: true
+          })
+        )
+    );
+  })
+  .description(chalk.cyan('Start development server'));
 
 /**
  * 版本号信息
@@ -57,7 +59,7 @@ commander
  */
 commander
   .command('dev')
-  .description(chalk.magenta('Start development server'))
+  .description(chalk.cyan('Start development server'))
   .action(() => {
     console.log(MsVersions);
     execUmiCommand('dev');
@@ -68,7 +70,7 @@ commander
  */
 commander
   .command('build')
-  .description(chalk.magenta('Build the project'))
+  .description(chalk.cyan('Build the project'))
   .action(() => {
     execUmiCommand('build');
   });
