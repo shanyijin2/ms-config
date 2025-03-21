@@ -18,6 +18,7 @@ export const createJestConfig: typeof configUmiAlias = async (config) => {
     moduleNameMapper: {
       '^.+\\.(css|less|sass|scss|stylus)$': 'identity-obj-proxy',
       '^.*(iconfont.*).js$': 'identity-obj-proxy',
+      '\\.(png|jpg|jpeg|gif)$': 'identity-obj-proxy',
       '^.*.svg$': 'identity-obj-proxy'
     },
     // setup 文件位置
