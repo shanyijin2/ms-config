@@ -15,7 +15,7 @@ Object.defineProperty(window, 'location', {
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: jest.fn().mockImplementation((query) => ({
+  value: jest.fn().mockImplementation((query:any) => ({
     matches: false,
     media: query,
     onchange: null,

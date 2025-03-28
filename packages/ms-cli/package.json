@@ -21,7 +21,7 @@
     "lib"
   ],
   "scripts": {
-    "build": "father-build",
+    "build": "father build",
     "jscpd": "jscpd --format typescript --reporters console --verbose src/",
     "release": "standard-version -a -n -i && bash scripts/move.sh",
     "release:beta": "standard-version -a -n -p beta --skip.tag false -i && bash scripts/move.sh",
@@ -57,7 +57,8 @@
     "@types/jest": "^29",
     "@types/react-lazy-load-image-component": "1.6.3",
     "cz-conventional-changelog": "^3.3.0",
-    "father-build": "1.22.5",
+    "father": "^4.5.3",
+    "tslib": "2.8.1",
     "standard-version": "^9.5.0"
   },
   "peerDependencies": {

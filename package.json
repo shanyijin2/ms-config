@@ -13,7 +13,6 @@
   "scripts": {
     "build": "dumi build",
     "commit": "cz",
-    "install": "npx lerna bootstrap",
     "prepare": "husky install",
     "rm": "rm -rf node_modules",
     "start": "dumi dev"
@@ -30,9 +29,12 @@
     "cz-conventional-changelog": "^3.3.0",
     "dumi": "^2.2.1",
     "eslint-webpack-plugin": "3.1.0",
-    "father-build": "1.22.5",
+    "father": "^4.5.3",
     "husky": "8.0.1",
-    "lerna": "^6.5.1",
+    "lerna": "^8.2.1",
+    "react": "~18.2.0",
+    "@types/react": "~18.2.0",
+    "tslib": "2.8.1",
     "less": "^3.2.0",
     "lint-staged": "10.0.7",
     "standard-version": "^9.5.0",
