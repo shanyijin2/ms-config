@@ -20,7 +20,7 @@ report
 .umi
 .umi-production
 
-# dumi 
+# dumi
 .dumi/tmp
 .dumi/tmp-test
 .dumi/tmp-production
@@ -40,3 +40,7 @@ report
 
 # misc
 .DS_Store
+
+# scripts
+scripts/backend-apps
+scripts/portal-apps

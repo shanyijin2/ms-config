@@ -15,7 +15,13 @@
     "commit": "cz",
     "prepare": "husky install",
     "rm": "rm -rf node_modules",
-    "start": "dumi dev"
+    "start": "dumi dev",
+    "appApi": "cross-env projectType=portal node ./scripts/appApi.js",
+    "appClone": "cross-env projectType=portal node ./scripts/appClone.js",
+    "appVersion": "cross-env projectType=portal node ./scripts/appVersion.js",
+    "appBcApi": "cross-env projectType=backend node ./scripts/appApi.js",
+    "appBcClone": "cross-env projectType=backend node ./scripts/appClone.js",
+    "appBcVersion": "cross-env projectType=backend node ./scripts/appVersion.js"
   },
   "config": {
     "commitizen": {
@@ -38,7 +44,8 @@
     "less": "^3.2.0",
     "lint-staged": "10.0.7",
     "standard-version": "^9.5.0",
-    "typescript": "5.1.6"
+    "typescript": "5.1.6",
+    "xlsx": "0.18.5"
   },
   "engines": {
     "node": ">=16"
