@@ -76,7 +76,7 @@ npx lint-staged
 
 2. 关于文件
 
-- 约定以 index|data|config|util|use[A-Z][a-zA-Z] 命名的文件，为免校验文件
+- 约定以 (index|data|config|util|use[A-Z][a-zA-Z]).(ts|tsx) 命名的文件，为免校验文件
 - 路由组件 .jsx, .tsx 以`小驼峰`命名，不能包含下划线、中划线等特殊字符
 - 组件文件 .jsx, .tsx 以`大驼峰`命名，不能包含下划线、中划线等特殊字符
 - 普通文件 .less, .ts, .js .svg, .png, .json 等，以`小驼峰`命名，不能包含下划线、中划线等特殊字符
