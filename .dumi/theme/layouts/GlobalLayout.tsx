@@ -1,4 +1,3 @@
-import { useMount } from 'ahooks';
 import { useOutlet } from 'dumi';
 import moment from 'moment';
 import 'moment/locale/zh-cn';
