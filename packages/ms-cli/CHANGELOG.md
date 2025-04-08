@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.1.1-beta.6](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v2.2.0...v1.1.1-beta.6) (2025-04-08)
+
+
+### ✏️ Documentation | 文档
+
+* 文档更新 ([ff53bf4](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/ff53bf4321a4cfe42a9da706fdb61e5116f71aa1))
+
+
+### ♻️ Code Refactoring | 代码重构
+
+* yarn 升级 pnpm ([85502cf](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/85502cf778b8dd2c06705a79eb51a67f93f4cdc4))
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* 前后管脚本处理提交不涉及packages修改 ([68c6af6](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/68c6af6726354e1de680674387f6a506cfe7f49c))
+* lintstagedrc只校验缓存区文件 ([e8b5cb3](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/e8b5cb3f867cc4b1257c6bcfc3e7f50177402534))
+
 ## [1.2.0-beta.0](http://codelab.msxf.com/gc-pbs/gc-configs-fe/compare/v2.1.3...v1.2.0-beta.0) (2024-12-31)
 
 ### ✨ Features | 新功能
