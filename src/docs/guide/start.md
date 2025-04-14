@@ -7,7 +7,7 @@ order: 1
 
 1. 安装 node。
 
-首先得有 node，并确保 node 版本是 16.19 或以上，进入马消 **软件超市** 选择 **_node-v16.19.0-x64_** 版本安装
+首先得有 node，并确保 node 版本是 16.19 或以上，进入马消 **软件超市** 选择 **_node-v22.14.0-x64_** 版本安装
 
 2. 镜像切换
 
@@ -23,11 +23,12 @@ yarn config set registry http://npm.msxf.com
 公司网络使用高峰期可能会导致安装中断，安装中断可重试解决
 
 ```bash
-# 推荐使用 yarn (公司流水线pnpm支持度较低)
+# 推荐使用 pnpm | yarn
+# npm install --global pnpm
 # npm install --global yarn
 yarn global add @msxf/ms-cli@latest
 # or
-npm install -g @msxf/ms-cli@latest
+pnpm add -g @msxf/ms-cli@latest
 # 查看版本
 ms-cli -V
 v1.0.18
