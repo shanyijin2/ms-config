@@ -45,8 +45,8 @@ importers:
         specifier: ^4.5.3
         version: 4.5.3(@babel/core@7.26.10)(@types/node@20.5.1)(styled-components@6.1.1(react-dom@18.3.1(react@18.2.0))(react@18.2.0))(type-fest@4.38.0)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
       glob:
-        specifier: 11.0.1
-        version: 11.0.1
+        specifier: 7.2.3
+        version: 7.2.3
       husky:
         specifier: 8.0.1
         version: 8.0.1
@@ -118,7 +118,7 @@ importers:
         version: 8.2.6
       jest:
         specifier: 29.7.0
-        version: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+        version: 29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
       jest-environment-jsdom:
         specifier: ^29
         version: 29.7.0
@@ -136,10 +136,10 @@ importers:
         version: 3.1.0
       ts-node:
         specifier: ^10
-        version: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)
+        version: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)
       umi:
         specifier: 4.1.8
-        version: 4.1.8(@babel/core@7.26.10)(@types/node@18.11.9)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)))(lightningcss@1.22.1)(prettier@3.5.3)(react-dom@18.1.0(react@18.1.0))(react@18.1.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@3.9.10))(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
+        version: 4.1.8(@babel/core@7.23.6)(@types/node@20.5.1)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)))(lightningcss@1.22.1)(prettier@3.5.3)(react-dom@18.1.0(react@18.1.0))(react@18.1.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@3.9.10))(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
     devDependencies:
       '@types/figlet':
         specifier: ^1.5.0
@@ -158,10 +158,10 @@ importers:
         version: 1.6.3
       cz-conventional-changelog:
         specifier: ^3.3.0
-        version: 3.3.0(@types/node@18.11.9)(typescript@3.9.10)
+        version: 3.3.0(@types/node@20.5.1)(typescript@3.9.10)
       father:
         specifier: ^4.5.3
-        version: 4.5.3(@babel/core@7.26.10)(@types/node@18.11.9)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0))(type-fest@4.38.0)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
+        version: 4.5.3(@babel/core@7.23.6)(@types/node@20.5.1)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0))(type-fest@4.38.0)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
       standard-version:
         specifier: ^9.5.0
         version: 9.5.0
@@ -206,7 +206,7 @@ importers:
         version: 1.18.0
       '@umijs/fabric':
         specifier: 4.0.1
-        version: 4.0.1(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(postcss@8.5.3)
+        version: 4.0.1(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(postcss@8.5.3)
       '@umijs/openapi':
         specifier: ^1.13.0
         version: 1.13.0(chokidar@3.6.0)(encoding@0.1.13)(typescript@5.1.6)
@@ -245,7 +245,7 @@ importers:
         version: 3.1.1
       jest:
         specifier: 29.7.0
-        version: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+        version: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       jest-environment-jsdom:
         specifier: ^29
         version: 29.7.0
@@ -275,13 +275,13 @@ importers:
         version: 2.5.2(react-dom@18.3.1(react@18.3.1))(react-router-dom@6.3.0(react-dom@18.3.1(react@18.2.0))(react@18.2.0))(react@18.2.0)
       ts-jest:
         specifier: ^29.2.6
-        version: 29.3.0(@babel/core@7.23.6)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.23.6))(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(typescript@5.1.6)
+        version: 29.3.0(@babel/core@7.23.6)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.23.6))(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(typescript@5.1.6)
       typescript:
         specifier: 5.1.6
         version: 5.1.6
       umi:
         specifier: 4.3.34
-        version: 4.3.34(@babel/core@7.23.6)(@types/node@18.11.9)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(lightningcss@1.22.1)(prettier@2.8.8)(react-dom@18.3.1(react@18.3.1))(react@18.2.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@5.1.6))(terser@5.39.0)(type-fest@4.38.0)(typescript@5.1.6)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
+        version: 4.3.34(@babel/core@7.23.6)(@types/node@18.11.9)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(lightningcss@1.22.1)(prettier@2.8.8)(react-dom@18.3.1(react@18.3.1))(react@18.2.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@5.1.6))(terser@5.39.0)(type-fest@4.38.0)(typescript@5.1.6)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
     devDependencies:
       '@jest/globals':
         specifier: 29.7.0
@@ -6127,11 +6127,6 @@ packages:
     resolution: {integrity: sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==}
     hasBin: true
 
-  glob@11.0.1:
-    resolution: {integrity: sha512-zrQDm8XPnYEKawJScsnM0QzobJxlT/kHOOlRTio8IH/GrmxRE5fjllkzdaHclIuNjUQTJYH2xHNIGfdpJkDJUw==}
-    engines: {node: 20 || >=22}
-    hasBin: true
-
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
 
@@ -6994,10 +6989,6 @@ packages:
   jackspeak@3.4.3:
     resolution: {integrity: sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==}
 
-  jackspeak@4.1.0:
-    resolution: {integrity: sha512-9DDdhb5j6cpeitCbvLO7n7J4IxnbM6hoF6O1g4HQ5TfhvvKN8ywDM7668ZhMHRqVmxqhps/F6syWK2KcPxYlkw==}
-    engines: {node: 20 || >=22}
-
   jake@10.9.2:
     resolution: {integrity: sha512-2P4SQ0HrLQ+fw6llpLnOaGAvN2Zu6778SJMrCUwns4fOoG9ayrTiZk3VV8sCPkVZF8ab0zksVpS8FDY5pRCNBA==}
     engines: {node: '>=10'}
@@ -7598,10 +7589,6 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.1.0:
-    resolution: {integrity: sha512-QIXZUBJUx+2zHUdQujWejBkcD9+cs94tLn0+YL8UrCh+D5sCXZ4c7LaEH48pNwRY3MLDgqUFyhlCyjJPf1WP0A==}
-    engines: {node: 20 || >=22}
-
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
@@ -7925,10 +7912,6 @@ packages:
 
   minimalistic-crypto-utils@1.0.1:
     resolution: {integrity: sha1-9sAMHAsIIkblxNmd+4x8CDsrWCo=}
-
-  minimatch@10.0.1:
-    resolution: {integrity: sha512-ethXTt3SGGR+95gudmqJ1eNhRO7eGEGIgYA9vnPatK4/etz2MEVDno5GMCibdMTuBMyElzIlgxMna3K94XDIDQ==}
-    engines: {node: 20 || >=22}
 
   minimatch@3.0.5:
     resolution: {integrity: sha512-tUpxzX0VAzJHjLu0xUfFv1gwVp9ba3IOuRAVH2EGuRW8a5emA2FlACLqiT/lDVtS1W+TGNwqz3sWaNyLgDJWuw==}
@@ -8598,10 +8581,6 @@ packages:
   path-scurry@1.11.1:
     resolution: {integrity: sha512-Xa4Nw17FS9ApQFJ9umLiJS4orGjm7ZzwUrwamcGQuHSzDyth9boKDaycYdDcZDuqYATXw4HFXgaqWTctW/v1HA==}
     engines: {node: '>=16 || 14 >=14.18'}
-
-  path-scurry@2.0.0:
-    resolution: {integrity: sha512-ypGJsmGtdXUOeM5u93TyeIEfEhM6s+ljAhrk5vAvSx8uyY/02OvrZnA0YNGUrPXfpJMgI1ODd3nwz8Npx4O4cg==}
-    engines: {node: 20 || >=22}
 
   path-to-regexp@0.1.12:
     resolution: {integrity: sha512-RA1GjUVMnvYFxuqovrEqZoxxW5NUZqbwKtYz/Tt7nXerk0LbLblQmrsgdeOxV5SFHf0UDggjS/bSeOZwt1pmEQ==}
@@ -12957,7 +12936,7 @@ snapshots:
       - '@swc/core'
       - '@swc/wasm'
 
-  '@commitlint/load@19.8.0(@types/node@18.11.9)(typescript@3.9.10)':
+  '@commitlint/load@19.8.0(@types/node@20.5.1)(typescript@3.9.10)':
     dependencies:
       '@commitlint/config-validator': 19.8.0
       '@commitlint/execute-rule': 19.8.0
@@ -12965,7 +12944,7 @@ snapshots:
       '@commitlint/types': 19.8.0
       chalk: 5.4.1
       cosmiconfig: 9.0.0(typescript@3.9.10)
-      cosmiconfig-typescript-loader: 6.1.0(@types/node@18.11.9)(cosmiconfig@9.0.0(typescript@3.9.10))(typescript@3.9.10)
+      cosmiconfig-typescript-loader: 6.1.0(@types/node@20.5.1)(cosmiconfig@9.0.0(typescript@3.9.10))(typescript@3.9.10)
       lodash.isplainobject: 4.0.6
       lodash.merge: 4.6.2
       lodash.uniq: 4.5.0
@@ -13608,7 +13587,7 @@ snapshots:
       jest-util: 29.7.0
       slash: 3.0.0
 
-  '@jest/core@29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))':
+  '@jest/core@29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))':
     dependencies:
       '@jest/console': 29.7.0
       '@jest/reporters': 29.7.0
@@ -13622,7 +13601,7 @@ snapshots:
       exit: 0.1.2
       graceful-fs: 4.2.11
       jest-changed-files: 29.7.0
-      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       jest-haste-map: 29.7.0
       jest-message-util: 29.7.0
       jest-regex-util: 29.6.3
@@ -13643,7 +13622,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@jest/core@29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))':
+  '@jest/core@29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))':
     dependencies:
       '@jest/console': 29.7.0
       '@jest/reporters': 29.7.0
@@ -13657,7 +13636,7 @@ snapshots:
       exit: 0.1.2
       graceful-fs: 4.2.11
       jest-changed-files: 29.7.0
-      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
       jest-haste-map: 29.7.0
       jest-message-util: 29.7.0
       jest-regex-util: 29.6.3
@@ -15421,18 +15400,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@umijs/bundler-vite@4.1.8(@types/node@18.11.9)(lightningcss@1.22.1)(postcss@8.5.3)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)':
+  '@umijs/bundler-vite@4.1.8(@types/node@20.5.1)(lightningcss@1.22.1)(postcss@8.5.3)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)':
     dependencies:
       '@svgr/core': 6.5.1
       '@umijs/bundler-utils': 4.1.8
       '@umijs/utils': 4.1.8
-      '@vitejs/plugin-react': 4.0.0(vite@4.5.2(@types/node@18.11.9)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0))
+      '@vitejs/plugin-react': 4.0.0(vite@4.5.2(@types/node@20.5.1)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0))
       core-js: 3.34.0
       less: 4.1.3
       postcss-preset-env: 7.5.0(postcss@8.5.3)
       rollup-plugin-visualizer: 5.9.0(rollup@3.29.5)
       systemjs: 6.15.1
-      vite: 4.5.2(@types/node@18.11.9)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0)
+      vite: 4.5.2(@types/node@20.5.1)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0)
     transitivePeerDependencies:
       - '@types/node'
       - lightningcss
@@ -15478,7 +15457,7 @@ snapshots:
       postcss-preset-env: 7.5.0(postcss@8.5.3)
       rollup-plugin-visualizer: 5.9.0(rollup@3.29.5)
       systemjs: 6.15.1
-      vite: 4.5.2(@types/node@20.5.1)(less@4.1.3)(sass@1.86.0)
+      vite: 4.5.2(@types/node@20.5.1)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0)
     transitivePeerDependencies:
       - '@types/node'
       - lightningcss
@@ -15656,7 +15635,7 @@ snapshots:
       '@umijs/es-module-parser-win32-arm64-msvc': 0.0.7
       '@umijs/es-module-parser-win32-x64-msvc': 0.0.7
 
-  '@umijs/fabric@4.0.1(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(postcss@8.5.3)':
+  '@umijs/fabric@4.0.1(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(postcss@8.5.3)':
     dependencies:
       '@babel/core': 7.26.10
       '@babel/eslint-parser': 7.23.3(@babel/core@7.26.10)(eslint@8.57.1)
@@ -15672,7 +15651,7 @@ snapshots:
       eslint: 8.57.1
       eslint-config-prettier: 8.10.0(eslint@8.57.1)
       eslint-formatter-pretty: 4.1.0
-      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(typescript@5.1.6)
+      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(typescript@5.1.6)
       eslint-plugin-react: 7.33.2(eslint@8.57.1)
       eslint-plugin-react-hooks: 4.6.0(eslint@8.57.1)
       eslint-plugin-unicorn: 47.0.0(eslint@8.57.1)
@@ -15700,7 +15679,7 @@ snapshots:
       '@babel/runtime': 7.27.0
       query-string: 6.14.1
 
-  '@umijs/lint@4.1.8(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)))(stylelint@15.11.0(typescript@3.9.10))(typescript@3.9.10)':
+  '@umijs/lint@4.1.8(eslint@8.57.1)(jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)))(stylelint@15.11.0(typescript@3.9.10))(typescript@3.9.10)':
     dependencies:
       '@babel/core': 7.23.6
       '@babel/eslint-parser': 7.23.3(@babel/core@7.23.6)(eslint@8.57.1)
@@ -15708,7 +15687,7 @@ snapshots:
       '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(typescript@3.9.10)
       '@typescript-eslint/parser': 5.62.0(eslint@8.57.1)(typescript@3.9.10)
       '@umijs/babel-preset-umi': 4.1.8
-      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)))(typescript@3.9.10)
+      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)))(typescript@3.9.10)
       eslint-plugin-react: 7.33.2(eslint@8.57.1)
       eslint-plugin-react-hooks: 4.6.0(eslint@8.57.1)
       postcss: 8.5.3
@@ -15726,7 +15705,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@umijs/lint@4.3.34(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(stylelint@15.11.0(typescript@5.1.6))(typescript@5.1.6)':
+  '@umijs/lint@4.3.34(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(stylelint@15.11.0(typescript@5.1.6))(typescript@5.1.6)':
     dependencies:
       '@babel/core': 7.23.6
       '@babel/eslint-parser': 7.23.3(@babel/core@7.23.6)(eslint@8.57.1)
@@ -15734,7 +15713,7 @@ snapshots:
       '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6)
       '@typescript-eslint/parser': 5.62.0(eslint@8.57.1)(typescript@5.1.6)
       '@umijs/babel-preset-umi': 4.3.34
-      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(typescript@5.1.6)
+      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(typescript@5.1.6)
       eslint-plugin-react: 7.33.2(eslint@8.57.1)
       eslint-plugin-react-hooks: 4.6.0(eslint@8.57.1)
       postcss: 8.5.3
@@ -15760,7 +15739,7 @@ snapshots:
       '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6)
       '@typescript-eslint/parser': 5.62.0(eslint@8.57.1)(typescript@5.1.6)
       '@umijs/babel-preset-umi': 4.3.34
-      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(typescript@5.1.6)
+      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(typescript@5.1.6)
       eslint-plugin-react: 7.33.2(eslint@8.57.1)
       eslint-plugin-react-hooks: 4.6.0(eslint@8.57.1)
       postcss: 8.5.3
@@ -15933,7 +15912,7 @@ snapshots:
       - react-native
       - supports-color
 
-  '@umijs/preset-umi@4.1.8(@types/node@18.11.9)(@types/react@18.2.79)(lightningcss@1.22.1)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))':
+  '@umijs/preset-umi@4.1.8(@types/node@20.5.1)(@types/react@18.2.79)(lightningcss@1.22.1)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))':
     dependencies:
       '@iconify/utils': 2.1.1
       '@svgr/core': 6.5.1
@@ -15941,7 +15920,7 @@ snapshots:
       '@umijs/babel-preset-umi': 4.1.8
       '@umijs/bundler-esbuild': 4.1.8
       '@umijs/bundler-utils': 4.1.8
-      '@umijs/bundler-vite': 4.1.8(@types/node@18.11.9)(lightningcss@1.22.1)(postcss@8.5.3)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)
+      '@umijs/bundler-vite': 4.1.8(@types/node@20.5.1)(lightningcss@1.22.1)(postcss@8.5.3)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)
       '@umijs/bundler-webpack': 4.1.8(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
       '@umijs/core': 4.1.8
       '@umijs/did-you-know': 1.0.3
@@ -16193,13 +16172,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@umijs/test@4.1.8(@babel/core@7.26.10)':
+  '@umijs/test@4.1.8(@babel/core@7.23.6)':
     dependencies:
-      '@babel/plugin-transform-modules-commonjs': 7.23.3(@babel/core@7.26.10)
+      '@babel/plugin-transform-modules-commonjs': 7.23.3(@babel/core@7.23.6)
       '@jest/types': 27.5.1
       '@umijs/bundler-utils': 4.1.8
       '@umijs/utils': 4.1.8
-      babel-jest: 29.7.0(@babel/core@7.26.10)
+      babel-jest: 29.7.0(@babel/core@7.23.6)
       esbuild: 0.17.19
       identity-obj-proxy: 3.0.0
       isomorphic-unfetch: 4.0.2
@@ -16277,7 +16256,17 @@ snapshots:
       '@babel/plugin-transform-react-jsx-self': 7.25.9(@babel/core@7.26.10)
       '@babel/plugin-transform-react-jsx-source': 7.25.9(@babel/core@7.26.10)
       react-refresh: 0.14.2
-      vite: 4.5.2(@types/node@18.11.9)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0)
+      vite: 4.5.2(@types/node@18.11.9)(less@3.13.1)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@vitejs/plugin-react@4.0.0(vite@4.5.2(@types/node@20.5.1)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0))':
+    dependencies:
+      '@babel/core': 7.26.10
+      '@babel/plugin-transform-react-jsx-self': 7.25.9(@babel/core@7.26.10)
+      '@babel/plugin-transform-react-jsx-source': 7.25.9(@babel/core@7.26.10)
+      react-refresh: 0.14.2
+      vite: 4.5.2(@types/node@20.5.1)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -16287,7 +16276,7 @@ snapshots:
       '@babel/plugin-transform-react-jsx-self': 7.25.9(@babel/core@7.26.10)
       '@babel/plugin-transform-react-jsx-source': 7.25.9(@babel/core@7.26.10)
       react-refresh: 0.14.2
-      vite: 4.5.2(@types/node@20.5.1)(less@4.1.3)(sass@1.86.0)
+      vite: 4.5.2(@types/node@20.5.1)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -16878,6 +16867,18 @@ snapshots:
       zod: 3.24.2
       zod-validation-error: 2.1.0(zod@3.24.2)
 
+  babel-plugin-styled-components@2.1.4(@babel/core@7.23.6)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0)):
+    dependencies:
+      '@babel/helper-annotate-as-pure': 7.25.9
+      '@babel/helper-module-imports': 7.25.9
+      '@babel/plugin-syntax-jsx': 7.25.9(@babel/core@7.23.6)
+      lodash: 4.17.21
+      picomatch: 2.3.1
+      styled-components: 6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
+
   babel-plugin-styled-components@2.1.4(@babel/core@7.23.6)(styled-components@6.1.1(react-dom@18.3.1(react@18.2.0))(react@18.2.0)):
     dependencies:
       '@babel/helper-annotate-as-pure': 7.25.9
@@ -16886,18 +16887,6 @@ snapshots:
       lodash: 4.17.21
       picomatch: 2.3.1
       styled-components: 6.1.1(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
-    transitivePeerDependencies:
-      - '@babel/core'
-      - supports-color
-
-  babel-plugin-styled-components@2.1.4(@babel/core@7.26.10)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0)):
-    dependencies:
-      '@babel/helper-annotate-as-pure': 7.25.9
-      '@babel/helper-module-imports': 7.25.9
-      '@babel/plugin-syntax-jsx': 7.25.9(@babel/core@7.26.10)
-      lodash: 4.17.21
-      picomatch: 2.3.1
-      styled-components: 6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0)
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
@@ -17511,10 +17500,10 @@ snapshots:
 
   commander@9.5.0: {}
 
-  commitizen@4.3.1(@types/node@18.11.9)(typescript@3.9.10):
+  commitizen@4.3.1(@types/node@20.5.1)(typescript@3.9.10):
     dependencies:
       cachedir: 2.3.0
-      cz-conventional-changelog: 3.3.0(@types/node@18.11.9)(typescript@3.9.10)
+      cz-conventional-changelog: 3.3.0(@types/node@20.5.1)(typescript@3.9.10)
       dedent: 0.7.0
       detect-indent: 6.1.0
       find-node-modules: 2.1.3
@@ -17833,9 +17822,9 @@ snapshots:
       ts-node: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.1.6)
       typescript: 5.8.2
 
-  cosmiconfig-typescript-loader@6.1.0(@types/node@18.11.9)(cosmiconfig@9.0.0(typescript@3.9.10))(typescript@3.9.10):
+  cosmiconfig-typescript-loader@6.1.0(@types/node@20.5.1)(cosmiconfig@9.0.0(typescript@3.9.10))(typescript@3.9.10):
     dependencies:
-      '@types/node': 18.11.9
+      '@types/node': 20.5.1
       cosmiconfig: 9.0.0(typescript@3.9.10)
       jiti: 2.4.2
       typescript: 3.9.10
@@ -17935,13 +17924,13 @@ snapshots:
       safe-buffer: 5.2.1
       sha.js: 2.4.11
 
-  create-jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)):
+  create-jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)):
     dependencies:
       '@jest/types': 29.6.3
       chalk: 4.1.2
       exit: 0.1.2
       graceful-fs: 4.2.11
-      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       jest-util: 29.7.0
       prompts: 2.4.2
     transitivePeerDependencies:
@@ -17950,13 +17939,13 @@ snapshots:
       - supports-color
       - ts-node
 
-  create-jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)):
+  create-jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)):
     dependencies:
       '@jest/types': 29.6.3
       chalk: 4.1.2
       exit: 0.1.2
       graceful-fs: 4.2.11
-      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      jest-config: 29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
       jest-util: 29.7.0
       prompts: 2.4.2
     transitivePeerDependencies:
@@ -18098,16 +18087,16 @@ snapshots:
 
   current-script-polyfill@1.0.0: {}
 
-  cz-conventional-changelog@3.3.0(@types/node@18.11.9)(typescript@3.9.10):
+  cz-conventional-changelog@3.3.0(@types/node@20.5.1)(typescript@3.9.10):
     dependencies:
       chalk: 2.4.2
-      commitizen: 4.3.1(@types/node@18.11.9)(typescript@3.9.10)
+      commitizen: 4.3.1(@types/node@20.5.1)(typescript@3.9.10)
       conventional-commit-types: 3.0.0
       lodash.map: 4.6.0
       longest: 2.0.1
       word-wrap: 1.2.5
     optionalDependencies:
-      '@commitlint/load': 19.8.0(@types/node@18.11.9)(typescript@3.9.10)
+      '@commitlint/load': 19.8.0(@types/node@20.5.1)(typescript@3.9.10)
     transitivePeerDependencies:
       - '@types/node'
       - typescript
@@ -19098,24 +19087,24 @@ snapshots:
       string-width: 4.2.3
       supports-hyperlinks: 2.3.0
 
-  eslint-plugin-jest@27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)))(typescript@3.9.10):
+  eslint-plugin-jest@27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)))(typescript@3.9.10):
     dependencies:
       '@typescript-eslint/utils': 5.62.0(eslint@8.57.1)(typescript@3.9.10)
       eslint: 8.57.1
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@3.9.10))(eslint@8.57.1)(typescript@3.9.10)
-      jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      jest: 29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  eslint-plugin-jest@27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(typescript@5.1.6):
+  eslint-plugin-jest@27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(typescript@5.1.6):
     dependencies:
       '@typescript-eslint/utils': 5.62.0(eslint@8.57.1)(typescript@5.1.6)
       eslint: 8.57.1
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.1.6))(eslint@8.57.1)(typescript@5.1.6)
-      jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
     transitivePeerDependencies:
       - supports-color
       - typescript
@@ -19517,9 +19506,9 @@ snapshots:
       - webpack-hot-middleware
       - webpack-plugin-serve
 
-  father@4.5.3(@babel/core@7.26.10)(@types/node@18.11.9)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0))(type-fest@4.38.0)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1))):
+  father@4.5.3(@babel/core@7.23.6)(@types/node@20.5.1)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0))(type-fest@4.38.0)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1))):
     dependencies:
-      '@microsoft/api-extractor': 7.48.1(@types/node@18.11.9)
+      '@microsoft/api-extractor': 7.48.1(@types/node@20.5.1)
       '@umijs/babel-preset-umi': 4.4.6
       '@umijs/bundler-utils': 4.4.6
       '@umijs/bundler-webpack': 4.4.6(type-fest@4.38.0)(typescript@5.4.2)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
@@ -19529,7 +19518,7 @@ snapshots:
       '@vercel/ncc': 0.33.3
       babel-plugin-dynamic-import-node: 2.3.3
       babel-plugin-module-resolver: 4.1.0
-      babel-plugin-styled-components: 2.1.4(@babel/core@7.26.10)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0))
+      babel-plugin-styled-components: 2.1.4(@babel/core@7.23.6)(styled-components@6.1.1(react-dom@18.1.0(react@18.1.0))(react@18.1.0))
       babel-plugin-transform-define: 2.0.1
       enhanced-resolve: 5.9.3
       esbuild: 0.17.19
@@ -20053,15 +20042,6 @@ snapshots:
       minipass: 7.1.2
       package-json-from-dist: 1.0.1
       path-scurry: 1.11.1
-
-  glob@11.0.1:
-    dependencies:
-      foreground-child: 3.3.1
-      jackspeak: 4.1.0
-      minimatch: 10.0.1
-      minipass: 7.1.2
-      package-json-from-dist: 1.0.1
-      path-scurry: 2.0.0
 
   glob@7.2.3:
     dependencies:
@@ -21078,10 +21058,6 @@ snapshots:
     optionalDependencies:
       '@pkgjs/parseargs': 0.11.0
 
-  jackspeak@4.1.0:
-    dependencies:
-      '@isaacs/cliui': 8.0.2
-
   jake@10.9.2:
     dependencies:
       async: 3.2.6
@@ -21123,16 +21099,16 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  jest-cli@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)):
+  jest-cli@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)):
     dependencies:
-      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       '@jest/test-result': 29.7.0
       '@jest/types': 29.6.3
       chalk: 4.1.2
-      create-jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      create-jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       exit: 0.1.2
       import-local: 3.1.0
-      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       jest-util: 29.7.0
       jest-validate: 29.7.0
       yargs: 17.7.2
@@ -21142,16 +21118,16 @@ snapshots:
       - supports-color
       - ts-node
 
-  jest-cli@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)):
+  jest-cli@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)):
     dependencies:
-      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
       '@jest/test-result': 29.7.0
       '@jest/types': 29.6.3
       chalk: 4.1.2
-      create-jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      create-jest: 29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
       exit: 0.1.2
       import-local: 3.1.0
-      jest-config: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      jest-config: 29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
       jest-util: 29.7.0
       jest-validate: 29.7.0
       yargs: 17.7.2
@@ -21161,7 +21137,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  jest-config@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)):
+  jest-config@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)):
     dependencies:
       '@babel/core': 7.26.10
       '@jest/test-sequencer': 29.7.0
@@ -21187,12 +21163,12 @@ snapshots:
       strip-json-comments: 3.1.1
     optionalDependencies:
       '@types/node': 18.11.9
-      ts-node: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)
+      ts-node: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
 
-  jest-config@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)):
+  jest-config@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)):
     dependencies:
       '@babel/core': 7.26.10
       '@jest/test-sequencer': 29.7.0
@@ -21218,7 +21194,38 @@ snapshots:
       strip-json-comments: 3.1.1
     optionalDependencies:
       '@types/node': 18.11.9
-      ts-node: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.1.6)
+      ts-node: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - supports-color
+
+  jest-config@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)):
+    dependencies:
+      '@babel/core': 7.26.10
+      '@jest/test-sequencer': 29.7.0
+      '@jest/types': 29.6.3
+      babel-jest: 29.7.0(@babel/core@7.26.10)
+      chalk: 4.1.2
+      ci-info: 3.9.0
+      deepmerge: 4.3.1
+      glob: 7.2.3
+      graceful-fs: 4.2.11
+      jest-circus: 29.7.0
+      jest-environment-node: 29.7.0
+      jest-get-type: 29.6.3
+      jest-regex-util: 29.6.3
+      jest-resolve: 29.7.0
+      jest-runner: 29.7.0
+      jest-util: 29.7.0
+      jest-validate: 29.7.0
+      micromatch: 4.0.8
+      parse-json: 5.2.0
+      pretty-format: 29.7.0
+      slash: 3.0.0
+      strip-json-comments: 3.1.1
+    optionalDependencies:
+      '@types/node': 20.5.1
+      ts-node: 10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
@@ -21473,24 +21480,24 @@ snapshots:
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
-  jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)):
+  jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)):
     dependencies:
-      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       '@jest/types': 29.6.3
       import-local: 3.1.0
-      jest-cli: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10))
+      jest-cli: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
       - supports-color
       - ts-node
 
-  jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)):
+  jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)):
     dependencies:
-      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      '@jest/core': 29.7.0(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
       '@jest/types': 29.6.3
       import-local: 3.1.0
-      jest-cli: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      jest-cli: 29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10))
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
@@ -22050,8 +22057,6 @@ snapshots:
   lowercase-keys@1.0.1: {}
 
   lru-cache@10.4.3: {}
-
-  lru-cache@11.1.0: {}
 
   lru-cache@5.1.1:
     dependencies:
@@ -22619,10 +22624,6 @@ snapshots:
   minimalistic-assert@1.0.1: {}
 
   minimalistic-crypto-utils@1.0.1: {}
-
-  minimatch@10.0.1:
-    dependencies:
-      brace-expansion: 2.0.1
 
   minimatch@3.0.5:
     dependencies:
@@ -23450,11 +23451,6 @@ snapshots:
   path-scurry@1.11.1:
     dependencies:
       lru-cache: 10.4.3
-      minipass: 7.1.2
-
-  path-scurry@2.0.0:
-    dependencies:
-      lru-cache: 11.1.0
       minipass: 7.1.2
 
   path-to-regexp@0.1.12: {}
@@ -25868,7 +25864,7 @@ snapshots:
 
   stylelint-config-standard@25.0.0:
     dependencies:
-      stylelint-config-recommended: 7.0.0(stylelint@15.11.0(typescript@5.1.6))
+      stylelint-config-recommended: 7.0.0(stylelint@15.11.0(typescript@3.9.10))
 
   stylelint-config-standard@25.0.0(stylelint@15.11.0(typescript@3.9.10)):
     dependencies:
@@ -26287,12 +26283,12 @@ snapshots:
 
   ts-interface-checker@0.1.13: {}
 
-  ts-jest@29.3.0(@babel/core@7.23.6)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.23.6))(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(typescript@5.1.6):
+  ts-jest@29.3.0(@babel/core@7.23.6)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.23.6))(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(typescript@5.1.6):
     dependencies:
       bs-logger: 0.2.6
       ejs: 3.1.10
       fast-json-stable-stringify: 2.1.0
-      jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2))
+      jest: 29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6))
       jest-util: 29.7.0
       json5: 2.2.3
       lodash.memoize: 4.1.2
@@ -26307,7 +26303,7 @@ snapshots:
       '@jest/types': 29.6.3
       babel-jest: 29.7.0(@babel/core@7.23.6)
 
-  ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10):
+  ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       '@tsconfig/node10': 1.0.11
@@ -26315,6 +26311,27 @@ snapshots:
       '@tsconfig/node14': 1.0.3
       '@tsconfig/node16': 1.0.4
       '@types/node': 18.11.9
+      acorn: 8.14.1
+      acorn-walk: 8.3.4
+      arg: 4.1.3
+      create-require: 1.1.1
+      diff: 4.0.2
+      make-error: 1.3.6
+      typescript: 5.1.6
+      v8-compile-cache-lib: 3.0.1
+      yn: 3.1.1
+    optionalDependencies:
+      '@swc/core': 1.9.2(@swc/helpers@0.5.1)
+    optional: true
+
+  ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10):
+    dependencies:
+      '@cspotcode/source-map-support': 0.8.1
+      '@tsconfig/node10': 1.0.11
+      '@tsconfig/node12': 1.0.11
+      '@tsconfig/node14': 1.0.3
+      '@tsconfig/node16': 1.0.4
+      '@types/node': 20.5.1
       acorn: 8.14.1
       acorn-walk: 8.3.4
       arg: 4.1.3
@@ -26495,17 +26512,17 @@ snapshots:
   uglify-js@3.19.3:
     optional: true
 
-  umi@4.1.8(@babel/core@7.26.10)(@types/node@18.11.9)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)))(lightningcss@1.22.1)(prettier@3.5.3)(react-dom@18.1.0(react@18.1.0))(react@18.1.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@3.9.10))(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1))):
+  umi@4.1.8(@babel/core@7.23.6)(@types/node@20.5.1)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)))(lightningcss@1.22.1)(prettier@3.5.3)(react-dom@18.1.0(react@18.1.0))(react@18.1.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@3.9.10))(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1))):
     dependencies:
       '@babel/runtime': 7.23.6
       '@umijs/bundler-utils': 4.1.8
       '@umijs/bundler-webpack': 4.1.8(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
       '@umijs/core': 4.1.8
-      '@umijs/lint': 4.1.8(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@3.9.10)))(stylelint@15.11.0(typescript@3.9.10))(typescript@3.9.10)
-      '@umijs/preset-umi': 4.1.8(@types/node@18.11.9)(@types/react@18.2.79)(lightningcss@1.22.1)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
+      '@umijs/lint': 4.1.8(eslint@8.57.1)(jest@29.7.0(@types/node@20.5.1)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@3.9.10)))(stylelint@15.11.0(typescript@3.9.10))(typescript@3.9.10)
+      '@umijs/preset-umi': 4.1.8(@types/node@20.5.1)(@types/react@18.2.79)(lightningcss@1.22.1)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)(type-fest@4.38.0)(typescript@3.9.10)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
       '@umijs/renderer-react': 4.1.8(react-dom@18.1.0(react@18.1.0))(react@18.1.0)
       '@umijs/server': 4.1.8
-      '@umijs/test': 4.1.8(@babel/core@7.26.10)
+      '@umijs/test': 4.1.8(@babel/core@7.23.6)
       '@umijs/utils': 4.1.8
       prettier-plugin-organize-imports: 3.2.4(prettier@3.5.3)(typescript@3.9.10)
       prettier-plugin-packagejson: 2.4.3(prettier@3.5.3)
@@ -26542,13 +26559,13 @@ snapshots:
       - webpack-hot-middleware
       - webpack-plugin-serve
 
-  umi@4.3.34(@babel/core@7.23.6)(@types/node@18.11.9)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(lightningcss@1.22.1)(prettier@2.8.8)(react-dom@18.3.1(react@18.3.1))(react@18.2.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@5.1.6))(terser@5.39.0)(type-fest@4.38.0)(typescript@5.1.6)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1))):
+  umi@4.3.34(@babel/core@7.23.6)(@types/node@18.11.9)(@types/react@18.2.79)(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(lightningcss@1.22.1)(prettier@2.8.8)(react-dom@18.3.1(react@18.3.1))(react@18.2.0)(rollup@3.29.5)(sass@1.86.0)(stylelint@15.11.0(typescript@5.1.6))(terser@5.39.0)(type-fest@4.38.0)(typescript@5.1.6)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1))):
     dependencies:
       '@babel/runtime': 7.23.6
       '@umijs/bundler-utils': 4.3.34
       '@umijs/bundler-webpack': 4.3.34(type-fest@4.38.0)(typescript@5.1.6)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
       '@umijs/core': 4.3.34
-      '@umijs/lint': 4.3.34(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@20.5.1)(typescript@5.8.2)))(stylelint@15.11.0(typescript@5.1.6))(typescript@5.1.6)
+      '@umijs/lint': 4.3.34(eslint@8.57.1)(jest@29.7.0(@types/node@18.11.9)(ts-node@10.9.2(@swc/core@1.9.2(@swc/helpers@0.5.1))(@types/node@18.11.9)(typescript@5.1.6)))(stylelint@15.11.0(typescript@5.1.6))(typescript@5.1.6)
       '@umijs/preset-umi': 4.3.34(@types/node@18.11.9)(@types/react@18.2.79)(lightningcss@1.22.1)(rollup@3.29.5)(sass@1.86.0)(terser@5.39.0)(type-fest@4.38.0)(typescript@5.1.6)(webpack@5.98.0(@swc/core@1.9.2(@swc/helpers@0.5.1)))
       '@umijs/renderer-react': 4.3.34(react-dom@18.3.1(react@18.3.1))(react@18.2.0)
       '@umijs/server': 4.3.34
@@ -26602,7 +26619,7 @@ snapshots:
       '@umijs/test': 4.3.34(@babel/core@7.26.10)
       '@umijs/utils': 4.3.34
       prettier-plugin-organize-imports: 3.2.4(prettier@2.8.8)(typescript@5.1.6)
-      prettier-plugin-packagejson: 2.4.3(prettier@2.8.8)
+      prettier-plugin-packagejson: 2.4.3(prettier@3.5.3)
     transitivePeerDependencies:
       - '@babel/core'
       - '@types/node'
@@ -26883,20 +26900,7 @@ snapshots:
       sass: 1.86.0
       terser: 5.39.0
 
-  vite@4.5.2(@types/node@18.11.9)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0):
-    dependencies:
-      esbuild: 0.18.20
-      postcss: 8.5.3
-      rollup: 3.29.5
-    optionalDependencies:
-      '@types/node': 18.11.9
-      fsevents: 2.3.3
-      less: 4.1.3
-      lightningcss: 1.22.1
-      sass: 1.86.0
-      terser: 5.39.0
-
-  vite@4.5.2(@types/node@20.5.1)(less@4.1.3)(sass@1.86.0):
+  vite@4.5.2(@types/node@20.5.1)(less@4.1.3)(lightningcss@1.22.1)(sass@1.86.0)(terser@5.39.0):
     dependencies:
       esbuild: 0.18.20
       postcss: 8.5.3
@@ -26905,7 +26909,9 @@ snapshots:
       '@types/node': 20.5.1
       fsevents: 2.3.3
       less: 4.1.3
+      lightningcss: 1.22.1
       sass: 1.86.0
+      terser: 5.39.0
 
   vm-browserify@1.1.2: {}
 
