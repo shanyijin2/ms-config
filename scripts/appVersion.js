@@ -22,7 +22,7 @@ const appPortalList = [
   'gc-tenant-fe',
   'gc-quota-fe',
   'gc-cost-fe',
-  'gc-buy-fe' ,
+  'gc-buy-fe',
   'gc-resource-fe',
   'gc-ecs-fe',
   'gc-vpc-fe',
@@ -50,9 +50,47 @@ const appPortalList = [
   'gc-cwpp-fe',
   'gc-waf-fe'
 ];
-const appBackendList = ['gc-backend-bfe', 'gc-menu-bfe', 'gc-task-bfe', 'gc-message-bfe', 'gc-ros-bfe', 'gc-event-bfe', 'gc-auth-bfe', 'gc-audit-bfe', 'gc-gw-bfe', 'gc-tenant-bfe', 'gc-user-bfe', 'gc-resource-bfe', 'gc-cboot-bfe', 'gc-osinstall-bfe', 'gc-sysops-bfe', 'gc-pcm-bfe', 'gc-quota-bfe', 'gc-ecs-bfe', 'gc-dc-bfe', 'gc-vpn-bfe', 'gc-vpc-bfe', 'gc-mck-bfe', 'gc-lb-bfe', 'gc-nas-bfe', 'gc-image-bfe', 'gc-rds-bfe', 'gc-dts-bfe', 'gc-elastic-bfe', 'gc-kafka-bfe', 'gc-rcc-bfe', 'gc-etcd-bfe', 'gc-dns-bfe', 'gc-logs-bfe', 'gc-cmt-bfe', 'gc-cwpp-bfe', 'gc-waf-bfe', 'gc-rcc-sync-bfe', 'gc-kvrocks-bfe'];
-const appList= process.env.projectType==='portal'?appPortalList:appBackendList;
-
+const appBackendList = [
+  'gc-backend-bfe',
+  'gc-menu-bfe',
+  'gc-task-bfe',
+  'gc-message-bfe',
+  'gc-ros-bfe',
+  'gc-event-bfe',
+  'gc-auth-bfe',
+  'gc-audit-bfe',
+  'gc-gw-bfe',
+  'gc-tenant-bfe',
+  'gc-user-bfe',
+  'gc-resource-bfe',
+  'gc-cboot-bfe',
+  'gc-osinstall-bfe',
+  'gc-sysops-bfe',
+  'gc-pcm-bfe',
+  'gc-quota-bfe',
+  'gc-ecs-bfe',
+  'gc-dc-bfe',
+  'gc-vpn-bfe',
+  'gc-vpc-bfe',
+  'gc-mck-bfe',
+  'gc-lb-bfe',
+  'gc-nas-bfe',
+  'gc-image-bfe',
+  'gc-rds-bfe',
+  'gc-dts-bfe',
+  'gc-elastic-bfe',
+  'gc-kafka-bfe',
+  'gc-rcc-bfe',
+  'gc-etcd-bfe',
+  'gc-dns-bfe',
+  'gc-logs-bfe',
+  'gc-cmt-bfe',
+  'gc-cwpp-bfe',
+  'gc-waf-bfe',
+  'gc-rcc-sync-bfe',
+  'gc-kvrocks-bfe'
+];
+const appList = process.env.projectType === 'portal' ? appPortalList : appBackendList;
 
 /**
  * 获取所有子项目的路径列表

@@ -15,6 +15,7 @@ build
 /packages/*/lib
 # 代码检测
 report
+scripts/**.xlsx
 
 # umi
 .umi
