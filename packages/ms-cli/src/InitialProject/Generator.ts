@@ -61,11 +61,15 @@ export default class Generator {
         message: '请选择开发项目:',
         choices: [
           {
-            name: 'umi4模板',
+            name: '架构部前端项目(pnpm)',
+            value: 'common-template'
+          },
+          {
+            name: '马上云前管(pnpm)',
             value: 'ms-template'
           },
           {
-            name: 'umi4模板(pnpm)',
+            name: '马上云后管',
             value: 'ms-template-bfe'
           },
           {
