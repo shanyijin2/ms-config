@@ -69,8 +69,8 @@ const appsBackendSrc = {
   'gc-pcm-bfe': 'http://codelab.msxf.com/gc-bops/gc-pcm-bfe.git',
   'gc-quota-bfe': 'http://codelab.msxf.com/gc-transaction/gc-quota-bfe.git',
   'gc-ecs-bfe': 'http://codelab.msxf.com/gc-ecs/gc-ecs-bfe.git',
-  'gc-dc-bfe':"http://codelab.msxf.com/gc-sub-net/gc-dc-bfe.git",
-  'gc-vpn-bfe':"http://codelab.msxf.com/gc-sub-net/gc-vpn-bfe.git",
+  'gc-dc-bfe': 'http://codelab.msxf.com/gc-sub-net/gc-dc-bfe.git',
+  'gc-vpn-bfe': 'http://codelab.msxf.com/gc-sub-net/gc-vpn-bfe.git',
   'gc-vpc-bfe': 'http://codelab.msxf.com/gc-sub-net/gc-vpc-bfe.git',
   'gc-mck-bfe': 'http://codelab.msxf.com/gc-container-product/gc-mck-bfe.git',
   'gc-lb-bfe': 'http://codelab.msxf.com/gc-sub-lb/gc-lb-bfe.git',
@@ -85,13 +85,13 @@ const appsBackendSrc = {
   'gc-dns-bfe': 'http://codelab.msxf.com/gc-dns/gc-dns-bfe.git',
   'gc-logs-bfe': 'http://codelab.msxf.com/gc-log/gc-logs-fe.git',
   'gc-cmt-bfe': 'http://codelab.msxf.com/gc-cmt/gc-cmt-bfe.git',
-  'gc-cwpp-bfe':"http://codelab.msxf.com/gc-cwpp/gc-cwpp-bfe.git",
+  'gc-cwpp-bfe': 'http://codelab.msxf.com/gc-cwpp/gc-cwpp-bfe.git',
   'gc-waf-bfe': 'http://codelab.msxf.com/gc-waf/gc-waf-bfe.git',
-  'gc-rcc-sync-bfe':"http://codelab.msxf.com/gc-foundation/gc-rcc-sync-bfe.git",
-  'gc-kvrocks-bfe':"http://codelab.msxf.com/gc-kv/gc-kvrocks-bfe.git"
+  'gc-rcc-sync-bfe': 'http://codelab.msxf.com/gc-foundation/gc-rcc-sync-bfe.git',
+  'gc-kvrocks-bfe': 'http://codelab.msxf.com/gc-kv/gc-kvrocks-bfe.git'
 };
 
-const appsSrc= process.env.projectType==='portal'?appsPortalSrc:appsBackendSrc;
+const appsSrc = process.env.projectType === 'portal' ? appsPortalSrc : appsBackendSrc;
 const targetDirectory = `./scripts/${process.env.projectType}-apps`;
 /**
  * 检查本地仓库分支是否存在

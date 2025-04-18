@@ -8,7 +8,7 @@ const { Title } = Typography;
 const Overview: React.FC = () => {
   const data = useSidebarData();
 
-  const { locale, formatMessage } = useIntl();
+  const { locale } = useIntl();
 
   const [search, setSearch] = useState<string>('');
 
@@ -23,26 +23,25 @@ const Overview: React.FC = () => {
   const groups = useMemo<{ title: string; children: any[] }[]>(
     () =>
       data
-        .filter((item) => item?.title && item?.title!='组件总览')
+        .filter((item) => item?.title && item?.title != '组件总览')
         .map<{ title: string; children: any[] }>((item) => ({
           title: item?.title as string,
-          children: item.children.map((child:any) => ({
+          children: item.children.map((child: any) => ({
             title: child.frontmatter?.title,
             subtitle: child.frontmatter.subtitle,
             cover: child.frontmatter.cover || '/images/kong.png',
-            link: child.link,
-          })),
-        }))
-        ,
-    [data, locale],
+            link: child.link
+          }))
+        })),
+    [data, locale]
   );
 
   return (
-    <section  ref={sectionRef}>
+    <section ref={sectionRef}>
       <Divider />
       <Input
         value={search}
-        placeholder='搜索组件'
+        placeholder="搜索组件"
         onChange={(e) => {
           setSearch(e.target.value);
         }}
@@ -58,7 +57,7 @@ const Overview: React.FC = () => {
             (component) =>
               !search.trim() ||
               component?.title?.toLowerCase()?.includes(search.trim().toLowerCase()) ||
-              (component?.subtitle || '').toLowerCase().includes(search.trim().toLowerCase()),
+              (component?.subtitle || '').toLowerCase().includes(search.trim().toLowerCase())
           );
           return components?.length ? (
             <div key={group?.title}>
@@ -82,7 +81,7 @@ const Overview: React.FC = () => {
                           bodyStyle={{
                             backgroundRepeat: 'no-repeat',
                             backgroundPosition: 'bottom right',
-                            backgroundImage: `url(${component?.tag || ''})`,
+                            backgroundImage: `url(${component?.tag || ''})`
                           }}
                           size="small"
                           title={
@@ -92,7 +91,11 @@ const Overview: React.FC = () => {
                           }
                         >
                           <div>
-                            <img src={component.cover} alt={component?.title} style={{maxHeight:105}} />
+                            <img
+                              src={component.cover}
+                              alt={component?.title}
+                              style={{ maxHeight: 105 }}
+                            />
                           </div>
                         </Card>
                       </ComponentLink>

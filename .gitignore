@@ -15,6 +15,7 @@ build
 /packages/*/lib
 # 代码检测
 report
+scripts/**.xlsx
 
 # umi
 .umi
@@ -44,3 +45,4 @@ report
 # scripts
 scripts/backend-apps
 scripts/portal-apps
+scripts/*.xlsx
