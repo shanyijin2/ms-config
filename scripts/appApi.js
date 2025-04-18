@@ -1,5 +1,6 @@
 /**
  * 自动拉取所有子项目项的接口
+ * 注意事项： 被注释的接口已过滤掉；无法识别接口是否被导入使用，因此未被使用的接口暂未过滤；
  */
 const fs = require('fs').promises;
 const path = require('path');
@@ -9,14 +10,16 @@ const XLSX = require('xlsx');
 // 定义目标目录
 const targetDirectory = `./scripts/${process.env.projectType}-apps`;
 const outputFilePath = `./scripts/${process.env.projectType}-api.xlsx`; // 修改输出文件路径
-// 查询的目标地址，没有目标地址就查询所有的接口地址
+// 查询目标地址，没有目标地址就查询所有的接口地址
 const targetUrl = [
-  // '/portal/vpc-service/web/v1/elastic-ip',
-  // '/portal/vpc-service/web/v1/elastic-ips'
+  //  '/noauth/verify-center/web/',
 ];
 
 // 匹配以restfull中常用的请求方式和(开头，换行符和空字符可能存在，然后以 '"` 其中之一到 '"` 中的内容部分
-const apiPathRegex = /\.(get|post|put|patch|delete)\(\s*(?:\n\s*)?['"`]([^'"`]+)['"`]/g;
+// const apiPathRegex = /\.(get|post|put|patch|delete)(?:<.*>)?\(\s*(?:\n\s*)?['"`]([^'"`]+)['"`]/g;
+// 捕获以"("开头。以[,)]结尾的内容
+const apiPathRegex = /\.(get|post|put|patch|delete)(?:<.*>)?\(\s*(?:\n\s*)?([^,)]+)/g;
+
 
 /**
  * 获取所有子项目的路径列表
@@ -26,6 +29,19 @@ async function getProjects() {
   return (await fs.readdir(targetDirectory)).filter(async (item) =>
     (await fs.stat(path.join(targetDirectory, item))).isDirectory()
   );
+}
+/** 过滤掉注释内容 避免注释的接口被采集 */
+function filterComments(content) {
+  // 第一步：移除 /* ... */ 注释
+  let withoutBlockComments = content.replace(/\/\*[\s\S]*?\*\//g, '');
+
+  // 第二步：移除 // 开头的单行注释，并且过滤掉只有注释的行
+  let lines = withoutBlockComments.split('\n').filter(line => {
+      let trimmedLine = line.trim();
+      return !(trimmedLine.startsWith('//') || trimmedLine === '');
+  });
+
+  return lines.join('\n');
 }
 
 /**
@@ -37,12 +53,16 @@ async function extractApiPaths(filePath) {
   try {
     // 提取所以的url
     const content = await fs.readFile(filePath, 'utf8');
-    const matches = content.matchAll(apiPathRegex);
-    let urls = Array.from(matches, (match) => ({
-      method: match[1],
-      url: match[2].trim()
-    }));
-    // 提取url中前缀变量  ${requestPrefix} => requestPrefix
+    const removeCommentsContent=filterComments(content);
+    const matches = removeCommentsContent.matchAll(apiPathRegex);
+
+    let urls = Array.from(matches, (match) => {
+      return {
+        method: match[1],
+        url: match[2].trim().replace(/[`"']/g,'')
+      }
+    });
+    // 提取url中前缀变量  ${requestPrefix} => requestPrefix   requestPrefix + "/xx"场景未考虑
     const reg = /\$\{([^}]+)\}/;
     const setList = new Set();
     urls.forEach((item) => {
@@ -51,7 +71,6 @@ async function extractApiPaths(filePath) {
         setList.add(math[1]); // 提取变量名
       }
     });
-
     // 替换url中的前缀
     Array.from(setList).forEach((item) => {
       // 匹配变量以 const|let|var，值为'xx'，"xx"，`xxx`三种情况
@@ -67,8 +86,8 @@ async function extractApiPaths(filePath) {
       }
     });
     // 过滤一些不以'/'开头的涨数据
-    const filterUrls = urls.filter((item) => item.url.startsWith('/'));
-    return filterUrls;
+    // const filterUrls = urls.filter((item) => item.url.startsWith('/'));
+    return urls;
   } catch (error) {
     console.error(`Error reading file ${filePath}:`, error);
     return [];
@@ -92,6 +111,7 @@ async function processProject(servicePath) {
     const apiPaths = await extractApiPaths(tsFile);
     list.push(...apiPaths);
   }
+  // 将所有的api以首字母排序 便于查重
   return list.sort((a, b) => a.url.localeCompare(b.url));
 }
 
@@ -159,14 +179,14 @@ async function main() {
     for (const name in projectMap) {
       // 创建Sheet
       const sheetData = projectMap[name]
-        .sort((a, b) => a.url.localeCompare(b.url))
+        // .sort((a, b) => a.url.localeCompare(b.url))
         .map((item) => ({
           接口地址: item.url,
           请求方式: item.method
         }));
       const sheet = XLSX.utils.json_to_sheet(sheetData);
       sheet['!cols'] = [
-        { wch: 80 }, // 列宽度
+        { wch: 100 }, // 列宽度
         { wch: 20 } // 接口方式的宽度
       ];
       XLSX.utils.book_append_sheet(workbook, sheet, name);
