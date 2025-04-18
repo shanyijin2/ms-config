@@ -16,6 +16,7 @@
     "prepare": "husky install",
     "rm": "rm -rf node_modules",
     "start": "dumi dev",
+    "preinstall": "npx only-allow pnpm",
     "appApi": "cross-env projectType=portal node ./scripts/appApi.js",
     "12api": " node ./scripts/12api.js",
     "appClone": "cross-env projectType=portal node ./scripts/appClone.js",
