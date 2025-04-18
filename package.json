@@ -18,7 +18,6 @@
     "start": "dumi dev",
     "preinstall": "npx only-allow pnpm",
     "appApi": "cross-env projectType=portal node ./scripts/appApi.js",
-    "12api": " node ./scripts/12api.js",
     "appClone": "cross-env projectType=portal node ./scripts/appClone.js",
     "appVersion": "cross-env projectType=portal node ./scripts/appVersion.js",
     "appBcApi": "cross-env projectType=backend node ./scripts/appApi.js",
