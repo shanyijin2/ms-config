@@ -3,6 +3,12 @@ title: 快速上手
 order: 1
 ---
 
+:::success{title="写在前面"}
+
+联系 [前端人员](https://www.feishu.cn/invitation/page/add_contact/?token=387s2ed7-215c-4123-b729-3da75a3fcb45) 可以帮助你处理使用过程中的任意问题
+
+:::
+
 ### 环境准备
 
 1. 安装 node。
