@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import commander from 'commander';
+import { Command } from 'commander';
 import figlet from 'figlet';
 import { createProjectFn } from './InitialProject/create';
 import { checkNamingFn } from './utils/checkNaming';
@@ -14,6 +14,10 @@ import {
   updateProjectFn,
   verifyCommitFn
 } from './utils/index';
+import dedent from 'dedent';
+import { install, list, off, on } from './utils/node';
+
+const commander = new Command();
 
 process.env.DID_YOU_KNOW = 'none';
 
@@ -243,6 +247,47 @@ commander
   .option('-f, --force', '覆盖目标目录（如果存在）') // 是否强制创建，当文件夹已经存在
   .action((name: string, options) => {
     createProjectFn(name, options); // 在 createProjectFn 中执行创建任务
+  });
+
+/**
+ * 切换node版本
+ */
+commander
+  .command('node')
+  .description(chalk.cyan('切换本地 Node 版本'))
+  .argument('[version]', 'ms node <version>', null)
+  .option('-c, --current', '仅当前窗口生效（默认）')
+  .option('-g, --global', '全局生效')
+  .option('--unv [unv]', '版本')
+  .addHelpText(
+    'after',
+    dedent(`
+        Commands:
+          ms-cli node 16     切换当前窗口为 16 版本，-g 切换全局
+          ms-cli node on     打开 MS CLI Node 功能
+          ms-cli node off    关闭 MS CLI Node 功能
+          ms-cli node list   查看支持的 Node 版本
+      `)
+  )
+  .action((argv, options) => {
+    switch (argv) {
+      case null:
+      case 'list':
+        list();
+        break;
+      case 'off':
+        off();
+        break;
+      case 'on':
+        on();
+        break;
+      case 'uninstall':
+        break;
+      default:
+        console.log(argv);
+        install(argv, options);
+        break;
+    }
   });
 
 /**
