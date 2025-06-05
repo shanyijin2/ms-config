@@ -26,7 +26,6 @@
     "release": "standard-version -a -n -i && bash scripts/move.sh",
     "release:beta": "standard-version -a -n -p beta --skip.tag false -i && bash scripts/move.sh",
     "release:beta-core": "standard-version -a -n -p beta-core --skip.tag false -i && bash scripts/move.sh",
-    "postinstall": "node ./scripts/install.js",
     "rm": "rm -rf node_modules"
   },
   "dependencies": {
