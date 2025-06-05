@@ -23,7 +23,17 @@ export interface DownloadFileOptions {
 export type DownloadFileProgress = Progress;
 
 export function downloadFile(options: DownloadFileOptions) {
-  const { url, targetDir, token = '', filename, onstart, onend, onerror, onprogress, progressBar = true } = options;
+  const {
+    url,
+    targetDir,
+    token = '',
+    filename,
+    onstart,
+    onend,
+    onerror,
+    onprogress,
+    progressBar = true
+  } = options;
   const target = path.resolve(targetDir, filename);
   const bar = progressBar ? new ProgressBar(filename) : null;
   fse.ensureDirSync(targetDir);
@@ -31,21 +41,21 @@ export function downloadFile(options: DownloadFileOptions) {
     method: 'GET',
     headers: {
       'PRIVATE-TOKEN': token,
-      'Content-Type': 'application/octet-stream',
-    },
-  }).then((res) => {
+      'Content-Type': 'application/octet-stream'
+    }
+  }).then((res: any) => {
     if (res.body) {
       const length = res.headers.get('content-length');
       /* 创建进度 */
       const str = progress({
         length: Number(length),
-        time: 100,
+        time: 100
       });
       str.on('progress', (progressData: DownloadFileProgress) => {
         const data = {
           ...progressData,
           percentage: Math.round(progressData.percentage),
-          speed: Math.round(progressData.speed),
+          speed: Math.round(progressData.speed)
         };
         if (bar) {
           bar.update(data.percentage, (data.speed / 1000 / 1000).toFixed(2));
