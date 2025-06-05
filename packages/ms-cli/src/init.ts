@@ -284,7 +284,6 @@ commander
       case 'uninstall':
         break;
       default:
-        console.log(argv);
         install(argv, options);
         break;
     }

@@ -1,5 +1,4 @@
 import { execSync } from 'child_process';
-import dedent from 'dedent';
 import fse from 'fs-extra';
 import inquirer from 'inquirer';
 import chalk from 'chalk';
@@ -135,16 +134,6 @@ export class Installer {
           console.log(index + 1, p === cliNodePath ? p + chalk.yellow('（MS CLI）') : p);
         });
         console.log('\n');
-        console.log(
-          dedent(`
-              配置环境变量优先级：
-                1. 开始 -> 设置 -> 搜索 “变量” -> 编辑用户的环境变量
-                2. 用户变量中，编辑 PATH，加入 %MS_CLI_NODE_BIN% 到最上方，确保优先级最高
-                3. 系统变量中，确认 PATH 中是否存在软件超市中安装的 Node，该优先级最高，MS CLI 将无法生效，需要卸载
-                4. 卸载方法：请联系运维卸载，或在软件超市中找到对应的 Node 版本，点击下载，弹窗中选择 Remove 卸载
-                5. 有任何疑问，可以在 MS CLI 群中进行反馈
-            `)
-        );
       }
     }
     if (this.isGlobal) {
@@ -166,18 +155,7 @@ export class Installer {
       const currentPrefix = getNpmGlobalPath();
       if (currentPrefix !== defaultPrefix) {
         console.log();
-        warn(`检测到您 npm -g 全局安装路径为自定义：${currentPrefix}`);
-        console.log('建议：');
-        console.log(`  1. 保持当前全局目录 ${currentPrefix}，不要删除`);
-        console.log(
-          `  2. 或者修改为通用默认全局目录${chalk.yellow(
-            '（推荐，但全局包需要重新安装，如 pnpm 等）'
-          )}`
-        );
-        console.log(`    1）执行命令 npm set prefix %APPDATA%\\npm`);
-        console.log(
-          `    2）开始 -> 设置 -> 搜索 “变量” -> 编辑用户的环境变量，用户环境变量 PATH 中加入 %MS_CLI_NODE_GLOBAL%`
-        );
+        done(`检测到您 npm -g 全局安装路径为自定义：${currentPrefix}`);
       }
     } catch (_error) {
       error(`npm prefix get`);
