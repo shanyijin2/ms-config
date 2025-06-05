@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.1](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.0...v1.3.1) (2025-06-05)
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* **ms-cli:** 修复console ([81cfc51](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/81cfc51880865f2fa36c186b507ad2093038c608))
+
 ## [1.3.0](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v2.2.0...v1.3.0) (2025-06-05)
 
 
