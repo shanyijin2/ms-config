@@ -2,6 +2,47 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v2.2.0...v1.3.0) (2025-06-05)
+
+
+### ♻️ Code Refactoring | 代码重构
+
+* yarn 升级 pnpm ([85502cf](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/85502cf778b8dd2c06705a79eb51a67f93f4cdc4))
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* 前后管脚本处理提交不涉及packages修改 ([68c6af6](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/68c6af6726354e1de680674387f6a506cfe7f49c))
+* 限制pnpm 安装 ([9aa2153](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/9aa21537b8cbed6ed8076b8546e1c81f7e951e7a))
+* 限制pnpm 安装 ([8506eff](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/8506effe43760d851049b56a329427bb9561921f))
+* 修改api获取,过滤被注释的接口 ([c0fd920](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/c0fd920851665ef6f5214c03b80f00df6fbd3ecf))
+* 修改api获取,过滤被注释的接口 ([532b0e3](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/532b0e382c001fa48a16a05518417e37f731c22f))
+* 依赖更新 ([2bb52d7](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/2bb52d77d189ae6f84b5cd6f5b3dabb5edd23003))
+* 依赖更新 ([a40ee01](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/a40ee01a0d2d93fc4c913146f4d44d81e7400a37))
+* lintstagedrc只校验缓存区文件 ([e8b5cb3](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/e8b5cb3f867cc4b1257c6bcfc3e7f50177402534))
+
+
+### ✏️ Documentation | 文档
+
+* 更新node版本 ([4946e4e](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/4946e4e011b4eb7894535c7b9d66eda7a669150b))
+* 文档更新 ([ff53bf4](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/ff53bf4321a4cfe42a9da706fdb61e5116f71aa1))
+* 文档类型问题更新 ([08dd30d](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/08dd30d01e663610e06cac73f2afb6814b1de820))
+* **新增联系人:** 文档使用过程中新增联系人 ([dc6aa20](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/dc6aa20071ab573afa88de04d747967f2fe38db9))
+
+
+### ✨ Features | 新功能
+
+* **ms-cli:** 新增架构部前端研发模版 ([461c0d0](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/461c0d0ea31283c1520a1ad18151f82b7396f48d))
+* ms-cli新增文件校验提示 ([4e94640](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/4e946404011feeba01376404df7f24a3ec97f5bc))
+* **ms-cli:** 新增node脚本切换工具 ([e80d719](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/e80d719b5f1e0f80423ae695e554a6ee778c49c2))
+
+
+### 🚀 Chore | 构建/工程依赖/工具
+
+* **release:** 1.1.1-beta.6 ([95e2a34](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/95e2a34b41f2cc902755ae14b252aa2e722267e3))
+* **release:** 1.2.0 ([4eea068](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/4eea0682b88b26a5a2c8ef7579cb154126cd6c5b))
+* **release:** 1.2.0 ([84ce0dd](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/84ce0dd8df3972fb08963aebf48ac07bf486afd6))
+
 ## [1.2.0](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v2.2.0...v1.2.0) (2025-06-05)
 
 
