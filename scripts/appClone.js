@@ -85,10 +85,10 @@ const appsBackendSrc = {
   'gc-dns-bfe': 'http://codelab.msxf.com/gc-dns/gc-dns-bfe.git',
   'gc-logs-bfe': 'http://codelab.msxf.com/gc-log/gc-logs-fe.git',
   'gc-cmt-bfe': 'http://codelab.msxf.com/gc-cmt/gc-cmt-bfe.git',
-  'gc-cwpp-bfe': 'http://codelab.msxf.com/gc-cwpp/gc-cwpp-bfe.git',
-  'gc-waf-bfe': 'http://codelab.msxf.com/gc-waf/gc-waf-bfe.git',
   'gc-rcc-sync-bfe': 'http://codelab.msxf.com/gc-foundation/gc-rcc-sync-bfe.git',
   'gc-kvrocks-bfe': 'http://codelab.msxf.com/gc-kv/gc-kvrocks-bfe.git'
+  // 'gc-cwpp-bfe': 'http://codelab.msxf.com/gc-cwpp/gc-cwpp-bfe.git',
+  // 'gc-waf-bfe': 'http://codelab.msxf.com/gc-waf/gc-waf-bfe.git',
 };
 
 const appsSrc = process.env.projectType === 'portal' ? appsPortalSrc : appsBackendSrc;
