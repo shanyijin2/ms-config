@@ -30,18 +30,18 @@ export const checkFileLines = (filePath: string) => {
             const headLines = `${lines?.[0]}${lines?.[1]}${lines?.[2]}`;
             if (headLines.includes('@check-naming-nocheck')) {
               warn(
-                `total number of lines ${fillLines}: ${filePath}, But it skipped-- '//@check-naming-nocheck'`
+                `total number of lines ${fillLines} : ${filePath}, But it skipped-- '//@check-naming-nocheck'`
               );
               return resolve(true);
             }
           }
           error(
-            `total number of lines ${fillLines}: ${filePath}, You can use the comment '//@check-naming-nocheck' at the top of the file to skip it`
+            `total number of lines ${fillLines} > ${TOTAL_LINES_ERROR}: ${filePath} , You can use the comment '//@check-naming-nocheck' at the top of the file to skip it`
           );
           resolve(false);
         } else {
           // 输出结果
-          warn(`total number of lines ${fillLines}: ${filePath}`);
+          warn(`total number of lines ${fillLines} > ${TOTAL_LINES_WORN}: ${filePath}`);
           resolve(true);
         }
       } else {

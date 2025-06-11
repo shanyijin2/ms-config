@@ -3,8 +3,9 @@ import path from 'path';
 import { done, error, event, info, warn } from '../logger';
 import { CAMEL_CASE, CHECK_FILE_LIST, COUNT_VALID_FILE, UPPER_CASE, limit } from './config';
 import { checkFileLines, findSrcDirectory } from './util';
+import { wrapLoading } from '../common';
 
-// 当前命名执行后是否通过
+// 当前校验执行后是否通过
 let ADOPT: boolean = true;
 
 // 封装的写入函数，使用队列管理写入操作
@@ -135,7 +136,7 @@ const validateFile = async (fullPath: string, inComponents: boolean) => {
 };
 
 /**
- * 测试文件命名校验
+ * 测试文件名称校验
  * @param dirPath 文件目录路径
  */
 const validateTestFolderAsync = async (dirPath: string) => {
@@ -240,13 +241,13 @@ const validateComponentFolderAsync = async (dirPath: string, inComponents = fals
 /**
  * 文件命名校验
  */
-const checkNamingFn = async () => {
+const checkNaming = async () => {
   const srcPath: string = await findSrcDirectory();
   if (!fs.existsSync(srcPath) || !fs.statSync(srcPath).isDirectory()) {
     error('The "src" directory was not found.');
     process.exit(1);
   }
-  info('开始文件命名检查 -- (index|data|config|util|use[A-Z][a-zA-Z]).(ts|tsx) 为免校验文件.');
+  info('开始文件校验 -- (index|data|config|util|use[A-Z][a-zA-Z]).(ts|tsx) 为免校验文件.');
   // 读取文件夹内容
   const srcItemNames = await fs.readdir(srcPath);
   const checkList = srcItemNames.filter((item) => CHECK_FILE_LIST.includes(item));
@@ -262,9 +263,12 @@ const checkNamingFn = async () => {
   }
   console.log();
   if (!ADOPT) {
-    error('文件命名检查未通过.');
+    error('文件校验未通过.');
     process.exit(1);
   }
-  done('文件命名检查已完成');
+  done('文件校验已完成');
 };
+
+const checkNamingFn = () => wrapLoading(checkNaming, 'Waiting for file checking...');
+
 export { checkNamingFn };
