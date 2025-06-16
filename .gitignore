@@ -28,7 +28,6 @@ scripts/**.xlsx
 
 # project file
 .idea
-.vscode
 .github_token
 
 # less
