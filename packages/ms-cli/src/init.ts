@@ -47,13 +47,14 @@ commander
 commander.version(pkgVersion).usage('<command> [option]');
 
 /**
- * 编译启动
+ * 版本查看
  */
 commander
-  .command('v')
-  .alias('-v')
-  .alias('V')
+  .command('-v')
+  .description(chalk.cyan('View version'))
+  .alias('v')
   .alias('-V')
+  .alias('V')
   .action(() => {
     console.log(pkgVersion);
   });
