@@ -18,7 +18,7 @@ export default defineConfig({
       },
       {
         title: 'ms-cli',
-        link: '/ms-cli'
+        link: '/ms-cli/node'
       },
       {
         title: 'umiconfig',

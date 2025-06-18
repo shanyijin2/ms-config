@@ -1,6 +1,9 @@
 ---
 title: FAQ
 order: 4
+group:
+  title: 其他
+  order: 10
 ---
 
 # FAQ

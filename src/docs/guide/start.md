@@ -1,6 +1,9 @@
 ---
-title: 快速上手
+title: 安装
 order: 1
+group:
+  title: 快速上手
+  order: 1
 ---
 
 :::success{title="写在前面"}

@@ -1,6 +1,9 @@
 ---
 title: 贡献指南
 order: 2
+group:
+  title: 其他
+  order: 5
 ---
 
 # 贡献指南
@@ -145,4 +148,4 @@ git push origin --delete dev-ms-myutil
 请前往 <a href="http://devops.msxf.local/appcube/dp-front/pipeline/build?appName=gc-configs-fe&view=board" target="_blank">devops->金融团体云->流水线->gc-configs-fe</a> 创建新的流水线来发布文档。
 
 - 构建分支 `dev-master`
-- 部署环境 `master`
+- 部署环境 `dev4`

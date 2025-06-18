@@ -1,6 +1,9 @@
 ---
 title: 开发规范
-order: 3
+order: 1
+group:
+  title: 其他
+  order: 1
 ---
 
 # 开发规范
