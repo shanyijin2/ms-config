@@ -17,11 +17,11 @@ export default defineConfig({
         link: '/guide/start'
       },
       {
-        title: 'cloud-cli',
+        title: '@msxf/ms-cli',
         link: '/ms-cli/node'
       },
       {
-        title: 'umiconfig',
+        title: '@msxf/umiconfig',
         link: '/umi-config'
       },
       {
