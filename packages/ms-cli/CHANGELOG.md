@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.7](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.6...v1.3.7) (2025-06-20)
+
+
+### 🚀 Chore | 构建/工程依赖/工具
+
+* **release:** 1.3.7-beta.0 ([bc30d21](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/bc30d216666200974cde8fe8df78f2ec4d3b4332))
+* **release:** 1.3.7-beta.1 ([6a711f6](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/6a711f60284da834551015809d40d3244dda4656))
+* **release:** 1.3.7-beta.2 ([e13bdde](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/e13bdde87c79efdf76777fb3b55e39c849f7e019))
+* **release:** 1.3.7-beta.3 ([a60d32d](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/a60d32da0ce46d0d683e749dc3a3ac6ab9b92bc1))
+* **release:** 1.3.7-beta.4 ([44a2aba](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/44a2aba2161d61699a296fee74cb0598fb7c3903))
+
 ### [1.3.7-beta.4](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.6...v1.3.7-beta.4) (2025-06-20)
 
 
