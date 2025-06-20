@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.5](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.4...v1.3.5) (2025-06-20)
+
+
+### ✏️ Documentation | 文档
+
+* **ms-cli:** 补充verify-commit文档 ([c0aa8d9](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/c0aa8d9495911fbf6b5131c7bdbd8f3541e88b2a))
+* **ms-cli:** 补充verify-commit文档 ([fdfcdfd](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/fdfcdfded72cbe7c9a9f887089c971c42f2657e2))
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* **docs:** start文档更新 ([3f17d50](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/3f17d508881a92b366e2255155790be2ae32e37a))
+* **ms-cli:** 新增cloud-cli区分ms-cli命令冲突 ([4c8cdc3](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/4c8cdc308a90e0ab790fabd513ef773ed33ac077))
+* **ms-cli:** 优化提示语 ([4087214](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/40872140d37289d3b05e701d051b22d7a28a587f))
+
 ### [1.3.4](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.3...v1.3.4) (2025-06-11)
 
 ### [1.3.3](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.2...v1.3.3) (2025-06-05)
