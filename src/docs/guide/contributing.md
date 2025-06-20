@@ -43,23 +43,24 @@ group:
 ├── .prettierignore       为仓库配置 prettier 忽略文件
 ├── .stylelintrc
 ├── commitlint.config
+├── .npmrc
 ├── lerna.json            大仓多包管理配置
 ├── tsconfig.base.json    ts 基础配置文件
 ├── tsconfig.json         ts 项目配置文件
 ├── typing.d.ts           整个项目公共类型声明文件
 ├── package.json
-├── yarn.lock
+├── pnpm-lock.yaml
 └── README.md
 ```
 
 ## 开发流程
 
-在你 clone 了 <a href="http://devops.msxf.local/appcube/codelab/branch/gc-configs-fe" target="_blank">m-configs-fe 代码</a> 并且使用 `yarn install` 安装完依赖后，你还可以运行下面几个常用的命令：
+在你 clone 了 <a href="http://devops.msxf.local/appcube/codelab/branch/gc-configs-fe" target="_blank">m-configs-fe 代码</a> 并且使用 `pnpm install` 安装完依赖后，你还可以运行下面几个常用的命令：
 
-- `yarn start` 在本地运行文档网站
-- `yarn build` 构建 antd-ms 的 esm 版本到 lib/esm 目录
-- `yarn build:docs` 构建 antd-ms 的静态文档网站代码到 dist 目录
-- `yarn lint` 检查代码风格
+- `pnpm start` 在本地运行文档网站
+- `pnpm build` 构建 antd-ms 的 esm 版本到 lib/esm 目录
+- `pnpm build:docs` 构建 antd-ms 的静态文档网站代码到 dist 目录
+- `pnpm lint` 检查代码风格
 
 ### 参与开发
 
@@ -90,10 +91,10 @@ git checkout -b dev-ms-myutil
 
 3. 在 `src/init.ts` 集成工具
 
-4. `yarn commit` 按照提示填写 <a href="/guide/standard#git-message-规范" target="_blank">Git Message 规范</a>。
+4. `pnpm commit` 按照提示填写 <a href="/guide/standard#git-message-规范" target="_blank">Git Message 规范</a>。
 
 ```shell
-yarn commit
+pnpm commit
 # or
 git commit -m "feat(ms-myutil): 新增myutil工具方法"
 ```
@@ -115,9 +116,9 @@ git push origin --delete dev-ms-myutil
 
 ### 自动发布
 
-- 发布正式版本号：运行 `yarn release`
+- 发布正式版本号：运行 `pnpm release`
 
-- 发布先行版本号：运行 `yarn release:beta`
+- 发布先行版本号：运行 `pnpm release:beta`
 
 仓库中已集成好 `standard-version`，会根据 `Git Message` 自动升级版本号，策略如下。
 

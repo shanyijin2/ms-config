@@ -23,27 +23,22 @@ group:
 ```bash
 # 马上消费镜像
 npm config set registry http://npm.msxf.com
-# or
-yarn config set registry http://npm.msxf.com
 ```
 
-3. 安装 ms-cli
+3. 安装 包管理工具 pnpm
 
 公司网络使用高峰期可能会导致安装中断，安装中断可重试解决
 
 ```bash
-# 推荐使用 pnpm | yarn
-# npm install --global pnpm
-# npm install --global yarn
-yarn global add @msxf/ms-cli@latest
-# or
-pnpm add -g @msxf/ms-cli@latest
+# 推荐使用 pnpm
+$ npm install --global pnpm
+
 # 查看版本
-ms-cli -V
-v1.0.18
+$ pnpm -v
+10.6.4
 ```
 
-4. 修改系统代理，绑定本机 ip 到指定域名
+4. （可选）修改系统代理，绑定本机 ip 到指定域名
 
 复制系统`C:\Windows\System32\drivers\etc`下的 **hosts**文件到桌面，修改完成之后在替换源文件
 
@@ -79,11 +74,11 @@ $ mkdir myapp && cd myapp
 2. 初始化项目
 
 ```bash
-$ ms-cli create appname
+$ pnpm dlx @msxf/ms-cli create appname
 ? 请选择开发脚手架: react
 ? 请选择开发项目: umi4模板
 ? 请输入项目名称(例: audit) testApp
-? 请输入项目简介: (例: 审计前管项目)) testApp
+? 请输入项目简介: (例: 审计前管项目) testApp
 ✔ Waiting for file write...
 
 Successfully created project appname
@@ -103,14 +98,14 @@ Successfully created project appname
 
 ### 启动项目
 
-执行 `yarn start` 命令
+执行 `pnpm start` 命令
 
 > 项目请使用 hosts 配置的域名，如 dev4.msxfyun.test 访问
 
 ```bash
-$ yarn start
-yarn run v1.22.19
-$ yarn start:test
+$ pnpm start
+pnpm run v1.22.19
+$ pnpm start:test
 $ cross-env UMI_ENV=test ms-cli dev
 info  - ms-cli V1.0.17
 info  - msResourceFreight
@@ -131,7 +126,7 @@ ready - ║  > Network: http://172.17.164.182:8000             ║
 
 ### 部署发布
 
-1. 执行 `yarn build` 命令，
+1. 执行 `pnpm build` 命令，
 
 ```bash
 > umi build
