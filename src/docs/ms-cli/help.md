@@ -12,10 +12,10 @@ group:
 显示命令的帮助
 
 ```bash
-$ ms-cli help
+$ cloud-cli help
 Usage: cli <command> [option]
 
-$ ms-cli -v
+$ cloud-cli -v
 Usage: cli <command> [option]
 
 Options:

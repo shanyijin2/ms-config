@@ -15,7 +15,7 @@ group:
 - 推荐将测试文件和被测模块放在同一级目录，方便查看测试文件以便理解模块的功能
 
 ```bash
-$ms-cli test
+$ cloud-cli test
 info  - generate files
  PASS  src/utils/reverseApiData.test.ts
 
@@ -74,7 +74,7 @@ test('renders Greet without name by snapshot', () => {
 });
 ```
 
-执行 ms-cli test 后会在测试用例同级目录会生成 **\_\_snapshots\_\_** 文件夹和用例的 snapshot，请加入到版本管理中。
+执行 cloud-cli test 后会在测试用例同级目录会生成 **\_\_snapshots\_\_** 文件夹和用例的 snapshot，请加入到版本管理中。
 
 - 使用 jest 的 inline snapshot
 

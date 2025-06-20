@@ -17,7 +17,7 @@ export default defineConfig({
         link: '/guide/start'
       },
       {
-        title: 'ms-cli',
+        title: 'cloud-cli',
         link: '/ms-cli/node'
       },
       {

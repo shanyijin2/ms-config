@@ -11,7 +11,7 @@ group:
 
 ```bash
 
-$ ms-cli create apps
+$ cloud-cli create apps
 ? 请选择开发脚手架: react
 ? 请选择开发项目: (Use arrow keys)
 > 架构部前端项目(pnpm)

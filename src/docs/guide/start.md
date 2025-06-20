@@ -87,7 +87,7 @@ Successfully created project appname
 
 ### 参数选项
 
-使用 `ms-cli` 创建项目时，可用的参数如下：
+使用 `cloud-cli` 创建项目时，可用的参数如下：
 
 |   option   | description                                                  |
 | :--------: | :----------------------------------------------------------- |
@@ -106,8 +106,8 @@ Successfully created project appname
 $ pnpm start
 pnpm run v1.22.19
 $ pnpm start:test
-$ cross-env UMI_ENV=test ms-cli dev
-info  - ms-cli V1.0.17
+$ cross-env UMI_ENV=test cloud-cli dev
+info  - cloud-cli V1.0.17
 info  - msResourceFreight
 info  - Umi v4.1.8
 info  - Preparing...

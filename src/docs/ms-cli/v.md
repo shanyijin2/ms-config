@@ -1,5 +1,5 @@
 ---
-title: v | -v
+title: v | --version
 toc: content
 order: 9
 group:
@@ -7,11 +7,11 @@ group:
   order: 2
 ---
 
-## v | -v
+## -v | --version
 
-查看 ms-cli 版本，ms-cli v 等同于 ms-cli -v。
+查看 cloud-cli 版本，cloud-cli -v 等同于 cloud-cli --version。
 
 ```bash
-$ ms-cli v
+$ cloud-cli -v
 V1.0.18
 ```

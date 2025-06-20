@@ -7,9 +7,9 @@ group:
   order: 1
 ---
 
-## ms-cli preview
+## cloud-cli preview
 
-ms-cli preview 命令会在本地启动一个静态 Web 服务器，将 dist 文件夹运行在 http://127.0.0.1:4172, 用于预览`构建后产物`, 支持 proxy、mock 等设置。
+cloud-cli preview 命令会在本地启动一个静态 Web 服务器，将 dist 文件夹运行在 http://127.0.0.1:4172, 用于预览`构建后产物`, 支持 proxy、mock 等设置。
 
 --port 服务的运行端口， --host 服务运行的 hostname。
 
@@ -20,9 +20,9 @@ qiankun: { // 预览时需要关掉 qiankun 配置 slave: {} }
 :::
 
 ```bash
-$ ms-cli preview
+$ cloud-cli preview
 #  or
-$ ms-cli preview --port 4172
+$ cloud-cli preview --port 4172
 
 ```
 

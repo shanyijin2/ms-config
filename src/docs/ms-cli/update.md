@@ -15,7 +15,7 @@ group:
 - yarn 项目改造成 pnpm 项目
 
 ```bash
-$ ms-cli u
+$ cloud-cli u
 ✔ Waiting for file write...
 done  - 更新文件已下载到当前目录。
 ? 更新类型: 升级pnpm

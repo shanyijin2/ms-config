@@ -12,9 +12,9 @@ group:
 不加任何参数时会给交互式的生成器选择。
 
 ```bash
-$ ms-cli g
+$ cloud-cli g
 # 或
-$ ms-cli generate
+$ cloud-cli generate
 info  - msResourceFreight
 ? Pick generator type » - Use arrow-keys. Return to submit.
 >   Create Pages -- Create a umi page by page name
@@ -32,5 +32,5 @@ info  - msResourceFreight
 
 ```bash
 # 生成路由文件
-$ ms-cli g page index --typescript --less
+$ cloud-cli g page index --typescript --less
 ```

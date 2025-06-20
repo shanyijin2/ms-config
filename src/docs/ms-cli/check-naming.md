@@ -59,10 +59,10 @@ or 与 ts 检查同时使用
 export FORCE_COLOR=1
 
 # 执行代码查重: 代码总重复率需要10%
-npx ms-cli jscpd --threshold 10
+npx cloud-cli jscpd --threshold 10
 
 # 继续执行文件命名校验
-npx ms-cli check-naming
+npx cloud-cli check-naming
 
 # 执行lint-staged
 npx lint-staged

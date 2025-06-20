@@ -13,7 +13,7 @@ group:
 1. React17 升级到 React18
 2. React Router5 升级到 React Router6
 3. webpack4 升级到 webpack5
-4. ms-cli 强约束功能集成
+4. cloud-cli 强约束功能集成
 5. webpack 配置插件化
 6. antd5 默认支持
 7. 代码拆分策略优化

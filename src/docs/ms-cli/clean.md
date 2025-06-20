@@ -14,6 +14,6 @@ group:
 
 ```bash
 
-$ ms-cli clean
+$ cloud-cli clean
 
 ```
