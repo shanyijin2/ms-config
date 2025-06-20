@@ -30,7 +30,7 @@ export class CacheManager extends EventEmitter {
    *
    * @param {string} module - 模块名，用于缓存根目录下分区
    * 目录:
-   * .ms-cli
+   * .cloud-cli
    *    node
    *    tmp
    *    voscode

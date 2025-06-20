@@ -8,7 +8,7 @@ import Table from 'cli-table';
 export function list() {
   const table = new Table({
     head: ['command(current)', 'command(global)', 'version', 'installed'],
-    colWidths: [20, 20, 18, 16]
+    colWidths: [24, 28, 16, 14]
   });
 
   Object.keys(nodeVersions)
@@ -19,8 +19,8 @@ export function list() {
       const filePath = path.join(nodeCachePath, ver + '-' + tag);
       const simpleName = version.replace(/^v/, '');
       table.push([
-        `ms-cli node ${simpleName}`,
-        `ms-cli node ${simpleName} -g`,
+        `cloud-cli node ${simpleName}`,
+        `cloud-cli node ${simpleName} -g`,
         ver,
         fse.existsSync(filePath) ? 'yes' : 'no'
       ]);

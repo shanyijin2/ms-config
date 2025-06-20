@@ -6,13 +6,13 @@ import path from 'path';
 
 const createVersionsFile = () => {
   console.log('createVersionsFile start');
-  let str = '# 供 ms-cli.sh 使用\n';
+  let str = '# 供 cloud-cli.sh 使用\n';
 
   for (const i in nodeVersions) {
     const item = nodeVersions[i];
     str += `${i}=${item.version}-${item.tag}\n`;
   }
-  const targetPath = path.resolve(os.homedir(), '.ms-cli');
+  const targetPath = path.resolve(os.homedir(), '.cloud-cli');
   if (!fs.existsSync(targetPath)) {
     fs.mkdirSync(targetPath);
   }
@@ -60,8 +60,8 @@ function fixBashConfig() {
 function initShellConfig() {
   if (gitPathStr) {
     // 安装 node 相关的脚步
-    const targetCliNodeShell = path.join(gitPathStr, 'etc', 'profile.d', 'ms-cli.sh');
-    const cliNodeShellConfig = path.resolve(getCliPath(), './config/ms-cli.sh');
+    const targetCliNodeShell = path.join(gitPathStr, 'etc', 'profile.d', 'cloud-cli.sh');
+    const cliNodeShellConfig = path.resolve(getCliPath(), './config/cloud-cli.sh');
     if (fs.existsSync(targetCliNodeShell)) {
       fs.removeSync(targetCliNodeShell);
     }

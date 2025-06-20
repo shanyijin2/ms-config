@@ -2,8 +2,8 @@ import os from 'os';
 import path from 'path';
 
 // 缓存根目录
-export const cacheRootName = '.ms-cli';
-export const cacheRootPath = path.resolve(os.homedir(), '.ms-cli');
+export const cacheRootName = '.cloud-cli';
+export const cacheRootPath = path.resolve(os.homedir(), '.cloud-cli');
 // 缓存临时文件目录
 export const cacheTmpPath = path.join(cacheRootPath, 'tmp');
 

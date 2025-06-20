@@ -15,7 +15,7 @@
 ## 1、项目创建
 
 ```bash
-ms-cli create myapp
+cloud-cli create myapp
 
 ? 请选择开发脚手架: react
 ✔ 获取模板数据...
@@ -33,13 +33,13 @@ Successfully created project myapp
 ## 2、项目启动
 
 ```
-ms-cli dev
+cloud-cli dev
 ```
 
 ## 3、项目构建
 
 ```
-ms-cli build
+cloud-cli build
 ```
 
 ## 4、lint 检查
@@ -47,10 +47,10 @@ ms-cli build
 - 含 eslint、stylelint 检查
 
 ```
-ms-cli lint
+cloud-cli lint
 
 
-$ ms-cli lint
+$ cloud-cli lint
 info  - msResourceFreight
 
 src/global.less
@@ -67,7 +67,7 @@ src/global.less
 - --threshold 允许通过的重复率
 
 ```
-ms-cli jscpd --threshold 10
+cloud-cli jscpd --threshold 10
 
 ┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐
 │ Format     │ Files analyzed │ Total lines │ Total tokens │ Clones found │ Duplicated lines │ Duplicated tokens │
@@ -91,7 +91,7 @@ Found 8 clones.
 yarn check-naming
 
 yarn run v1.22.19
-$ ms-cli check-naming
+$ cloud-cli check-naming
 info  - 开始文件命名检查
 error - File name -- components 下的文件 confirm.tsx !UpperCamelCase: E:\代码\msxf\gc-backend-bfe\src\layouts\components\AuthModal\confirm.tsx
 error - File name -- components 下的文件 action.tsx !UpperCamelCase: E:\代码\msxf\gc-backend-bfe\src\layouts\components\Header\action.tsx
@@ -103,7 +103,7 @@ done - 文件命名检查已完成
 - 支持快照
 
 ```
-$ ms-cli test
+$ cloud-cli test
 info  - msResourceFreight
 info  - generate files
 info  - Preparing...
@@ -122,11 +122,11 @@ Time:        54.834 s
 ## 9、快速强制清空项目依赖，重新安装
 
 ```
-ms-cli clean
+cloud-cli clean
 ```
 
 ## 10、未使用文件检测
 
 ```
-ms-cli deadcode
+cloud-cli deadcode
 ```

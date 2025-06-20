@@ -32,13 +32,13 @@ export const nodeVersions: NodeVersionType = versions;
 
 export const createVersionsFile = () => {
   console.log('createVersionsFile start');
-  let str = '# 供 ms-cli.sh 使用\n';
+  let str = '# 供 cloud-cli.sh 使用\n';
 
   for (const i in nodeVersions) {
     const item = nodeVersions[i];
     str += `${i}=${item.version}-${item.tag}\n`;
   }
-  const targetPath = path.resolve(os.homedir(), '.ms-cli');
+  const targetPath = path.resolve(os.homedir(), '.cloud-cli');
   if (!fs.existsSync(targetPath)) {
     fs.mkdirSync(targetPath);
   }

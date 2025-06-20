@@ -44,20 +44,9 @@ commander
 /**
  * 版本号信息
  */
-commander.version(pkgVersion).usage('<command> [option]');
-
-/**
- * 版本查看
- */
 commander
-  .command('-v')
-  .description(chalk.cyan('View version'))
-  .alias('v')
-  .alias('-V')
-  .alias('V')
-  .action(() => {
-    console.log(pkgVersion);
-  });
+  .version(pkgVersion, '-v, --version', chalk.cyan('查看版本号'))
+  .usage('<command> [option]');
 
 /**
  * 编译启动
@@ -264,10 +253,10 @@ commander
     'after',
     dedent(`
         Commands:
-          ms-cli node 16     切换当前窗口为 16 版本，-g 切换全局
-          ms-cli node on     打开 MS CLI Node 功能
-          ms-cli node off    关闭 MS CLI Node 功能
-          ms-cli node list   查看支持的 Node 版本
+          cloud-cli node 16     切换当前窗口为 16 版本，-g 切换全局
+          cloud-cli node on     打开 CLOUD CLI Node 功能
+          cloud-cli node off    关闭 CLOUD CLI Node 功能
+          cloud-cli node list   查看支持的 Node 版本
       `)
   )
   .action((argv, options) => {

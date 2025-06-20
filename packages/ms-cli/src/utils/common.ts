@@ -8,9 +8,9 @@ import util from 'util'; // Promise
 /**
  * 当前版本
  */
-const pkgVersion = `${pkg.version}`;
+const pkgVersion = `v${pkg.version}`;
 
-const chalkVersion = chalk.hex('#DEADED')(`ms-cli ${pkgVersion}`);
+const chalkVersion = chalk.hex('#DEADED')(`cloud-cli ${pkgVersion}`);
 
 const MsVersions = `${chalk.hex('rgb(66,179,194)')('info')}  - ${chalkVersion}`;
 

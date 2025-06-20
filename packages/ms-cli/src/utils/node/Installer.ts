@@ -110,7 +110,7 @@ export class Installer {
   private switchVersion() {
     // Git Bash 中
     if (isInGitBash()) {
-      // 由于当前窗口生效的逻辑在 packages/cli/config/ms-cli.sh 脚本中，所以这里只处理全局模式
+      // 由于当前窗口生效的逻辑在 packages/cli/config/cloud-cli.sh 脚本中，所以这里只处理全局模式
       if (this.isGlobal) {
         this.updateNodeLink();
         done(
@@ -145,7 +145,9 @@ export class Installer {
     // 先删除原来的目录
     removeNodeFiles();
     // 创建新的软链接
-    execSync(`mklink /J %USERPROFILE%\\bin %USERPROFILE%\\.ms-cli\\node\\${this.targetFileName}`);
+    execSync(
+      `mklink /J %USERPROFILE%\\bin %USERPROFILE%\\.cloud-cli\\node\\${this.targetFileName}`
+    );
   }
 
   // npm -g 安装的全局包路径，有些用户会自定义配置
