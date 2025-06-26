@@ -85,8 +85,8 @@ const appsBackendSrc = {
   'gc-dns-bfe': 'http://codelab.msxf.com/gc-dns/gc-dns-bfe.git',
   'gc-logs-bfe': 'http://codelab.msxf.com/gc-log/gc-logs-fe.git',
   'gc-cmt-bfe': 'http://codelab.msxf.com/gc-cmt/gc-cmt-bfe.git',
-  'gc-rcc-sync-bfe': 'http://codelab.msxf.com/gc-foundation/gc-rcc-sync-bfe.git',
   'gc-kvrocks-bfe': 'http://codelab.msxf.com/gc-kv/gc-kvrocks-bfe.git'
+  // 'gc-rcc-sync-bfe': 'http://codelab.msxf.com/gc-foundation/gc-rcc-sync-bfe.git',
   // 'gc-cwpp-bfe': 'http://codelab.msxf.com/gc-cwpp/gc-cwpp-bfe.git',
   // 'gc-waf-bfe': 'http://codelab.msxf.com/gc-waf/gc-waf-bfe.git',
 };
@@ -150,8 +150,6 @@ function checkoutAndPullBranch(cwd, branchName, projectName) {
  */
 function createAndPullBranch(cwd, branchName, projectName) {
   try {
-    // 是否需要git fetch 更新本地仓库对远程仓库的信息
-    // execSync('git fetch', { cwd, encoding: 'utf8' });
     execSync(`git checkout -b ${branchName} origin/${branchName}`, { cwd, encoding: 'utf8' });
     console.log(`${++num}.${projectName}创建切换${branchName}分支成功`);
   } catch (error) {

@@ -110,62 +110,71 @@ async function getProjects() {
  * @param {Object} workbook    - 工作簿对象
  * @returns {Promise<void>}
  */
-async function processProject(projectName, projectPath, workbook) {
-  // 检查 package.json 文件是否存在
+async function processProject(projectName, projectPath) {
   const packageJsonPath = path.join(projectPath, 'package.json');
   try {
     const stats = await fs.stat(packageJsonPath);
     if (stats.isFile()) {
-      // 读取 package.json 文件，返回整个配置
       const jsonStr = await fs.readFile(packageJsonPath, 'utf8');
       return JSON.parse(jsonStr) || {};
     }
   } catch (error) {
-    console.warn(`No package.json found in project ${projectName}`);
+    console.warn(`No package.json found in project ${projectName}:`, error.message);
     return {};
   }
 }
 
+/**
+ * 提取依赖项信息
+ * @param {Object} dependencies - 依赖信息对象
+ * @returns {Object} 提取后的依赖信息
+ */
+function extractDependencies(dependencies) {
+  const map = { name: dependencies.name, version: dependencies.version };
+  dependenciesList.forEach((item) => {
+    map[item] = dependencies.dependencies?.[item] || dependencies.devDependencies?.[item] || '-';
+  });
+  return map;
+}
+
 // 主函数
 async function main() {
-  // 获取所有子项目
+  console.log('Starting to fetch project dependencies...');
   const projects = await getProjects();
-  // 初始化工作簿
   const workbook = XLSX.utils.book_new();
-  // 依赖结构存储
   const dependenciesMap = {};
-  // 遍历每个子项目
-  for (const project of projects) {
-    const projectPath = path.join(targetDirectory, project);
-    // 处理每个应用的数据
-    const dependencies = await processProject(project, projectPath, workbook);
-    dependenciesMap[project] = dependencies;
-  }
-  // 数据汇总
-  const sheetData = [];
-  for (const key in dependenciesMap) {
-    const dps = dependenciesMap[key];
-    const map = { appName: key };
-    dependenciesList.forEach((item) => {
-      map[item] = dps.dependencies?.[item] || dps.devDependencies?.[item] || '-';
-    });
-    sheetData.push(map);
-  }
-  // 跟进appList重新排序 后加
-  const sortSheetData = [];
-  appList.forEach((appName) => {
-    const appInfo = sheetData.find((item) => item.appName === appName);
-    if (appInfo) {
-      sortSheetData.push(appInfo);
-    } else {
-      sortSheetData.push({ appName });
-    }
-  });
+
+  console.log('Processing projects...');
+  // 使用 Promise.all 并行处理项目
+  await Promise.all(
+    projects.map(async (project) => {
+      const projectPath = path.join(targetDirectory, project);
+      const dependencies = await processProject(project, projectPath);
+      dependenciesMap[project] = dependencies;
+    })
+  );
+
+  console.log('Summarizing dependencies...');
+  const sheetData = projects.map((project) => ({
+    ...extractDependencies(dependenciesMap[project]),
+    name: project
+  }));
+  console.log(sheetData);
+  const sortSheetData = appList.map(
+    (sortAppName) =>
+      sheetData.find((item) => item.name === sortAppName) || {
+        name: sortAppName
+      }
+  );
+
+  console.log('Creating Excel sheet...');
   const sheet = XLSX.utils.json_to_sheet(sortSheetData);
-  sheet['!cols'] = [{ wch: 20 }, { wch: 25 }, { wch: 25 }];
+  sheet['!cols'] = [{ wch: 20 }, { wch: 25 }, { wch: 25 }, { wch: 25 }];
   XLSX.utils.book_append_sheet(workbook, sheet, '版本汇总表');
-  // 将数据写入Excel文件
+
+  console.log('Writing to Excel file...');
   XLSX.writeFile(workbook, outputFilePath);
+  console.log('Excel file created successfully.');
 }
 
 main().catch((error) => console.error('An error occurred:', error));
