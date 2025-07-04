@@ -38,31 +38,6 @@ $ pnpm -v
 10.6.4
 ```
 
-4. （可选）修改系统代理，绑定本机 ip 到指定域名
-
-复制系统`C:\Windows\System32\drivers\etc`下的 **hosts**文件到桌面，修改完成之后在替换源文件
-
-- 新增如下配置
-
-```
-# 金融云测试环境域名以 .msxfcloud.test 结尾
-127.0.0.1   dev1.msxfcloud.test
-# 马上云测试环境域名以 .msxf.msxfyun.test 结尾
-127.0.0.1   dev1.msxf.msxfyun.test
-
-
-127.0.0.1       localhost
-127.0.0.1       dev4.msxfyun.test
-127.0.0.1       dev1.msxfcloud.test
-127.0.0.1       dev3.msxfalb.test
-```
-
-:::info{title=注意}
-
-第一次修改 hosts 文件请联系《维科之家》**桌面运维**同事协助修改
-
-:::
-
 ### 创建项目
 
 1. 先找个地方建个空目录。 （马消电脑建议在 E 盘规划）
@@ -83,6 +58,28 @@ $ pnpm dlx @msxf/ms-cli create appname
 
 Successfully created project appname
 
+```
+
+3. 全局安装 `@msxf/ms-cli` **（可选）**
+
+- pnpm dlx 是 pnpm 提供的一个用于临时下载并执行 npm 包的命令，适合一次性任务。
+- 如果需要多次执行命令，可以先安装 `@msxf/ms-cli`，然后通过 `cloud-cli create appname` 省略下载过程，快速初始化项目
+
+```bash
+## 安装
+$ pnpm add -g @msxf/ms-cli@latest
+## 验证
+$ cloud-cli -v
+v1.3.7
+## 使用
+$ cloud-cli create appname
+
+
+## 如果安装成功但是验证失败，则需要添加 pnpm 环境变量
+## 获取pnpm 环境变量
+$ pnpm root -g
+C:\Users\username\AppData\Local\pnpm\global\5\node_modules
+## 添加 C:\Users\username\AppData\Local\pnpm 到用户环境变量
 ```
 
 ### 参数选项
@@ -144,3 +141,30 @@ event - build index.html
 ```
 
 完成构建后，就可以把 dist 目录部署到服务器上了。
+
+### 修改系统代理（可选）
+
+绑定本机 ip 到指定域名（马上云、devops 前端关注）
+
+复制系统`C:\Windows\System32\drivers\etc`下的 **hosts**文件到桌面，修改完成之后在替换源文件
+
+- 新增如下配置
+
+```
+# 金融云测试环境域名以 .msxfcloud.test 结尾
+127.0.0.1   dev1.msxfcloud.test
+# 马上云测试环境域名以 .msxf.msxfyun.test 结尾
+127.0.0.1   dev1.msxf.msxfyun.test
+
+
+127.0.0.1       localhost
+127.0.0.1       dev4.msxfyun.test
+127.0.0.1       dev1.msxfcloud.test
+127.0.0.1       dev3.msxfalb.test
+```
+
+:::info{title=注意}
+
+第一次修改 hosts 文件请联系《维科之家》**桌面运维**同事协助修改
+
+:::

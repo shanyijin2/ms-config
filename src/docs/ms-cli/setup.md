@@ -13,6 +13,6 @@ group:
 
 ```json
 {
-  "scripts": { "postinstall": "umi setup" }
+  "scripts": { "postinstall": "ms-cli setup" }
 }
 ```

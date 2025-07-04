@@ -38,7 +38,7 @@ group:
 - 校验阈值：大于 **350** 触发 warn 提示，大于 **500**（Devops 1024 代码评审规定）触发 error 提示
 - 特殊的，如果文件无法进行逻辑拆分，可在文件顶部添加注释跳过代码行数检查
 
-```
+```ts
 // @check-naming-nocheck
 
 or 与 ts 检查同时使用
@@ -51,7 +51,7 @@ or 与 ts 检查同时使用
 
 - .husky/pre-commit 添加配置，开启校验
 
-```sh
+```bash
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 

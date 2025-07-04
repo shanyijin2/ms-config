@@ -11,8 +11,8 @@ group:
 
 支持两种功能
 
+- `yarn` 项目改造成 `pnpm` 项目
 - 升级到最新的稳定版本
-- yarn 项目改造成 pnpm 项目
 
 ```bash
 $ cloud-cli u

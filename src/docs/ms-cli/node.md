@@ -7,7 +7,9 @@ group:
   order: 1
 ---
 
-马消无法使用 nvm 等工具，可以使用 cloud-cli node 平替
+# node 版本切换 <Badge>1.3.7</Badge>
+
+马消无法使用 nvm 等工具，可以使用 `cloud-cli node` 平替
 
 ### node 版本切换
 

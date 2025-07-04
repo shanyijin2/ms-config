@@ -7,7 +7,7 @@ export default defineConfig({
   title: 'gc-config-fe',
   themeConfig: {
     logo: '/svgs/logo.svg',
-    footer: 'Copyright © 2024 | 云平台部-前端研发团队',
+    footer: 'Copyright © 2025 | 云平台部-前端研发团队',
     socialLinks: {
       gitlab: 'http://codelab.msxf.com/gc-pbs/gc-configs-fe/-/tree/dev-sit'
     },
