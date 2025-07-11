@@ -59,6 +59,6 @@ export function off() {
     removeNodeFiles();
     done('已停止 MS CLI 全局 Node 功能，请重新打开终端');
   } catch (_error) {
-    error('ms node off');
+    error('cloud-cli node off');
   }
 }

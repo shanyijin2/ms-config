@@ -21,7 +21,7 @@ export default {
       .option('-c, --current', '仅当前窗口生效（默认）')
       .option('-g, --global', '全局生效')
       .option('--unv [unv]', '版本')
-      .argument('[version]', 'ms node <version>', null)
+      .argument('[version]', 'cloud-cli node <version>', null)
       .addHelpText(
         'after',
         dedent(`

@@ -50,7 +50,7 @@ export class Installer {
         fse.removeSync(oriNodePath);
         this.switchVersion();
       } catch (_error) {
-        error(`ms node use ${this.isGlobal ? 'global' : 'current'}`);
+        error(`cloud-cli node use ${this.isGlobal ? 'global' : 'current'}`);
         console.log(error);
       }
     });
@@ -76,7 +76,7 @@ export class Installer {
         this.switchVersion();
       }
     } catch (_error) {
-      error(`ms node use ${this.isGlobal ? 'global' : 'current'}`);
+      error(`cloud-cli node use ${this.isGlobal ? 'global' : 'current'}`);
       console.log(error);
     }
   }
