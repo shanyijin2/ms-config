@@ -1,13 +1,13 @@
 {
   "name": "@msxf/umiconfig",
   "version": "2.1.7",
-  "description": "效能前端团队前端资产合并升级包",
+  "description": "马上云前端团队资产合并包",
   "keywords": [
     "umi4"
   ],
   "repository": {
     "type": "git",
-    "url": "https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config",
+    "url": "http://codelab.msxf.com/gc-common/gc-configs-fe.git",
     "branch": "umi4-config"
   },
   "license": "MIT",
