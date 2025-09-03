@@ -25,7 +25,7 @@ info  - msResourceFreight
 info  - Umi v4.1.8
 info  - Preparing...
 info  - modifyMsxfDevToolLoadingHTML
-info  - msGzip
+info  - msCompression
 info  - msTypingsCss
 [HPM] Proxy created: /portal  -> http://mscloud-dev4.msxf.msxfyun.test
 [HPM] Proxy created: /noauth  -> http://mscloud-dev4.msxf.msxfyun.test

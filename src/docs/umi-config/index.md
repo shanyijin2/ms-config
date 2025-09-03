@@ -47,12 +47,12 @@ const config = defineConfig({
 }
 ```
 
-## msGzip
+## msCompression
 
-- 类型：boolean
-- 默认值：true
+- 类型：'gzip' | 'brotli' | 'none' | undefined
+- 默认值：gzip
 
-默认开启静态 gzip 加速，支持静态压缩文件：['js', 'css', 'html', 'json', 'ico', 'svg']，在部署前完成压缩操作，所以响应速度相比动态压缩更快，减少了服务器 CPU 的负担
+默认开启静态 `gzip` 加速，支持**静态压缩**文件：['js', 'css', 'html', 'json', 'ico', 'svg']，在部署前完成压缩操作，所以响应速度相比动态压缩更快，减少了服务器 CPU 的负担
 
 ```bash
 .
@@ -61,6 +61,20 @@ const config = defineConfig({
 │ ├── 0f0d576ac2230bdd07ba5f8db357046a.svg.gz
 │ ├── p__log__index.b06cf6f5.async.js
 │ ├── p__log__index.b06cf6f5.async.js.gz
+│ ├── p__log__index.b06cf6f5.async.map
+│ ...
+└── ...
+```
+
+也支持压缩率更高的 `brotli`
+
+```bash
+.
+├── dist
+│ ├── 0f0d576ac2230bdd07ba5f8db357046a.svg
+│ ├── 0f0d576ac2230bdd07ba5f8db357046a.svg.br
+│ ├── p__log__index.b06cf6f5.async.js
+│ ├── p__log__index.b06cf6f5.async.js.br
 │ ├── p__log__index.b06cf6f5.async.map
 │ ...
 └── ...

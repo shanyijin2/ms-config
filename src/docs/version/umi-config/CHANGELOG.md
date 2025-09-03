@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.2.0](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.7...v2.2.0) (2025-09-03)
+
+
+### ✏️ Documentation | 文档
+
+* **添加版本号:** node新功能增加版本号 ([30b44b8](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/30b44b8d5a9fa05c1862b93bbf35402124f6dfdb))
+* **dumirc:** 文档链接更新 ([259625e](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/259625e44ccf8d340a9777a53ef189800ef11703))
+* **ms-cli:** 新增cloud-cli兼容马消ms-cli命令冲突 ([d506c94](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/d506c940f20a0cf8657a94b99382194d31ff30f6))
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* 文案修改 ([8717286](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/8717286999dbe307b03b528e5c222c259166bec0))
+* 修复导航样式问题 ([9f0ce62](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/9f0ce6213c1ed4c95e7979a8ab72ea7acf69d233))
+* 修改脚本，修改async阻塞 ([a1f5911](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/a1f591146e0aaef835f31588dab58e4df6e91425))
+
+
+### ✨ Features | 新功能
+
+* 支持brotli静态资源压缩 ([4251658](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/4251658466974ff2280aadb637fd091b94745e21))
+
 ## [2.2.0](https://gitlab.msxf.com/mscloud/cloud-config/tree/umi4-config/compare/v2.1.3...v2.2.0) (2025-03-21)
 
 
