@@ -61,5 +61,11 @@ export type ConfigType = umiConfigType & {
    */
   msGenerateService?: MsGenerateServicePropsType[];
   msTypingsCss?: boolean;
-  msGzip?: boolean;
+  /**
+   * 压缩方式
+   * @default gzip
+   * @param gzip 比较通用的压缩方式
+   * @param brotli brotli 压缩方式，比 gzip 更适合静态资源
+   */
+  msCompression?: 'gzip' | 'brotli';
 };

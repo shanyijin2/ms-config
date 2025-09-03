@@ -1,6 +1,6 @@
 export { default as msGenerateService } from './msGenerateService';
 
-export { default as msGzip } from './msGzip';
+export { default as msCompression } from './msCompression';
 
 export { default as msTypingsCss } from './msTypingsCss';
 

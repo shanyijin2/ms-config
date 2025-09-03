@@ -17,6 +17,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
 
   // 项目基础 less变量
   const entryModifyVars: Record<string, string> = {
+    // 默认字体：12px
     '@font-size-base': '12px',
     ...modifyVars
   };
@@ -92,6 +93,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
       ],
       allowEmoji: true
     },
+    msCompression: 'gzip',
     locale: {
       default: 'zh-CN',
       antd: true,
@@ -106,7 +108,7 @@ const defineConfig = (config: ConfigType): umiConfigType => {
       '@umijs/plugins/dist/model',
       '@umijs/plugins/dist/access',
       require.resolve('./plugins/msVerifyCommit'),
-      require.resolve('./plugins/msGzip'),
+      require.resolve('./plugins/msCompression'),
       require.resolve('./plugins/msDevTool'),
       require.resolve('./plugins/msTypingsCss'),
       require.resolve('./plugins/msGenerateService'),
