@@ -49,7 +49,7 @@ const config = defineConfig({
 
 ## msCompression
 
-- 类型：'gzip' | 'brotli' | 'none' | undefined
+- 类型：'gzip' | 'brotli' | undefined
 - 默认值：gzip
 
 默认开启静态 `gzip` 加速，支持**静态压缩**文件：['js', 'css', 'html', 'json', 'ico', 'svg']，在部署前完成压缩操作，所以响应速度相比动态压缩更快，减少了服务器 CPU 的负担
@@ -66,7 +66,7 @@ const config = defineConfig({
 └── ...
 ```
 
-也支持压缩率更高的 `brotli`
+按需开启压缩率更高的 `brotli`（网站需要 **HTTPS** 协议支持），`brotli`也会采用`gzip`进行兜底，如果对性能有更高的要求可以选择这种压缩方式
 
 ```bash
 .
