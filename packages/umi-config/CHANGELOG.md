@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.2.1](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v2.2.0...v2.2.1) (2025-09-28)
+
+
+### ✏️ Documentation | 文档
+
+* 更新.lock文件，解决子应用构建问题 ([b33c7c9](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/b33c7c99a6db4f4f25c71958cbef386f76c654c9))
+* 文档更新 ([f1398fd](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/f1398fdf499767aee4e5bd5b6d8fed7604708e5c))
+
+
+### 🐛 Bug Fixes | Bug 修复
+
+* brotli压缩需要使用gzip兜底 ([b5a0a7f](http://codelab.msxf.com/gc-common/gc-configs-fe/commit/b5a0a7fc10453acddbc8f717cd879530432e4b14))
+
 ## [2.2.0](http://codelab.msxf.com/gc-common/gc-configs-fe/compare/v1.3.7...v2.2.0) (2025-09-03)
 
 
