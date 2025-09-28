@@ -37,17 +37,28 @@ export default (api: IApi) => {
       }
       // 当前压缩效率更高的模式 -- brotli
       if (api.userConfig.msCompression === 'brotli') {
-        // brotli 逻辑
-        memo.plugin('compression-webpack-plugin').use(
-          new CompressionWebpackPlugin({
+        // Gzip 配置
+        memo.plugin('compression-gzip').use(CompressionWebpackPlugin, [
+          {
+            algorithm: 'gzip',
+            test: new RegExp('\\.(' + PROD_GZIP_LIST.join('|') + ')$'),
+            threshold: 10240, // 大于 10kb 的文件才压缩
+            minRatio: 0.8, // 压缩率低于90%就不会生成压缩文件
+            compressionOptions: { level: 9 }, // 压缩比例 1-9
+            deleteOriginalAssets: false // 不删除源文件
+          }
+        ]);
+        // Brotli 配置
+        memo.plugin('compression-brotli').use(CompressionWebpackPlugin, [
+          {
             algorithm: 'brotliCompress',
             test: new RegExp('\\.(' + PROD_GZIP_LIST.join('|') + ')$'),
             compressionOptions: { level: 9 }, // 压缩比例 1-9
             threshold: 10240, // 大于 10kb 的文件才压缩
             minRatio: 0.8, // 压缩率低于90%就不会生成压缩文件
             deleteOriginalAssets: false // 不删除源文件
-          })
-        );
+          }
+        ]);
       }
     }
   });
