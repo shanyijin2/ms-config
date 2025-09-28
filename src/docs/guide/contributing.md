@@ -132,7 +132,7 @@ git push origin --delete dev-ms-myutil
 
 2. `git commit -m "chore(release): 2.0.0"`，注意一定要按照规范写 message。
 
-3. 运行 `npm publish`，构建代码并推送到马上云镜像仓库。
+3. 运行 `npm publish`，构建代码并推送到马上消费镜像仓库。
 
 4. 打版本 tag `git tag -a v2.0.0`。
 
@@ -146,7 +146,7 @@ git push origin --delete dev-ms-myutil
 
 ## 文档发布
 
-请前往 <a href="http://devops.msxf.local/appcube/dp-front/pipeline/build?appName=gc-configs-fe&view=board" target="_blank">devops->金融团体云->流水线->gc-configs-fe</a> 创建新的流水线来发布文档。
+请前往 <a href="http://devops.msxf.local/appcube/dp-front/pipeline/build?appName=gc-configs-fe&view=board" target="_blank">devops->金融马上云->流水线->gc-configs-fe</a> 创建新的流水线来发布文档。
 
 - 构建分支 `dev-master`
 - 部署环境 `dev4`

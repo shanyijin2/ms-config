@@ -12,7 +12,7 @@ export const createJestConfig: typeof configUmiAlias = async (config) => {
     jsTransformer: 'esbuild',
     jsTransformerOpts: { jsx: 'automatic' }
   });
-  // 马上云业务 jest 配置
+  // 业务 jest 配置
   const msJestConfig = await configUmiAlias({
     ...jestConfig,
     moduleNameMapper: {

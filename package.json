@@ -1,6 +1,6 @@
 {
   "private": true,
-  "description": "马上云 monorepo 工具管理仓库",
+  "description": "React前端团队 monorepo 工具管理仓库",
   "repository": {
     "type": "git",
     "url": "git+http://codelab.msxf.com/gc-pbs/gc-configs-fe",

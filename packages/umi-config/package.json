@@ -1,7 +1,7 @@
 {
   "name": "@msxf/umiconfig",
   "version": "2.2.1",
-  "description": "马上云前端团队资产合并包",
+  "description": "React 前端团队资产合并包",
   "keywords": [
     "umi4"
   ],

@@ -9,7 +9,7 @@ group:
 
 # 业务编码规约
 
-「业务编码规约」是团体云项目约定的一些代码编写风格
+「业务编码规约」React 前端团体项目约定的一些代码编写风格
 
 ## 1 关于[useRequest](https://ahooks.js.org/zh-CN/hooks/use-request/index)
 
