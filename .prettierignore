@@ -1,0 +1,11 @@
+node_modules
+.umi
+.umi-production
+
+
+src/docs/version/CHANGELOG.md
+
+# 文档中的 bad 示例不能格式化
+src/docs/standard/*.md
+
+src/docs/wiki/standard-development/*.md

@@ -1,0 +1,47 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+npm-debug.log*
+yarn-error.log
+npm-error.log*
+package-lock.json
+yarn.lock
+
+# production
+dist
+build
+/packages/*/lib
+/packages/*/lib
+# 代码检测
+report
+scripts/**.xlsx
+
+# umi
+.umi
+.umi-production
+
+# dumi
+.dumi/tmp
+.dumi/tmp-test
+.dumi/tmp-production
+
+# project file
+.idea
+.github_token
+
+# less
+*less.d.ts*
+*scss.d.ts*
+
+# cache
+.eslintcache
+.stylelintcache
+
+# misc
+.DS_Store
+
+# scripts
+scripts/backend-apps
+scripts/portal-apps
+scripts/*.xlsx

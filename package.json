@@ -1,0 +1,60 @@
+{
+  "private": true,
+  "description": "React前端团队 monorepo 工具管理仓库",
+  "repository": {
+    "type": "git",
+    "url": "git+http://codelab.msxf.com/gc-pbs/gc-configs-fe",
+    "branch": "dev-sit",
+    "platform": "gitlab"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "dumi build",
+    "commit": "cz",
+    "prepare": "husky install",
+    "rm": "rm -rf node_modules",
+    "start": "dumi dev",
+    "preinstall": "npx only-allow pnpm",
+    "appApi": "cross-env projectType=portal node ./scripts/appApi.js",
+    "appPull": "cross-env projectType=portal node ./scripts/appPull.js",
+    "appClone": "cross-env projectType=portal node ./scripts/appClone.js",
+    "appVersion": "cross-env projectType=portal node ./scripts/appVersion.js",
+    "appBcApi": "cross-env projectType=backend node ./scripts/appApi.js",
+    "appBcClone": "cross-env projectType=backend node ./scripts/appClone.js",
+    "appBcVersion": "cross-env projectType=backend node ./scripts/appVersion.js"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  },
+  "devDependencies": {
+    "@babel/eslint-plugin": "^7.0.0",
+    "@commitlint/cli": "^17.7.2",
+    "@commitlint/config-conventional": "^17.7.0",
+    "cz-conventional-changelog": "^3.3.0",
+    "@ant-design/icons": "^5.0.0",
+    "antd": "^4.25.1",
+    "dumi": "^2.2.1",
+    "eslint-webpack-plugin": "3.1.0",
+    "father": "^4.5.3",
+    "cross-env": "~7.0.3",
+    "child_process": "1.0.2",
+    "husky": "8.0.1",
+    "lerna": "^8.2.1",
+    "react": "~18.2.0",
+    "@types/react": "~18.2.0",
+    "tslib": "2.8.1",
+    "less": "^3.2.0",
+    "glob": "7.2.3",
+    "lint-staged": "10.0.7",
+    "standard-version": "^9.5.0",
+    "typescript": "5.1.6",
+    "xlsx": "0.18.5"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

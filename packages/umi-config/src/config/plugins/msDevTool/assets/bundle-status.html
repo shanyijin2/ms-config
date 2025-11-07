@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>msxf Loading...</title>
+    <style data-basic>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        font-family: sans-serif;
+      }
+
+      #loading {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-left: -130px;
+      }
+
+      #loading h3 {
+        margin: 0 0 2px;
+        color: #666;
+        font-weight: normal;
+        font-size: 20px;
+      }
+
+      #loading small {
+        color: #888;
+        font-size: 12px;
+      }
+
+      #loading small::after {
+        content: 'from source';
+      }
+
+      #loading p {
+        box-sizing: border-box;
+        color: #333;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+      }
+
+      #loading p:empty {
+        display: none;
+      }
+
+      #loading p span {
+        padding: 0 6px 0 2px;
+        color: #666;
+        font-size: 14px;
+        font-family: sans-serif;
+        vertical-align: bottom;
+      }
+
+      #loading p.summary {
+        height: 28px;
+        margin: 8px 0;
+        font-size: 24px;
+      }
+
+      #loading p.detail {
+        height: 40px;
+        margin: 2px 0;
+        font-size: 16px;
+      }
+
+      code.progress-details {
+        max-width: calc(100vw - 500px);
+        margin-top: 20px;
+        color: #999999;
+        font-size: 13px;
+        white-space: pre-wrap;
+        text-align: center;
+      }
+
+      @keyframes fade-in-out {
+        0% {
+          opacity: 0.4;
+        }
+
+        100% {
+          opacity: 1;
+        }
+      }
+    </style>
+    <style data-mfsu>
+      #loading[data-mfsu]::after {
+        position: absolute;
+        left: 58px;
+        z-index: 100;
+        width: 40px;
+        height: 46px;
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAuCAMAAABteatCAAABKVBMVEUAAAADAgAAAAAAAAAAAAAAAAAAAAAIBwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMCgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASDwIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+2SgAAAD81ycWEwPxzSXOsCBBOAoqIwbjwiOWgBd2ZBJdTw741Ca1mhyhihlHPAswKQcbFwT00CbgvyLWtyG5nh2GchV7aRNYSw1VSA3zzybpxyTmxCTLrR+QehaMdxZvXxFmVxBjVQ85MQglIAXqxyTSsyG/ox6zmRyrkhqpkBqmjhqdhhiBbhRQRAxMQQyKBhJVAAAAM3RSTlMA/vrcEO3F/nA4BvfUqYx4aFAjBP7x6uOugCEdCrSllohUSj0yLRQC/se/k2FWJ7qamFjVvxppAAAB4klEQVQ4y42U10IaQRhG2QVBAaVIMxQNCthT9iwdkSoEEkss6e39HyIaQ4Zhdjee63PxH/h2XCqF4EbU9QQ8bsAb9vxXzNI7iYGeivgdvQ12h8ag09VgaXPF3sujjYwHzq96gNvu3OgSY2PGx1bf7txMkJ+mITBHNufmuKsYMm//nit5y8TODJXzKWTnvW2dL4YFpz5y63NeOkHLyvum8ao05/m91EwLr6mxJR24Sf+DhTeGkOQd4ruw8FpoYcnbCfBd1cwb9CPJKya5Vr32lEBe8kovuG0r3qBLfNslsUW5oXiVWxI7shdB+6R473okj2XvOM6l4g3vYK24OJmJGlK93gU9e5QRYor6wLCg/fWXBvGXs54QmjQZ6c5LMfOCDuX3VcOOsz8z3wvfjyYUBOrjhp1qXgHux//vIAFarVOx8honGkvLsz2u51cD4JucLg6t8sZHYM0jvRCH+yyeazbLsPrMtUg6lISm8D7XwWv5CBTitMRPXgN3xGVFOsnEVBpUPEFqbdGgiwYZ/z71itqgkqM/fPyO1QZ5vLHqv4bnLlvCaCO1QSWi0bl/kUSDDSsBfqgNKtEEN2qDStFN90JpUMnsUZ4+NPidvVIKUBtUDkA0OBBCNDjxWjQ4o4sGR34DhGGszb2iUaMAAAAASUVORK5CYII=');
+        background-repeat: no-repeat;
+        animation: fade-in-out alternate infinite 1s;
+        content: '';
+      }
+
+      #loading[data-mfsu] small::after {
+        content: 'msconfigUmi with MFSU';
+      }
+
+      #loading[data-mfsu]:hover p.summary,
+      #loading[data-mfsu]:not(:hover) p.detail {
+        display: none;
+      }
+    </style>
+    <style data-progress>
+      #loading[data-percent^='2']:not([data-percent='2'])::before,
+      #loading[data-percent^='3']:not([data-percent='3'])::before {
+        background-position-x: -68px;
+      }
+
+      #loading[data-percent^='4']:not([data-percent='4'])::before,
+      #loading[data-percent^='5']:not([data-percent='5'])::before {
+        background-position-x: -136px;
+      }
+
+      #loading[data-percent^='6']:not([data-percent='6'])::before,
+      #loading[data-percent^='7']:not([data-percent='7'])::before {
+        background-position-x: -204px;
+      }
+
+      #loading[data-percent^='8']:not([data-percent='8'])::before,
+      #loading[data-percent^='9']:not([data-percent='9'])::before {
+        background-position-x: -272px;
+      }
+
+      #loading[data-percent='99']::before,
+      #loading[data-percent='100']::before {
+        background-position-x: -340px !important;
+      }
+    </style>
+    <style>
+      :root {
+        --bg: #222;
+        --wave1: #a0edff;
+        --wave2: rgba(40, 187, 255, 0.5);
+        --wave3: #2084cc;
+      }
+
+      .box {
+        width: 650px;
+        height: 300px;
+        background: linear-gradient(
+          270deg,
+          rgba(77, 29, 210, 0) 0%,
+          rgba(29, 170, 210, 0.1) 13%,
+          rgba(29, 170, 210, 0.4) 49%,
+          rgba(29, 170, 210, 0.1) 84%,
+          rgba(29, 170, 210, 0) 100%
+        );
+        border: 1px solid;
+        border-image: linear-gradient(
+            270deg,
+            rgba(81, 201, 232, 0),
+            rgba(56, 187, 222, 1),
+            rgba(30, 172, 212, 0)
+          )
+          1 1;
+      }
+
+      .box-inner {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        margin-top: 64px;
+        overflow: hidden;
+        background-image: linear-gradient(#9f7fff, #0f7abd),
+          linear-gradient(180deg, rgba(36, 144, 220, 0.41), rgba(37, 147, 225, 1));
+        background-clip: content-box, border-box;
+        background-origin: border-box;
+        border: 2px solid transparent;
+        border-radius: 50%;
+        box-shadow: 0px 2px 7px 0px #238fdb;
+      }
+
+      .inner {
+        position: absolute;
+        bottom: calc(-128% + var(--per));
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #a0edff;
+      }
+
+      .box-waves {
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        width: 200%;
+        stroke: none;
+      }
+
+      .box-waves:nth-child(1) {
+        z-index: 3;
+        margin-bottom: -2px;
+        transform: translate(-50%, 0);
+        animation: wave-move1 1.5s linear infinite;
+        fill: var(--wave1);
+      }
+
+      .box-waves:nth-child(2) {
+        z-index: 2;
+        transform: translate(0, 0);
+        animation: wave-move2 3s linear infinite;
+        fill: var(--wave2);
+      }
+
+      .box-waves:nth-child(3) {
+        z-index: 1;
+        transform: translate(-50%, 0);
+        animation: wave-move1 3s linear infinite;
+        fill: var(--wave3);
+      }
+
+      @keyframes wave-move1 {
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      @keyframes wave-move2 {
+        100% {
+          transform: translate(-50%, 0);
+        }
+      }
+
+      .box-text {
+        width: 150px;
+        margin-top: 10px;
+        color: #7eedff;
+        font-weight: bold;
+        font-size: 30px;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        text-align: center;
+      }
+      .box-right {
+        margin-left: -450px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="loading">
+      <div class="box flex-row j_c">
+        <div class="box-inner">
+          <div class="inner" style="--per: 0%" id="box">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.0"
+              viewBox="0 0 600 140"
+              class="box-waves"
+            >
+              <path
+                d="M 0 70 Q 75 20,150 70 T 300 70 T 450 70 T 600 70 L 600 140 L 0 140 L 0 70Z"
+              ></path>
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.0"
+              viewBox="0 0 600 140"
+              class="box-waves"
+            >
+              <path
+                d="M 0 70 Q 75 20,150 70 T 300 70 T 450 70 T 600 70 L 600 140 L 0 140 L 0 70Z"
+              ></path>
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.0"
+              viewBox="0 0 600 140"
+              class="box-waves"
+            >
+              <path
+                d="M 0 70 Q 75 20,150 70 T 300 70 T 450 70 T 600 70 L 600 140 L 0 140 L 0 70Z"
+              ></path>
+            </svg>
+          </div>
+        </div>
+        <div id="percentText" class="box-text">--%</div>
+      </div>
+      <div class="box-right">
+        <h3>msconfig Bundling...</h3>
+        <small></small>
+        <p class="detail"></p>
+      </div>
+    </div>
+    <code class="progress-details"></code>
+
+    <script>
+      const loading = document.getElementById('loading');
+      const progressDetails = document.querySelector('.progress-details');
+      const summary = loading.querySelector('.summary');
+      const detail = loading.querySelector('.detail');
+
+      function check(data) {
+        renderStatus(data);
+        if (data.bundleStatus.done && (!data.mfsuBundleStatus || data.mfsuBundleStatus.done)) {
+          location.reload();
+        } else {
+          setTimeout(loadData, 300);
+        }
+      }
+
+      function renderStatus(data) {
+        const hasMFSU = Boolean(data.mfsuBundleStatus);
+        const hasProgressDetails = Boolean(data.bundleStatus.progresses[0].details);
+
+        if (hasProgressDetails) {
+          const details = data.bundleStatus.progresses[0].details;
+          if (details.length) {
+            progressDetails.innerHTML = details.join('<br />');
+          }
+        }
+
+        const srcPercent = Math.floor(
+          (data.bundleStatus.done ? 1 : data.bundleStatus.progresses[0].percent || 0) * 100
+        );
+        const mfsuPrecent =
+          hasMFSU &&
+          Math.floor((data.mfsuBundleStatus.done ? 1 : data.mfsuBundleStatus.percent || 0) * 100);
+        const totalPercent = hasMFSU ? Math.floor((srcPercent + mfsuPrecent) / 2) : srcPercent;
+        const summaryText = totalPercent + '<span>%</span>';
+        let detailText = summaryText;
+
+        const box = document.getElementById('box');
+        const text = document.getElementById('percentText');
+        box.style.setProperty('--per', totalPercent + '%'); // 设置CSS变量
+        text.innerHTML = totalPercent + '%';
+
+        if (hasMFSU) {
+          loading.setAttribute('data-mfsu', '');
+          detailText = [
+            srcPercent + '<span>% for src</span>',
+            '<br />',
+            mfsuPrecent + '<span>% for deps</span>'
+          ].join('\n');
+          detail.innerHTML = detailText;
+        }
+        loading.setAttribute('data-percent', totalPercent);
+      }
+
+      function loadData() {
+        fetch('/__umi/api/bundle-status')
+          .then((res) => res.json())
+          .then(check);
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>
